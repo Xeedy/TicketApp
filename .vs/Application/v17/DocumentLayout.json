@@ -1,0 +1,167 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|c:\\users\\micha\\documents\\quacklorax\\2025\\views\\account\\account.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|solutionrelative:views\\account\\account.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|c:\\users\\micha\\documents\\quacklorax\\2025\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|solutionrelative:views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|c:\\users\\micha\\documents\\quacklorax\\2025\\infastructure\\database\\databasecontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|solutionrelative:infastructure\\database\\databasecontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|c:\\users\\micha\\documents\\quacklorax\\2025\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|c:\\users\\micha\\documents\\quacklorax\\2025\\application.csproj.backup.tmp||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|solutionrelative:application.csproj.backup.tmp||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|c:\\users\\micha\\documents\\quacklorax\\2025\\application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|solutionrelative:application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|c:\\users\\micha\\documents\\quacklorax\\2025\\api\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|solutionrelative:api\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|c:\\users\\micha\\documents\\quacklorax\\2025\\api\\models\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|solutionrelative:api\\models\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|c:\\users\\micha\\documents\\quacklorax\\2025\\infastructure\\database\\models\\userdo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67687070-8A9B-4953-9EF2-ABE3F2717CE1}|Application.csproj|solutionrelative:infastructure\\database\\models\\userdo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Account.cshtml",
+              "DocumentMoniker": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Views\\Account\\Account.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Account.cshtml",
+              "ToolTip": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Views\\Account\\Account.cshtml",
+              "RelativeToolTip": "Views\\Account\\Account.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABYAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-11T21:10:20.959Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Views\\Account\\Register.cshtml*",
+              "RelativeToolTip": "Views\\Account\\Register.cshtml*",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB0AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-11T21:08:53.674Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DatabaseContext.cs",
+              "DocumentMoniker": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Infastructure\\Database\\DatabaseContext.cs",
+              "RelativeDocumentMoniker": "Infastructure\\Database\\DatabaseContext.cs",
+              "ToolTip": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Infastructure\\Database\\DatabaseContext.cs",
+              "RelativeToolTip": "Infastructure\\Database\\DatabaseContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-11T20:58:12.09Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAC0AAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-11T20:27:17.083Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Application.csproj.Backup.tmp",
+              "DocumentMoniker": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Application.csproj.Backup.tmp",
+              "RelativeDocumentMoniker": "Application.csproj.Backup.tmp",
+              "ToolTip": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Application.csproj.Backup.tmp",
+              "RelativeToolTip": "Application.csproj.Backup.tmp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-02-11T20:27:10.483Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Application.csproj",
+              "DocumentMoniker": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Application.csproj",
+              "RelativeDocumentMoniker": "Application.csproj",
+              "ToolTip": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Application.csproj",
+              "RelativeToolTip": "Application.csproj",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-02-11T20:27:01.388Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Api\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Api\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Api\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Api\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAL0AAAAAAAAAAAAmwLMAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-11T20:24:02.068Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Api\\Models\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "Api\\Models\\RegisterViewModel.cs",
+              "ToolTip": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Api\\Models\\RegisterViewModel.cs",
+              "RelativeToolTip": "Api\\Models\\RegisterViewModel.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwBoAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-11T20:23:46.551Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UserDo.cs",
+              "DocumentMoniker": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Infastructure\\Database\\Models\\UserDo.cs",
+              "RelativeDocumentMoniker": "Infastructure\\Database\\Models\\UserDo.cs",
+              "ToolTip": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\Infastructure\\Database\\Models\\UserDo.cs",
+              "RelativeToolTip": "Infastructure\\Database\\Models\\UserDo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-11T20:23:45.605Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

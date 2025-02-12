@@ -1,0 +1,50 @@
+@model AccountViewModel
+@{
+    ViewData["Title"] = "Account";
+}
+
+<div class="row justify-content-center">
+    <div class="col-sm-12 col-md-10 col-lg-7 col-xl-5">
+        <h1>Account</h1>
+        <form>
+            <div class="mb-3">
+                <label asp-for="Nickname" class="form-label mt-4">Nickname</label>
+                <input asp-for="Nickname" class="form-control" disabled />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label mt-4">Email address</label>
+                <input asp-for="Email" class="form-control" disabled />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label mt-4">Name</label>
+                <input asp-for="Name" class="form-control" disabled />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Surname" class="form-label mt-4">Surname</label>
+                <input asp-for="Surname" class="form-control" disabled />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Role" class="form-label mt-4">Role</label>
+                <input asp-for="Role" class="form-control" disabled />
+            </div>
+            <div class="mb-3">
+                <label class="form-label mt-4">Profile Image</label>
+                @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                {
+                    <div>
+                        <img src="@Model.ProfileImageUrl" alt="Profile Image" class="img-fluid" style="max-width:200px;" />
+                    </div>
+                }
+                else
+                {
+                    <p>No profile image available.</p>
+                }
+            </div>
+            <div class="mb-3">
+                <a asp-controller="AccountEdit" asp-action="EditNickname" class="btn btn-secondary me-2">Edit Nickname</a>
+                <a asp-controller="AccountEdit" asp-action="EditProfileImage" class="btn btn-secondary me-2">Edit Profile Image</a>
+                <a asp-controller="AccountEdit" asp-action="ChangePassword" class="btn btn-secondary">Change Password</a>
+            </div>
+        </form>
+    </div>
+</div>

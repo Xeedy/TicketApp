@@ -1,0 +1,25 @@
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\favicon.ico
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\site.js
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\bootstrap.bundle.js
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\bootstrap.bundle.min.js
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\css\bootstrap.min.css
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\bootstrap.bundle.min.js.map
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\bootstrap.bundle.js.map
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\css\site.css
+wwwroot\css\bootstrap.min.css
+wwwroot\css\site.css
+wwwroot\favicon.ico
+wwwroot\images\18b8fee2-09aa-4402-b1bc-dd30adc12bdb_ezgif-5-941f76f2cd.png
+wwwroot\images\1b5a5148-67cb-4c21-8f86-2485b487e056_ezgif-6-1872e55a30.png
+wwwroot\images\24a26bc5-5803-481b-a4da-bd5adbeae5b2_profile.png
+wwwroot\images\262291f5-1302-4efc-a7a6-e05b14a72831_ezgif-5-941f76f2cd.png
+wwwroot\images\3415e873-173d-4e0e-9b2a-25c8c76f3c4e_profile.png
+wwwroot\images\74e70aca-bd71-4731-93d8-b9fa8ed5bd86_Bistro logo.png
+wwwroot\images\98c47266-d5fe-453f-aa4d-6ae1e7156795_logo.png
+wwwroot\images\b0887ca2-d033-4f67-a68b-d9b1d8183a60_radek-skalicky.jpeg
+wwwroot\images\fe4feaf2-82a5-4ee1-a19a-613b5e5b70ce_profile.png
+wwwroot\js\bootstrap.bundle.js
+wwwroot\js\bootstrap.bundle.js.map
+wwwroot\js\bootstrap.bundle.min.js
+wwwroot\js\bootstrap.bundle.min.js.map
+wwwroot\js\site.js

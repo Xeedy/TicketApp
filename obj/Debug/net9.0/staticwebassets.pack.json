@@ -1,0 +1,97 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\obj\\Debug\\net9.0\\scopedcss\\projectbundle\\Application.bundle.scp.css",
+      "PackagePath": "staticwebassets\\Application.799ttxylpz.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\images\\18b8fee2-09aa-4402-b1bc-dd30adc12bdb_ezgif-5-941f76f2cd.png",
+      "PackagePath": "staticwebassets\\images\\18b8fee2-09aa-4402-b1bc-dd30adc12bdb_ezgif-5-941f76f2cd.png"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\images\\1b5a5148-67cb-4c21-8f86-2485b487e056_ezgif-6-1872e55a30.png",
+      "PackagePath": "staticwebassets\\images\\1b5a5148-67cb-4c21-8f86-2485b487e056_ezgif-6-1872e55a30.png"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\images\\24a26bc5-5803-481b-a4da-bd5adbeae5b2_profile.png",
+      "PackagePath": "staticwebassets\\images\\24a26bc5-5803-481b-a4da-bd5adbeae5b2_profile.png"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\images\\262291f5-1302-4efc-a7a6-e05b14a72831_ezgif-5-941f76f2cd.png",
+      "PackagePath": "staticwebassets\\images\\262291f5-1302-4efc-a7a6-e05b14a72831_ezgif-5-941f76f2cd.png"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\images\\3415e873-173d-4e0e-9b2a-25c8c76f3c4e_profile.png",
+      "PackagePath": "staticwebassets\\images\\3415e873-173d-4e0e-9b2a-25c8c76f3c4e_profile.png"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\images\\74e70aca-bd71-4731-93d8-b9fa8ed5bd86_Bistro logo.png",
+      "PackagePath": "staticwebassets\\images\\74e70aca-bd71-4731-93d8-b9fa8ed5bd86_Bistro logo.png"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\images\\98c47266-d5fe-453f-aa4d-6ae1e7156795_logo.png",
+      "PackagePath": "staticwebassets\\images\\98c47266-d5fe-453f-aa4d-6ae1e7156795_logo.png"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\images\\b0887ca2-d033-4f67-a68b-d9b1d8183a60_radek-skalicky.jpeg",
+      "PackagePath": "staticwebassets\\images\\b0887ca2-d033-4f67-a68b-d9b1d8183a60_radek-skalicky.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\images\\fe4feaf2-82a5-4ee1-a19a-613b5e5b70ce_profile.png",
+      "PackagePath": "staticwebassets\\images\\fe4feaf2-82a5-4ee1-a19a-613b5e5b70ce_profile.png"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\micha\\Documents\\QuackLorax\\2025\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.Application.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.Application.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.build.Application.props",
+      "PackagePath": "build\\Application.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildMultiTargeting.Application.props",
+      "PackagePath": "buildMultiTargeting\\Application.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildTransitive.Application.props",
+      "PackagePath": "buildTransitive\\Application.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
