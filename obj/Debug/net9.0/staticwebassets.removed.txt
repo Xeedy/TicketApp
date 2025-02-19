@@ -1,0 +1,8 @@
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\favicon.ico
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\site.js
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\bootstrap.bundle.js
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\bootstrap.bundle.min.js
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\css\bootstrap.min.css
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\bootstrap.bundle.min.js.map
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\js\bootstrap.bundle.js.map
+C:\Users\micha\Documents\QuackLorax\2025\wwwroot\css\site.css
