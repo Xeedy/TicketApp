@@ -1,0 +1,19 @@
+﻿@model Application.Api.Models.ChangeNicknameViewModel
+@{
+    ViewData["Title"] = "Edit Nickname";
+}
+
+<div class="row justify-content-center">
+    <div class="col-sm-12 col-md-10 col-lg-7 col-xl-5">
+        <h1>Edit Nickname</h1>
+        <form asp-action="EditNickname" method="post">
+            <div class="mb-3">
+                <label asp-for="Nickname" class="form-label mt-4">Nickname</label>
+                <input asp-for="Nickname" class="form-control" />
+                <span asp-validation-for="Nickname" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-controller="Account" asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
