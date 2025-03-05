@@ -83,7 +83,7 @@ public class AccountController(DatabaseContext databaseContext, IConfiguration c
         var claims = new List<Claim>
     {
         new Claim("Id", user.Id.ToString()),
-        new Claim(ClaimTypes.Name, user.Name),
+        new Claim(ClaimTypes.Name, user.Nickname),
         new Claim(ClaimTypes.Email, user.Email),
         new Claim(ClaimTypes.Role, user.Role)
     };

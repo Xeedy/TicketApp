@@ -55,5 +55,8 @@ namespace Application.Logging
 
         [LoggerMessage(EventId = 2016, Level = LogLevel.Information, Message = "User with id {userId} logged out successfully.")]
         public static partial void UserLoggedOutSuccessfully(ILogger logger, Guid? userId);
+
+        [LoggerMessage(EventId = 2017, Level = LogLevel.Information, Message = "Created event with id = {id}")]
+        public static partial void CreatedEvent(ILogger logger, Guid? id);
     }
 }

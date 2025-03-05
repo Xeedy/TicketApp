@@ -1,17 +1,55 @@
 <nav class="navbar navbar-dark navbar-expand-lg bg-primary" data-bs-theme="dark">
     <div class="container">
         <a class="navbar-brand" href="#">Application</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01"
+                aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="navbarColor01">
             <ul class="navbar-nav me-auto mt-3 mt-sm-0">
                 <li class="nav-item">
-                    <a asp-controller="Home" asp-action="Index" class="nav-link ">
+                    <a asp-controller="Home" asp-action="Index" class="nav-link">
                         Home
                     </a>
                 </li>
+
+                @if (User.Identity?.IsAuthenticated == false)
+                {
+                    <li class="nav-item">
+                        <a asp-controller="Event" asp-action="Index" class="nav-link">
+                            Events
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="eventsDropdown"
+                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Events
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="eventsDropdown">
+                            <li>
+                                <a class="dropdown-item" asp-controller="Event" asp-action="Index">
+                                    All Events
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Event" asp-action="Create">
+                                    Create Event
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Event" asp-action="Edit">
+                                    Edit Event
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                }
             </ul>
+
             @if (User.Identity?.IsAuthenticated == false)
             {
                 <div class="d-flex gap-2">
