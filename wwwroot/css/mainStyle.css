@@ -1,0 +1,4 @@
+﻿:root {
+    --main-color: #F48925;
+    --bs-primary: var(--main-color)
+}
