@@ -6,6 +6,7 @@
 .navbar {
     text-transform: none;
     font-size: 18px;
+    padding: 12px;
 }
 
 body {
@@ -27,4 +28,19 @@ h1 {
 
 h2 {
     font-size: 18px;
+}
+
+.btn-my {
+    margin-top: 24px;
+    border-radius: 5px;
+    display: block;
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600 ;
+    background-color: #ff8c00;
+    text-align: center;
+    text-transform: none;
+    font-family: 'Unbounded', sans-serif !important;
+    color: #000000;
 }

@@ -53,8 +53,8 @@
             @if (User.Identity?.IsAuthenticated == false)
             {
                 <div class="d-flex gap-2">
-                    <a asp-controller="Account" asp-action="Login" class="btn btn-secondary my-2 my-sm-0 text-dark">Log in</a>
-                    <a asp-controller="Account" asp-action="Register" class="btn btn-secondary my-2 my-sm-0 text-dark">Register</a>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-secondary my-2 my-sm-0 text-dark rounded">Log in</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-secondary my-2 my-sm-0 text-dark rounded">Register</a>
                 </div>
             }
             else
@@ -66,7 +66,7 @@
                         </a>
                     </li>
                     <li class="nav-item text-dark">
-                        <a asp-controller="Account" asp-action="Logout" class="nav-link text-dark">Log out</a>
+                        <a asp-controller="Account" asp-action="Logout" class="btn btn-secondary my-2 my-sm-0 text-dark rounded">Log out</a>
                     </li>
                 </ul>
             }

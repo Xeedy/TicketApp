@@ -20,7 +20,7 @@
                 <input asp-for="Password" class="form-control @ViewData.ValidationClass(model => model.Password)" placeholder="*****">
                 <span asp-validation-for="Password" class="invalid-feedback"></span>
             </div>
-            <button type="submit" class="btn btn-primary w-100 mt-4">Submit</button>
+            <button type="submit" class="btn btn-primary w-100 mt-4 btn-my">Submit</button>
         </form>
 
         @if (string.IsNullOrWhiteSpace(Model.Message) == false)

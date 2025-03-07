@@ -19,7 +19,7 @@
     font-weight: 400 !important;
 }
 
-.form-control::placeholder {
+.custom-input::placeholder {
     color: #B6B6B6 !important;
 }
 
@@ -40,28 +40,7 @@ h2.section-title {
     margin-bottom: 16px;
 }
 
-.container {
-    display: flex;
-
-    justify-content: center;
-    align-items: flex-start;
-}
-
 .form-wrapper {
     width: 100%;
     max-width: 800px;
-}
-
-.btn-my {
-    margin-top: 24px;
-    border-radius: 5px;
-    display: block;
-    width: 100%;
-    padding: 16px;
-    font-size: 16px !important;
-    font-weight: 700 !important;
-    background-color: #ff8c00;
-    text-align: center;
-    text-transform: none !important;
-    font-family: 'Unbounded', sans-serif !important;
 }

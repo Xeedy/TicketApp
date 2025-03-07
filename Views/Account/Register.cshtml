@@ -43,7 +43,7 @@
                 <input asp-for="ProfileImage" class="form-control" type="file" />
                 <span asp-validation-for="ProfileImage" class="invalid-feedback"></span>
             </div>
-            <button type="submit" class="btn btn-primary w-100 mt-4">Submit</button>
+            <button type="submit" class="btn btn-primary w-100 mt-4 btn-my">Submit</button>
         </form>
 
         @if (!string.IsNullOrWhiteSpace(Model.Message))
