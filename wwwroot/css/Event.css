@@ -1,8 +1,4 @@
-﻿body {
-    font-family: 'Unbounded', sans-serif
-}
-
-/* Odstranění šipek u číselných vstupů */
+﻿/* Odstranění šipek u číselných vstupů */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -15,15 +11,15 @@ input[type="number"] {
 
 /* Oprava chyby - chyběla uzavírací závorka */
 .form-group {
-    margin-top: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 24px;
 }
 
 /* Stylování popisků */
 .form-label {
-    font-family: 'Rubik', sans-serif;
-    font-weight: 600;
+    font-weight: 600 !important;
     font-size: 10px;
+    margin-bottom: 4px !important;
+    color: #8C8C8C;
 }
 
 .custom-input {
@@ -32,14 +28,9 @@ input[type="number"] {
     border-radius: 4px !important;
     border: 1px solid #E1E1E1 !important;
     background-color: #F0F0F0 !important;
-    font-family: 'Rubik', sans-serif;
-    font-weight: normal;
-    font-size: 16px;
+    font-size: 16px !important
 }
 
-.custom-input::placeholder {
-    color: #B6B6B6;
-}
 
 textarea.form-control {
     min-height: 100px;
@@ -50,37 +41,37 @@ input[type="datetime-local"] {
 }
 
 h1.title {
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: 26px;
-    font-weight: bold;
+    margin-top: 12px;
     margin-bottom: 16px;
 }
 
 h2.section-title {
-    letter-spacing: 0;
-    text-transform: none;
-    font-size: 18px;
-    margin-bottom: 16px;
-    font-weight: bold;
     border-bottom: 2px solid #000;
-    padding-bottom: 4px;
+    margin-bottom: 16px;
 }
 
 .container {
     display: flex;
+
     justify-content: center;
     align-items: flex-start;
 }
 
+.form-wrapper {
+    width: 100%;
+    max-width: 800px;
+}
 
 .btn-my {
+    margin-top: 24px;
     border-radius: 5px;
     display: block;
     width: 100%;
     padding: 16px;
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 16px !important;
+    font-weight: 700 !important;
     background-color: #ff8c00;
     text-align: center;
+    text-transform: none;
+    font-family: 'Unbounded', sans-serif !important;
 }

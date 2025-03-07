@@ -14,12 +14,16 @@
     <link rel="stylesheet" href="~/css/bootstrap.min.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/Application.styles.css" asp-append-version="true"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/mainStyle.css"/>
 </head>
 <body>
 
 <partial name="Navbar"/>
 <div class="container">
-    <main role="main" class="main py-5">
+    <main role="main" class="main">
         @RenderBody()
     </main>
 </div>
