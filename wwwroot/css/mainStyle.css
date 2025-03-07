@@ -3,6 +3,17 @@
     --bs-primary: var(--main-color)
 }
 
+.navbar {
+    text-transform: none;
+    font-size: 18px;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    font-weight: normal;
+}
+
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Unbounded', sans-serif;
     letter-spacing: 0;
@@ -16,10 +27,4 @@ h1 {
 
 h2 {
     font-size: 18px;
-}
-
-body {
-    font-family: 'Rubik', sans-serif;
-    font-size: 16px;
-    font-weight: normal;
 }
