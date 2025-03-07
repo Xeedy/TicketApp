@@ -15,47 +15,47 @@
                 @Html.AntiForgeryToken()
 
                 <div class="form-group">
-                    <label asp-for="Name" class="form-label">Název události</label>
-                    <input asp-for="Name" class="form-control" placeholder="Zadejte název události" />
+                    <label asp-for="Name" class="form-label">NÁZEV UDÁLOSTI</label>
+                    <input asp-for="Name" class="form-control custom-input" placeholder="Zadejte název události" />
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
-                    <label asp-for="Description" class="form-label">Popis události</label>
-                    <textarea asp-for="Description" class="form-control" placeholder="Zadejte popis události"></textarea>
+                    <label asp-for="Description" class="form-label">POPIS UDÁLOSTI</label>
+                    <textarea asp-for="Description" class="form-control custom-input" placeholder="Zadejte popis události"></textarea>
                     <span asp-validation-for="Description" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
-                    <label asp-for="StartDate" class="form-label">Datum a čas zahájení</label>
-                    <input asp-for="StartDate" class="form-control" type="datetime-local" />
+                    <label asp-for="StartDate" class="form-label">DATUM A ČAS ZAHÁJENÍ</label>
+                    <input asp-for="StartDate" class="form-control custom-input" type="datetime-local" />
                     <span asp-validation-for="StartDate" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
-                    <label asp-for="EndDate" class="form-label">Datum a čas ukončení</label>
-                    <input asp-for="EndDate" class="form-control" type="datetime-local" />
+                    <label asp-for="EndDate" class="form-label">DATUM A ČAS UKONČENÍ</label>
+                    <input asp-for="EndDate" class="form-control custom-input" type="datetime-local" />
                     <span asp-validation-for="EndDate" class="text-danger"></span>
                 </div>
 
                 <h2 class="section-title">Adresa</h2>
 
                 <div class="form-group">
-                    <label asp-for="City" class="form-label">Město</label>
-                    <input asp-for="City" class="form-control" placeholder="Zadejte město" />
+                    <label asp-for="City" class="form-label">MĚSTO</label>
+                    <input asp-for="City" class="form-control custom-input" placeholder="Zadejte město" />
                     <span asp-validation-for="City" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
                     <label asp-for="ZipCode" class="form-label">PSČ</label>
-                    <input asp-for="ZipCode" class="form-control" placeholder="012 34"
+                    <input asp-for="ZipCode" class="form-control custom-input" placeholder="012 34"
                            type="text" maxlength="6" pattern="\d{3} \d{2}" title="PSČ musí být ve formátu 123 45" required />
                     <span asp-validation-for="ZipCode" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
-                    <label asp-for="Address" class="form-label">Ulice a číslo</label>
-                    <input asp-for="Address" class="form-control" placeholder="Zadejte ulici a číslo" />
+                    <label asp-for="Address" class="form-label">ULICE A ČÍSLO</label>
+                    <input asp-for="Address" class="form-control custom-input" placeholder="Zadejte ulici a číslo" />
                     <span asp-validation-for="Address" class="text-danger"></span>
                 </div>
 
