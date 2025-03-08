@@ -12,7 +12,7 @@
 .custom-input {
     padding: 12px !important;
     font-size: 16px !important;
-    border-radius: 4px !important;
+    border-radius: 5px !important;
     border: 1px solid #E1E1E1 !important;
     background-color: #F0F0F0 !important;
     font-size: 16px !important;
@@ -31,16 +31,75 @@ input[type="datetime-local"] {
     padding: 8px;
 }
 
-h1.title {
-    margin-bottom: 16px;
-}
-
 h2.section-title {
     border-bottom: 2px solid #000;
+    margin-top: 32px;
     margin-bottom: 16px;
 }
 
 .form-wrapper {
     width: 100%;
     max-width: 800px;
+}
+
+.card {
+    border-radius: 8px;
+}
+
+.card-body {
+    padding: 12px !important
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    width: 100% !important;
+    margin-bottom: 8px !important;
+}
+
+.event-title {
+    font-family: 'Unbounded', sans-serif;
+    letter-spacing: 0;
+    font-weight: bold;
+    text-transform: none;
+    font-size: 24px;
+    color: black
+}
+
+.event-favorite {
+    font-size: 22px;
+    color: red;
+    cursor: pointer;
+}
+
+.event-details {
+    font-size: 14px;
+    color: #8C8C8C;
+    width: 100%;
+    margin-bottom: 0 !important;
+}
+
+.add-event-button {
+    background-color: #F48925;
+    color: black;
+    border: none;
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+    font-weight: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s ease-in-out;
+}
+
+.add-event-button:hover {
+    background-color: #d86c1a;
+}
+
+.h1-nomg{
+    margin-top: 5px !important;
+    margin-bottom: 10px !important
 }

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using Application.Infastructure.Database;
 using Application.Infastructure.Database.Models;
 using Application.Logging;
+using Application.Api.Models;
 
 namespace Application.Api.Controllers
 {
@@ -18,7 +19,19 @@ namespace Application.Api.Controllers
         public IActionResult Index()
         {
             var allEvents = context.Events.ToList();
-            return View("Index", allEvents);
+
+            var eventViewModels = allEvents.Select(e => new EventViewModel
+            {
+                Name = e.Name,
+                Description = e.Description,
+                City = e.City,
+                Address = e.Address,
+                ZipCode = e.ZipCode,
+                StartDate = e.StartDate,
+                EndDate = e.EndDate 
+            }).ToList();
+
+            return View("Index", eventViewModels);
         }
 
         [HttpGet("create")]

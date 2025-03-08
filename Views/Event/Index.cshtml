@@ -1,13 +1,39 @@
-﻿@model IEnumerable<Application.Infastructure.Database.Models.Event>
-@*
-    This is basic default page for displaying event
-*@
+﻿@model List<EventViewModel>
+
 @{
-    ViewData["Title"] = "Events";
+    ViewData["Title"] = "Údálosti";
 }
-<h1 style="color: black;">@ViewData["Title"]</h1>
-<div class="form-container">
-    <!-- Displaying code here -->
+
+<div class="container">
+    <div class="header">
+        <h1 class="h1-nomg">@ViewData["Title"]</h1>
+        <button class="add-event-button">+</button>
+    </div>
+    
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var eventItem in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="header">
+                                <span class="event-title">@eventItem.Name</span>
+                                <span class="event-favorite">❤</span>
+                            </div>
+                            <p class ="event-details">@eventItem.Address · @eventItem.StartDate.ToString("dd.MM.yyyy HH:mm")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>Smůla nic tu není.</p>
+    }
 </div>
 
 @section Styles {
