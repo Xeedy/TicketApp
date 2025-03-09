@@ -106,6 +106,8 @@ h2.section-title {
 }
 
 .down-pad {
-    padding-top: 24px !important;
+    margin-top: 24px !important; /* Můžete upravit nebo zcela odstranit */
     display: flex;
+    align-items: center; /* Vertikální zarovnání na střed */
+    justify-content: flex-start; /* Horizontální zarovnání na začátek */
 }
