@@ -26,14 +26,19 @@
                             <p class="event-details">
                                 @eventItem.Address · @eventItem.StartDate.ToString("dd.MM.yyyy HH:mm")
                             </p>
-
                             @if (eventItem.UserId.ToString() == loggedInUserId)
                             {
-                                <a class="btn btn-edit" asp-controller="Event"
+                                <div class="down-pad">
+                                <a asp-controller="Event"
                                    asp-action="Edit"
                                    asp-route-id="@eventItem.Id">
-                                    Edit
+                                    Upravit
                                 </a>
+                                <p style="margin-left: 4px; margin-right: 4px;"> | </p>
+                                <a>
+                                    Smazat
+                                </a>
+                            </div>
                             }
                         </div>
                     </div>

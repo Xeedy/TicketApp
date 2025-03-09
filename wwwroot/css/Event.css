@@ -92,6 +92,7 @@ h2.section-title {
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    text-decoration: none;
     transition: background 0.2s ease-in-out;
 }
 
@@ -102,4 +103,9 @@ h2.section-title {
 .h1-nomg{
     margin-top: 5px !important;
     margin-bottom: 10px !important
+}
+
+.down-pad {
+    padding-top: 24px !important;
+    display: flex;
 }
