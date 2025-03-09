@@ -13,7 +13,7 @@ using Application.Logging;
 namespace Application.Api.Controllers;
 
 [Route("account")]
-public class AccountController(DatabaseContext databaseContext, IConfiguration configuration, ILogger<AccountController> logger) : Controller
+public class AccountController(DatabaseContext databaseContext, ILogger<AccountController> logger) : Controller
 {
     [HttpGet]
     [Authorize]
@@ -81,12 +81,12 @@ public class AccountController(DatabaseContext databaseContext, IConfiguration c
         Log.SendingLoginRequest(logger, HttpContext.Request.Path);
 
         var claims = new List<Claim>
-    {
-        new Claim("Id", user.Id.ToString()),
-        new Claim(ClaimTypes.Name, user.Nickname),
-        new Claim(ClaimTypes.Email, user.Email),
-        new Claim(ClaimTypes.Role, user.Role)
-    };
+{
+    new("Id", user.Id.ToString()),
+    new(ClaimTypes.Name, user.Nickname),
+    new(ClaimTypes.Email, user.Email),
+    new(ClaimTypes.Role, user.Role)
+};
 
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         var authProperties = new AuthenticationProperties
@@ -99,6 +99,7 @@ public class AccountController(DatabaseContext databaseContext, IConfiguration c
             CookieAuthenticationDefaults.AuthenticationScheme,
             new ClaimsPrincipal(claimsIdentity),
             authProperties);
+
 
         Log.UserLoggedInSuccessfully(logger, model.Email);
 

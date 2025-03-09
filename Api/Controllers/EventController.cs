@@ -1,13 +1,11 @@
-﻿using System;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Application.Infastructure.Database;
 using Application.Infastructure.Database.Models;
 using Application.Logging;
 using Application.Api.Models;
+using System.Security.Claims;
 
 namespace Application.Api.Controllers
 {
@@ -22,14 +20,17 @@ namespace Application.Api.Controllers
 
             var eventViewModels = allEvents.Select(e => new EventViewModel
             {
+                Id = e.Id,
+                UserId = e.UserId,
                 Name = e.Name,
                 Description = e.Description,
                 City = e.City,
                 Address = e.Address,
                 ZipCode = e.ZipCode,
                 StartDate = e.StartDate,
-                EndDate = e.EndDate 
+                EndDate = e.EndDate
             }).ToList();
+
 
             return View("Index", eventViewModels);
         }
@@ -38,27 +39,65 @@ namespace Application.Api.Controllers
         [Authorize]
         public IActionResult Create()
         {
-            return View("Create");
+            var userIdString = User.FindFirstValue("Id");
+            if (!Guid.TryParse(userIdString, out Guid userId))
+            {
+                return Unauthorized();
+            }
+
+            var model = new EventViewModel
+            {
+                UserId = userId
+            };
+            return View("Create", model);
         }
+
 
         [HttpPost("create")]
         [ValidateAntiForgeryToken]
         [Authorize]
-        public async Task<IActionResult> CreateSubmit(Event model)
+        public async Task<IActionResult> CreateSubmit(EventViewModel model)
         {
             if (!ModelState.IsValid)
             {
                 return View("Create", model);
             }
 
-            model.Id = Guid.NewGuid();
-            await context.Events.AddAsync(model);
+            var userIdString = User.FindFirstValue("Id");
+            if (!Guid.TryParse(userIdString, out Guid userId))
+            {
+                return Unauthorized();
+            }
+
+
+            var user = await context.Users.FindAsync(userId);
+            if (user == null)
+            {
+                return NotFound("Uživatel nenalezen");
+            }
+
+            var entity = new Event
+            {
+                Id = Guid.NewGuid(),
+                Name = model.Name,
+                Description = model.Description,
+                StartDate = model.StartDate,
+                EndDate = model.EndDate,
+                City = model.City,
+                ZipCode = model.ZipCode,
+                Address = model.Address,
+                UserId = user.Id,
+                User = user
+            };
+
+            await context.Events.AddAsync(entity);
             await context.SaveChangesAsync();
 
-            Log.CreatedEvent(logger, model.Id);
+            Log.CreatedEvent(logger, entity.Id);
 
             return RedirectToAction(nameof(Index));
         }
+
 
         [HttpGet("edit/{id}")]
         [Authorize]
@@ -70,13 +109,26 @@ namespace Application.Api.Controllers
                 return NotFound();
             }
 
-            return View("Edit", existingEvent);
+            var model = new EventViewModel
+            {
+                Id = existingEvent.Id,
+                UserId = existingEvent.UserId,
+                Name = existingEvent.Name,
+                Description = existingEvent.Description,
+                City = existingEvent.City,
+                Address = existingEvent.Address,
+                ZipCode = existingEvent.ZipCode,
+                StartDate = existingEvent.StartDate,
+                EndDate = existingEvent.EndDate
+            };
+
+            return View("Edit", model);
         }
 
         [HttpPost("edit/{id}")]
         [ValidateAntiForgeryToken]
         [Authorize]
-        public async Task<IActionResult> EditSubmit(Guid id, Event model)
+        public async Task<IActionResult> EditSubmit(Guid id, EventViewModel model)
         {
             if (id != model.Id)
             {
@@ -88,7 +140,21 @@ namespace Application.Api.Controllers
                 return View("Edit", model);
             }
 
-            context.Entry(model).State = EntityState.Modified;
+            var existingEvent = await context.Events.FindAsync(id);
+            if (existingEvent == null)
+            {
+                return NotFound();
+            }
+
+            existingEvent.Name = model.Name;
+            existingEvent.Description = model.Description;
+            existingEvent.City = model.City;
+            existingEvent.Address = model.Address;
+            existingEvent.ZipCode = model.ZipCode;
+            existingEvent.StartDate = model.StartDate;
+            existingEvent.EndDate = model.EndDate;
+
+            context.Entry(existingEvent).State = EntityState.Modified;
 
             try
             {
@@ -105,6 +171,7 @@ namespace Application.Api.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
 
         [HttpGet("delete/{id}")]
         [Authorize]

@@ -1,15 +1,15 @@
 ﻿@model List<EventViewModel>
 
 @{
-    ViewData["Title"] = "Údálosti";
+    ViewData["Title"] = "Události";
+    var loggedInUserId = User.FindFirstValue("Id");
 }
 
 <div class="container">
     <div class="header">
         <h1 class="h1-nomg">@ViewData["Title"]</h1>
-        <button class="add-event-button">+</button>
+        <a class="add-event-button" asp-controller="Event" asp-action="Create">+</a>
     </div>
-    
 
     @if (Model != null && Model.Any())
     {
@@ -23,7 +23,18 @@
                                 <span class="event-title">@eventItem.Name</span>
                                 <span class="event-favorite">❤</span>
                             </div>
-                            <p class ="event-details">@eventItem.Address · @eventItem.StartDate.ToString("dd.MM.yyyy HH:mm")</p>
+                            <p class="event-details">
+                                @eventItem.Address · @eventItem.StartDate.ToString("dd.MM.yyyy HH:mm")
+                            </p>
+
+                            @if (eventItem.UserId.ToString() == loggedInUserId)
+                            {
+                                <a class="btn btn-edit" asp-controller="Event"
+                                   asp-action="Edit"
+                                   asp-route-id="@eventItem.Id">
+                                    Edit
+                                </a>
+                            }
                         </div>
                     </div>
                 </div>
@@ -32,16 +43,14 @@
     }
     else
     {
-        <p>Smůla nic tu není.</p>
+        <p>Smůla, nic tu není.</p>
     }
 </div>
 
 @section Styles {
-    <!-- Input additional csses here -->
     <link href="~/css/Event.css" rel="stylesheet" />
 }
 
 @section Scripts {
-    <!-- Input additional jses here -->
-    <!--<script src="~/js/Create.js"></script>-->
+    <!-- Optional additional scripts -->
 }

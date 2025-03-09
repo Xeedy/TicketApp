@@ -1,7 +1,4 @@
 ﻿@model EventViewModel
-@*
-    This is basic default page for editing event
-*@
 @{
     ViewData["Title"] = "Upravit událost";
 }
@@ -10,73 +7,73 @@
     <div class="col-sm-12 col-md-10 col-lg-7 col-xl-5">
         <div class="form-wrapper">
             <h1>@ViewData["Title"]</h1>
-
             <h2 class="section-title">Základní informace</h2>
+            <form asp-controller="Event"
+                  asp-action="EditSubmit"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  novalidate="">
+                @Html.AntiForgeryToken()
 
-            <div class="form-container">
-                <form asp-controller="event" asp-action="CreateSubmit" method="post" novalidate="">
-                    @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
 
-                    <div class="form-group">
-                        <label asp-for="Name" class="form-label">NÁZEV UDÁLOSTI</label>
-                        <input asp-for="Name" class="form-control custom-input" placeholder="Zadejte název události" />
-                        <span asp-validation-for="Name" class="text-danger"></span>
-                    </div>
+                <div class="form-group">
+                    <label asp-for="Name" class="form-label">NÁZEV UDÁLOSTI</label>
+                    <input asp-for="Name" class="form-control custom-input" placeholder="Zadejte název události" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
 
-                    <div class="form-group">
-                        <label asp-for="Description" class="form-label">POPIS UDÁLOSTI</label>
-                        <textarea asp-for="Description" class="form-control custom-input" placeholder="Zadejte popis události"></textarea>
-                        <span asp-validation-for="Description" class="text-danger"></span>
-                    </div>
+                <div class="form-group">
+                    <label asp-for="Description" class="form-label">POPIS UDÁLOSTI</label>
+                    <textarea asp-for="Description" class="form-control custom-input" placeholder="Zadejte popis události"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
 
-                    <div class="form-group">
-                        <label asp-for="StartDate" class="form-label">DATUM A ČAS ZAHÁJENÍ</label>
-                        <input asp-for="StartDate" class="form-control custom-input" type="datetime-local" />
-                        <span asp-validation-for="StartDate" class="text-danger"></span>
-                    </div>
+                <div class="form-group">
+                    <label asp-for="StartDate" class="form-label">DATUM A ČAS ZAHÁJENÍ</label>
+                    <input asp-for="StartDate" class="form-control custom-input" type="datetime-local" />
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
 
-                    <div class="form-group">
-                        <label asp-for="EndDate" class="form-label">DATUM A ČAS UKONČENÍ</label>
-                        <input asp-for="EndDate" class="form-control custom-input" type="datetime-local" />
-                        <span asp-validation-for="EndDate" class="text-danger"></span>
-                    </div>
+                <div class="form-group">
+                    <label asp-for="EndDate" class="form-label">DATUM A ČAS UKONČENÍ</label>
+                    <input asp-for="EndDate" class="form-control custom-input" type="datetime-local" />
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
 
-                    <h2 class="section-title">Adresa</h2>
+                <h2 class="section-title">Adresa</h2>
 
-                    <div class="form-group">
-                        <label asp-for="City" class="form-label">MĚSTO</label>
-                        <input asp-for="City" class="form-control custom-input" placeholder="Zadejte město" />
-                        <span asp-validation-for="City" class="text-danger"></span>
-                    </div>
+                <div class="form-group">
+                    <label asp-for="City" class="form-label">MĚSTO</label>
+                    <input asp-for="City" class="form-control custom-input" placeholder="Zadejte město" />
+                    <span asp-validation-for="City" class="text-danger"></span>
+                </div>
 
-                    <div class="form-group">
-                        <label asp-for="ZipCode" class="form-label">PSČ</label>
-                        <input asp-for="ZipCode" class="form-control custom-input" placeholder="012 34"
-                               type="text" maxlength="6" pattern="\d{3} \d{2}" title="PSČ musí být ve formátu 123 45" required />
-                        <span asp-validation-for="ZipCode" class="text-danger"></span>
-                    </div>
+                <div class="form-group">
+                    <label asp-for="ZipCode" class="form-label">PSČ</label>
+                    <input asp-for="ZipCode" class="form-control custom-input" placeholder="012 34"
+                           type="text" maxlength="6" pattern="\d{3} \d{2}" title="PSČ musí být ve formátu 123 45" required />
+                    <span asp-validation-for="ZipCode" class="text-danger"></span>
+                </div>
 
-                    <div class="form-group">
-                        <label asp-for="Address" class="form-label">ULICE A ČÍSLO</label>
-                        <input asp-for="Address" class="form-control custom-input" placeholder="Zadejte ulici a číslo" />
-                        <span asp-validation-for="Address" class="text-danger"></span>
-                    </div>
+                <div class="form-group">
+                    <label asp-for="Address" class="form-label">ULICE A ČÍSLO</label>
+                    <input asp-for="Address" class="form-control custom-input" placeholder="Zadejte ulici a číslo" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
 
-                    <input type="hidden" asp-for="UserId" />
+                <input type="hidden" asp-for="UserId" />
 
-                    <button type="submit" class="btn bg-primary btn-mar btn-my" style="margin-top: 24px;">Vytvořit událost</button>
-                </form>
-            </div>
+                <button type="submit" class="btn bg-primary btn-mar btn-my" style="margin-top: 24px;">Uložit změny</button>
+            </form>
         </div>
     </div>
 </div>
 
 @section Styles {
-    <!-- Input additional csses here -->
     <link href="~/css/Event.css" rel="stylesheet" />
 }
 
 @section Scripts {
-    <!-- Input additional jses here -->
-    <!--<script src="~/js/Create.js"></script>-->
+    <!-- Optional additional scripts -->
 }
