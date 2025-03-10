@@ -8,7 +8,7 @@
 <div class="container">
     <div class="header">
         <h1 class="h1-nomg">@ViewData["Title"]</h1>
-        <a class="add-event-button" asp-controller="Event" asp-action="Create">+</a>
+        <a class="add-event-button" asp-controller="Event" asp-action="Create"><img src="~/icons/plus.svg" alt="Add Icon" /></a>
     </div>
 
     @if (Model != null && Model.Any())
@@ -21,8 +21,8 @@
                         <div class="card-body">
                             <div class="header">
                                 <span class="event-title">@eventItem.Name</span>
-                                <span class="event-favorite">❤</span>
-                            </div>
+                                <img src="~/icons/heart.svg" alt="Heart Icon" />
+                            </div> 
                             <p class="event-details">
                                 @eventItem.Address · @eventItem.StartDate.ToString("dd.MM.yyyy HH:mm")
                             </p>
