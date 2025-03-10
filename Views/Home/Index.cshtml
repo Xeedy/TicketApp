@@ -1,7 +1,51 @@
-﻿@{
-    ViewData["Title"] = "HOMEPAGE IN PROGRESS";
+﻿@model List<EventViewModel>
+
+@{
+    ViewData["Title"] = "HOMEPAGE";
+    var loggedInUserId = User.FindFirstValue("Id");
 }
 
 <div class="container">
-    <h1>@ViewData["Title"]</h1>
+    <div class="header">
+        <h1 class="h1-nomg">@ViewData["Title"]</h1>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+        <a class="add-event-button" asp-controller="Event" asp-action="Create"><img src="~/icons/plus.svg" alt="Add Icon" /></a>
+        }
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var eventItem in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="header">
+                                <span class="event-title">@eventItem.Name</span>
+                                <img src="~/icons/heart.svg" alt="Heart Icon" />
+                            </div>
+                            <p class="event-details">
+                                @eventItem.Address · @eventItem.StartDate.ToString("dd.MM.yyyy HH:mm")
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>Smůla, nic tu není.</p>
+    }
 </div>
+
+@section Styles {
+    <link href="~/css/Event.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <!-- Optional additional scripts -->
+}
