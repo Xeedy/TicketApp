@@ -7,15 +7,21 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var jwtKey = builder.Configuration["Jwt:Key"] ?? "YourSuperSecretKeyHere";
-var keyBytes = Encoding.ASCII.GetBytes(jwtKey);
-
 builder.Services.AddControllersWithViews();
 
+// Logging
+var applicationInsightsConnectionString = builder.Configuration.GetValue<string>("APPLICATIONINSIGHTS_CONNECTION_STRING");
+if (applicationInsightsConnectionString != null)
+    builder.Logging.AddApplicationInsights(config => config.ConnectionString = applicationInsightsConnectionString, _ => { });
+
+// Database
 var connectionString = builder.Configuration.GetConnectionString("Database");
 builder.Services.AddDbContext<DatabaseContext>(options =>
     options.UseSqlServer(connectionString));
 
+// Authentication
+var jwtKey = builder.Configuration["Jwt:Key"] ?? "YourSuperSecretKeyHere";
+var keyBytes = Encoding.ASCII.GetBytes(jwtKey);
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = CookieAuthenticationDefaults.AuthenticationScheme;

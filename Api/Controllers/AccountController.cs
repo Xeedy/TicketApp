@@ -20,6 +20,7 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
     public IActionResult Index()
     {
         var id = User.GetId();
+        
         Log.AccountAccess(logger, id);
         var user = databaseContext.Users.FirstOrDefault(u => u.Id == id);
         if (user == null)
