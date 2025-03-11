@@ -5,13 +5,16 @@
     var loggedInUserId = User.FindFirstValue("Id");
 }
 
-<div class="container">
+
     <div class="header">
         <h1 class="h1-nomg">@ViewData["Title"]</h1>
 
         @if (User.Identity?.IsAuthenticated == true)
         {
-        <a class="add-event-button" asp-controller="Event" asp-action="Create"><img src="~/icons/plus.svg" alt="Add Icon" /></a>
+            <a class="add-event-button" asp-controller="Event" asp-action="Create" style=" margin: inherit;">
+                <img class="icon" src="~/icons/plus.svg" alt="Add Icon" />
+                <span class="text">Vytvořit událost</span>
+            </a>
         }
     </div>
 
@@ -25,7 +28,7 @@
                         <div class="card-body">
                             <div class="header">
                                 <span class="event-title">@eventItem.Name</span>
-                                <img src="~/icons/heart.svg" alt="Heart Icon" />
+                                <!--<img src="~/icons/heart.svg" alt="Heart Icon" />-->
                             </div>
                             <p class="event-details">
                                 @eventItem.Address · @eventItem.StartDate.ToString("dd.MM.yyyy HH:mm")
@@ -40,7 +43,6 @@
     {
         <p>Smůla, nic tu není.</p>
     }
-</div>
 
 @section Styles {
     <link href="~/css/Event.css" rel="stylesheet" />
