@@ -29,6 +29,7 @@ textarea.form-control {
 
 input[type="datetime-local"] {
     padding: 8px;
+    line-height: normal;
 }
 
 h2.section-title {
