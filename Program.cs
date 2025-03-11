@@ -9,10 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-// Logging
-var applicationInsightsConnectionString = builder.Configuration.GetValue<string>("APPLICATIONINSIGHTS_CONNECTION_STRING");
-if (applicationInsightsConnectionString != null)
-    builder.Logging.AddApplicationInsights(config => config.ConnectionString = applicationInsightsConnectionString, _ => { });
+// Logging.
+builder.Services.AddApplicationInsightsTelemetry();
 
 // Database
 var connectionString = builder.Configuration.GetConnectionString("Database");
