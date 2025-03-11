@@ -21,7 +21,7 @@
     @if (Model != null && Model.Any())
     {
         <div class="row">
-            @foreach (var eventItem in Model)
+            @foreach (var eventItem in Model.Where(e => e.StartDate >= DateTime.Now))
             {
                 <div class="col-md-4 mb-4">
                     <div class="card">
