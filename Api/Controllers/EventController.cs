@@ -16,9 +16,28 @@ namespace Application.Api.Controllers
         [HttpGet("index")]
         public IActionResult Index()
         {
-            var allEvents = context.Events.ToList();
+            var loggedInUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("Id");
 
-            var eventViewModels = allEvents.Select(e => new EventViewModel
+            if (string.IsNullOrEmpty(loggedInUserId))
+            {
+                return RedirectToAction("Login", "Account"); // Redirect if not logged in
+            }
+
+            // Check if your UserId is stored as an int or Guid in the database
+            if (!Guid.TryParse(loggedInUserId, out Guid userIdGuid))
+            {
+                logger.LogError("Invalid User ID format: " + loggedInUserId);
+                return RedirectToAction("Error", "Home");
+            }
+
+            var userEvents = context.Events
+                .Where(e => e.UserId == userIdGuid) // Ensure UserId in DB is Guid
+                .OrderBy(e => e.StartDate)
+                .ToList();
+
+            logger.LogInformation($"Found {userEvents.Count} events for user {loggedInUserId}");
+
+            var eventViewModels = userEvents.Select(e => new EventViewModel
             {
                 Id = e.Id,
                 UserId = e.UserId,
@@ -31,8 +50,8 @@ namespace Application.Api.Controllers
                 EndDate = e.EndDate
             }).ToList();
 
-
             return View("Index", eventViewModels);
+
         }
 
         [HttpGet("create")]

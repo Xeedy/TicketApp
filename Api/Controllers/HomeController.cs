@@ -10,7 +10,10 @@ public class HomeController(DatabaseContext context, ILogger<HomeController> log
     [HttpGet("index")]
     public IActionResult Index()
     {
-        var allEvents = context.Events.ToList();
+        var allEvents = context.Events
+        .Where(e => e.EndDate >= DateTime.Now) // Filter out past events
+        .OrderBy(e => e.StartDate) // Optional: Sort by start date
+        .ToList();
 
         var eventViewModels = allEvents.Select(e => new EventViewModel
         {
