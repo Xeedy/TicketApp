@@ -10,7 +10,7 @@
         public DateTime EndDate { get; set; } = DateTime.Now;
         public string City { get; set; } = string.Empty;
         public string Address { get; set; } = string.Empty;
-        public int ZipCode { get; set; } = 0;
+        public string ZipCode { get; set; } = string.Empty;
 
         public Guid UserId { get; set; }
     }

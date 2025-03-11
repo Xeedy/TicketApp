@@ -11,7 +11,7 @@ public class Event
     public required DateTime EndDate { get; set; }
     public required string City { get; set; }
     public required string Address { get; set; }
-    public required int ZipCode { get; set; }
+    public required string ZipCode { get; set; }
     public Guid UserId { get; set; }
     [ForeignKey("UserId")]
     public required UserDo User { get; set; }
