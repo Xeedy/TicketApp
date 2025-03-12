@@ -210,8 +210,11 @@ public class AccountController : Controller
         var user = _databaseContext.Users.FirstOrDefault(u => u.Id == id);
         if (user == null || user.ProfileImageData == null)
         {
-            return NotFound();
+            var defaultImagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images/DefaultProfilePicture.jpg");
+            var defaultImageBytes = System.IO.File.ReadAllBytes(defaultImagePath);
+            return File(defaultImageBytes, "image/jpeg");
         }
+
 
         return File(user.ProfileImageData, "image/jpeg");
     }

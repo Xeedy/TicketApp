@@ -1,7 +1,3 @@
-
-
-
-
 <nav class="navbar navbar-light navbar-expand-lg bg-primary" data-bs-theme="light">
     <div class="container">
         <a class="navbar-brand" style="font-family: 'Unbounded', sans-serif; font-size: 24px; text-transform: none;" asp-controller="Home" asp-action="Index">Lorax</a>
@@ -59,7 +55,7 @@
 
                                 if (string.IsNullOrEmpty(profileImageUrl))
                                 {
-                                    profileImageUrl = Url.Content("~/images/DefaultProfilePicture.jpg");
+                                    <img src="/images/DefaultProfilePicture.jpg" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
                                 }
 
                                 <img src="@profileImageUrl" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
