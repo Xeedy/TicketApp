@@ -7,6 +7,7 @@
     const cityInput = document.querySelector("#City");
     const addressInput = document.querySelector("#Address");
     const descriptionInput = document.querySelector("#Description");
+    const passwordInput = document.querySelector("#Password");
 
     function showValidationMessage(input, message) {
         let errorSpan = input.parentNode.querySelector(".invalid-feedback");
@@ -80,5 +81,9 @@
         if (!isValid) {
             event.preventDefault();
         }
+
+        // Section login
+        // TODO
+        clearValidationMessage(passwordInput);
     });
 });

@@ -15,28 +15,20 @@ using System.Drawing.Imaging;
 namespace Application.Api.Controllers;
 
 [Route("account")]
-public class AccountController : Controller
+public class AccountController(DatabaseContext databaseContext, ILogger<AccountController> logger) : Controller
 {
-    private readonly DatabaseContext _databaseContext;
-    private readonly ILogger<AccountController> _logger;
-
-    public AccountController(DatabaseContext databaseContext, ILogger<AccountController> logger)
-    {
-        _databaseContext = databaseContext;
-        _logger = logger;
-    }
 
     [HttpGet]
     [Authorize]
     public IActionResult Index()
     {
         var id = User.GetId();
-        Log.AccountAccess(_logger, id);
+        Log.AccountAccess(logger, id);
 
-        var user = _databaseContext.Users.FirstOrDefault(u => u.Id == id);
+        var user = databaseContext.Users.FirstOrDefault(u => u.Id == id);
         if (user == null)
         {
-            Log.NoUserFound(_logger, id);
+            Log.NoUserFound(logger, id);
             return NotFound("Uživatel nenalezen.");
         }
 
@@ -57,11 +49,11 @@ public class AccountController : Controller
     [HttpGet("login")]
     public IActionResult Login(string? returnUrl)
     {
-        Log.LoginURLRequest(_logger, returnUrl);
+        Log.LoginURLRequest(logger, returnUrl);
 
         if (User.Identity?.IsAuthenticated == true)
         {
-            Log.UserAuthenticated(_logger);
+            Log.UserAuthenticated(logger);
             return RedirectToAction("Index", "Home");
         }
 
@@ -76,26 +68,26 @@ public class AccountController : Controller
     {
         if (!ModelState.IsValid)
         {
-            Log.InvalidLoginModelState(_logger, model.Email);
+            Log.InvalidLoginModelState(logger, model.Email);
             return View("Login", model);
         }
 
-        Log.LoginAttemptInitiated(_logger, model.Email);
+        Log.LoginAttemptInitiated(logger, model.Email);
 
-        var user = _databaseContext.Users.FirstOrDefault(u => u.Email == model.Email);
+        var user = databaseContext.Users.FirstOrDefault(u => u.Email == model.Email);
         if (user == null)
         {
-            Log.LoginAttemptFailedNoUser(_logger, model.Email);
+            Log.LoginAttemptFailedNoUser(logger, model.Email);
             return View("Login", model with { Message = "Invalid credentials" });
         }
 
         if (!Password.Verify(model.Password, user.PasswordHash, user.PasswordSalt))
         {
-            Log.LoginAttemptFailedInvalidPassword(_logger, model.Email);
+            Log.LoginAttemptFailedInvalidPassword(logger, model.Email);
             return View("Login", model with { Message = "Invalid credentials" });
         }
 
-        Log.SendingLoginRequest(_logger, HttpContext.Request.Path);
+        Log.SendingLoginRequest(logger, HttpContext.Request.Path);
 
         var claims = new List<Claim>
         {
@@ -119,7 +111,7 @@ public class AccountController : Controller
             new ClaimsPrincipal(claimsIdentity),
             authProperties);
 
-        Log.UserLoggedInSuccessfully(_logger, model.Email);
+        Log.UserLoggedInSuccessfully(logger, model.Email);
 
         return string.IsNullOrEmpty(model.ReturnUrl)
             ? RedirectToAction("Index", "Home")
@@ -129,7 +121,7 @@ public class AccountController : Controller
     [HttpGet("register")]
     public IActionResult Register()
     {
-        Log.RegisterPageRequested(_logger);
+        Log.RegisterPageRequested(logger);
         return View("Register", new RegisterViewModel());
     }
 
@@ -138,16 +130,16 @@ public class AccountController : Controller
     {
         if (!ModelState.IsValid)
         {
-            Log.InvalidRegistrationModelState(_logger, model.Email);
+            Log.InvalidRegistrationModelState(logger, model.Email);
             return View("Register", model);
         }
 
-        Log.RegistrationAttempt(_logger, model.Email);
+        Log.RegistrationAttempt(logger, model.Email);
 
-        var existingUser = _databaseContext.Users.FirstOrDefault(u => u.Email == model.Email);
+        var existingUser = databaseContext.Users.FirstOrDefault(u => u.Email == model.Email);
         if (existingUser != null)
         {
-            Log.RegistrationFailedUserExists(_logger, model.Email);
+            Log.RegistrationFailedUserExists(logger, model.Email);
             return View("Register", model with { Message = "Uživatel s tímto emailem již existuje" });
         }
 
@@ -197,25 +189,24 @@ public class AccountController : Controller
             newUser.ProfileImageUrl = Url.Action("GetProfileImage", "Account", new { id = newUser.Id });
         }
 
-        await _databaseContext.Users.AddAsync(newUser);
-        await _databaseContext.SaveChangesAsync();
+        await databaseContext.Users.AddAsync(newUser);
+        await databaseContext.SaveChangesAsync();
 
-        Log.UserRegisteredSuccessfully(_logger, model.Email);
+        Log.UserRegisteredSuccessfully(logger, model.Email);
         return View("RegisterSuccess");
     }
 
     [HttpGet("profileimage/{id}")]
     public IActionResult GetProfileImage(Guid id)
     {
-        var user = _databaseContext.Users.FirstOrDefault(u => u.Id == id);
+        var user = databaseContext.Users.FirstOrDefault(u => u.Id == id);
         if (user == null || user.ProfileImageData == null)
         {
             var defaultImagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images/DefaultProfilePicture.jpg");
             var defaultImageBytes = System.IO.File.ReadAllBytes(defaultImagePath);
             return File(defaultImageBytes, "image/jpeg");
         }
-
-
+        // ODDÌLAT
         return File(user.ProfileImageData, "image/jpeg");
     }
 
@@ -229,7 +220,7 @@ public class AccountController : Controller
         }
 
         var userId = User.GetId();
-        var user = _databaseContext.Users.FirstOrDefault(u => u.Id == userId);
+        var user = databaseContext.Users.FirstOrDefault(u => u.Id == userId);
         if (user == null)
         {
             return NotFound("Uživatel nebyl nalezen.");
@@ -266,8 +257,8 @@ public class AccountController : Controller
         user.ProfileImageData = transcodedData;
         user.ProfileImageUrl = Url.Action("GetProfileImage", "Account", new { id = user.Id });
 
-        _databaseContext.Users.Update(user);
-        await _databaseContext.SaveChangesAsync();
+        databaseContext.Users.Update(user);
+        await databaseContext.SaveChangesAsync();
 
         var imageUrl = Url.Action("GetProfileImage", "Account", new { id = user.Id });
         return Ok(new { ImageUrl = imageUrl });
@@ -277,11 +268,11 @@ public class AccountController : Controller
     public async Task<IActionResult> Logout()
     {
         var userId = User.GetId();
-        Log.UserLoggingOut(_logger, userId);
+        Log.UserLoggingOut(logger, userId);
 
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
 
-        Log.UserLoggedOutSuccessfully(_logger, userId);
+        Log.UserLoggedOutSuccessfully(logger, userId);
         return RedirectToAction("Index", "Home");
     }
 }
