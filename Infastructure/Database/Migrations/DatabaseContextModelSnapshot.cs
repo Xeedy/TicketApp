@@ -64,7 +64,7 @@ namespace Application.Infastructure.Database.Migrations
                     b.ToTable("Events");
                 });
 
-            modelBuilder.Entity("Application.Infastructure.Database.Models.UserDo", b =>
+            modelBuilder.Entity("UserDo", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -90,6 +90,9 @@ namespace Application.Infastructure.Database.Migrations
                         .IsRequired()
                         .HasColumnType("varbinary(max)");
 
+                    b.Property<byte[]>("ProfileImageData")
+                        .HasColumnType("varbinary(max)");
+
                     b.Property<string>("ProfileImageUrl")
                         .HasColumnType("nvarchar(max)");
 
@@ -108,7 +111,7 @@ namespace Application.Infastructure.Database.Migrations
 
             modelBuilder.Entity("Application.Infastructure.Database.Models.Event", b =>
                 {
-                    b.HasOne("Application.Infastructure.Database.Models.UserDo", "User")
+                    b.HasOne("UserDo", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)

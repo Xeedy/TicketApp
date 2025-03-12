@@ -107,7 +107,7 @@ namespace Application.Api.Controllers
                 new(ClaimTypes.Name, user.Nickname),
                 new(ClaimTypes.Email, user.Email),
                 new(ClaimTypes.Role, user.Role),
-                new Claim("ProfileImageUrl", user.ProfileImageUrl ?? "~/images/DefaultProfilePicture.jpg")
+                new Claim("ProfileImageUrl", Url.Action("GetProfileImage", "Account", new { id = user.Id }) ?? "~/images/DefaultProfilePicture.jpg")
             };
 
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
