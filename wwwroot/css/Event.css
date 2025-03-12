@@ -43,11 +43,32 @@ h2.section-title {
     max-width: 800px;
 }
 
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.col-md-4 {
+    display: flex;
+    justify-content: stretch;
+}
+
 .card {
+    display: flex;
     border-radius: 8px;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    height: 100%;
+    align-items: stretch;
+    text-align: left;
 }
 
 .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
     padding: 12px !important
 }
 
@@ -55,7 +76,7 @@ h2.section-title {
     display: flex;
     justify-content: space-between;
     width: 100% !important;
-    margin-bottom: 8px !important;
+    align-items: flex-start;
 }
 
 .event-title {
@@ -64,7 +85,9 @@ h2.section-title {
     font-weight: bold;
     text-transform: none;
     font-size: 24px;
-    color: black
+    color: black;
+    min-height: 48px;
+    flex: 1;
 }
 
 .event-favorite {
@@ -77,6 +100,7 @@ h2.section-title {
     font-size: 14px;
     color: #8C8C8C;
     width: 100%;
+    margin-top: auto;
     margin-bottom: 0 !important;
 }
 

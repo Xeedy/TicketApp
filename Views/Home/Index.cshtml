@@ -1,13 +1,14 @@
 ﻿@model List<EventViewModel>
 
 @{
-    ViewData["Title"] = "HOMEPAGE";
+    ViewData["Title"] = "Domovská stránka";
     var loggedInUserId = User.FindFirstValue("Id");
 }
 
 
     <div class="header">
-        <h1 class="h1-nomg">@ViewData["Title"]</h1>
+
+        <h1>Nadcházející události</h1>
 
         @if (User.Identity?.IsAuthenticated == true)
         {

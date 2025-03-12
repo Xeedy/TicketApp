@@ -1,12 +1,4 @@
 <footer class="pb-3 pt-4">
-    <ul class="nav justify-content-center border-bottom mb-2">
-        <li class="nav-item">
-            @if (Context.Request.RouteValues["controller"]?.ToString() != "Home" || Context.Request.RouteValues["action"]?.ToString() != "Index")
-            {
-                <a asp-controller="Home" asp-action="Index" class="nav-link px-2 text-body-secondary">Back to Home</a>
-            }
-        </li>
-    </ul>
     <p class="text-center text-body-secondary">
         <small>© 2024 Company, Inc</small>
     </p>
