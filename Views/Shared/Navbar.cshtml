@@ -6,7 +6,7 @@
     <div class="container">
         <a class="navbar-brand" style="font-family: 'Unbounded', sans-serif; font-size: 24px; text-transform: none;" asp-controller="Home" asp-action="Index">Lorax</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01"
-                aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+        aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -22,7 +22,7 @@
                 {
                     <li class="nav-item dropdown">
                         <a class="nav-link text-dark dropdown-toggle" href="#" id="eventsDropdown"
-                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             My Events
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="eventsDropdown">
@@ -55,8 +55,13 @@
                         <a asp-controller="Account" asp-action="Index" class="nav-link">
                             @if (User.Identity?.IsAuthenticated == true)
                             {
-                                var profileImageUrl = User.Claims.FirstOrDefault(c => c.Type == "ProfileImageUrl")?.Value
-                                ?? Url.Content("~/images/DefaultProfilePicture.jpg");
+                                var profileImageUrl = User.Claims.FirstOrDefault(c => c.Type == "ProfileImageUrl")?.Value;
+
+                                if (string.IsNullOrEmpty(profileImageUrl))
+                                {
+                                    profileImageUrl = Url.Content("~/images/DefaultProfilePicture.jpg");
+                                }
+
                                 <img src="@profileImageUrl" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
                             }
                         </a>
@@ -65,7 +70,6 @@
                         <a asp-controller="Account" asp-action="Logout" class="btn btn-secondary my-2 my-sm-0 text-dark rounded">Log out</a>
                     </li>
                 </ul>
-
             }
         </div>
     </div>
