@@ -43,3 +43,38 @@ h2 {
     font-family: 'Unbounded', sans-serif !important;
     color: #000000;
 }
+
+.dropdown-menu {
+    background-color: #ff8c00;
+    border-radius: 5px;
+    padding: 0;
+    transition: background-color 0.3s ease, border-radius 0.3s ease;
+}
+/* Apply styles to the items in the 'c' class */
+.dropdown-item {
+    color: #000000;
+    font-weight: 500;
+    transition: background-color 0.3s ease, border-radius 0.3s ease; /* Smooth transition */
+}
+
+/* Hover effect: change background color and slightly adjust the rounding */
+    .dropdown-item:hover {
+        background-color: #ffffff; /* Darker orange when hovered */
+
+    }
+
+/* For the last dropdown item */
+.dropdown-menu li:last-child .dropdown-item:hover {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+/* For the first dropdown item */
+.dropdown-menu li:first-child .dropdown-item:hover {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
