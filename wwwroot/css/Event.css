@@ -122,8 +122,25 @@ h2.section-title {
 }
 
 .down-pad {
-    margin-top: 24px !important; /* Můžete upravit nebo zcela odstranit */
+    margin-top: 24px !important;
     display: flex;
-    align-items: center; /* Vertikální zarovnání na střed */
-    justify-content: flex-start; /* Horizontální zarovnání na začátek */
+    align-items: center;
+    justify-content: flex-start;
+}
+.is-invalid {
+    border-color: #dc3545 !important;
+    background-image: none !important;
+}
+
+input[type="datetime-local"] {
+    position: relative;
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+}
+
+.invalid-feedback {
+    display: block;
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 5px;
 }

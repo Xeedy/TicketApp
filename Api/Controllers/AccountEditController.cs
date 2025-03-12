@@ -4,6 +4,7 @@ using Application.Api.Models;
 using Application.Core;
 using Application.Infastructure.Database;
 using Application.Infastructure.Database.Models;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -100,6 +101,28 @@ namespace Application.Api.Controllers
             databaseContext.Users.Update(user);
             await databaseContext.SaveChangesAsync();
 
+            var claims = new List<Claim>
+            {
+                new("Id", user.Id.ToString()),
+                new(ClaimTypes.Name, user.Nickname),
+                new(ClaimTypes.Email, user.Email),
+                new(ClaimTypes.Role, user.Role),
+                new Claim("ProfileImageUrl", user.ProfileImageUrl ?? "~/images/DefaultProfilePicture.jpg")
+            };
+
+            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var authProperties = new AuthenticationProperties
+            {
+                AllowRefresh = true,
+                IsPersistent = true
+            };
+
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                new ClaimsPrincipal(claimsIdentity),
+                authProperties
+            );
+
             TempData["SuccessMessage"] = "Profile picture was successfully changed.";
             return RedirectToAction("Index", "Account");
         }
@@ -128,21 +151,18 @@ namespace Application.Api.Controllers
                 return RedirectToAction("Index", "Account");
             }
 
-            // Verify old password
             if (!Password.Verify(model.OldPassword, user.PasswordHash, user.PasswordSalt))
             {
                 ModelState.AddModelError("OldPassword", "Old password is incorrect.");
                 return View("ChangePassword", model);
             }
 
-            // Check if new passwords match
             if (model.NewPassword != model.ConfirmNewPassword)
             {
                 ModelState.AddModelError("ConfirmNewPassword", "New passwords do not match.");
                 return View("ChangePassword", model);
             }
 
-            // Create new hash and salt
             var (newSalt, newHash) = Password.Create(model.NewPassword);
             user.PasswordSalt = newSalt;
             user.PasswordHash = newHash;
@@ -152,7 +172,6 @@ namespace Application.Api.Controllers
             TempData["SuccessMessage"] = "Password was successfully changed.";
             return RedirectToAction("Index", "Account");
         }
-
 
         #endregion
     }

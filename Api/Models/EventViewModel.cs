@@ -1,4 +1,6 @@
-﻿namespace Application.Api.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Application.Api.Models
 {
     public class EventViewModel
     {

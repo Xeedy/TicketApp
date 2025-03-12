@@ -86,7 +86,8 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
     new("Id", user.Id.ToString()),
     new(ClaimTypes.Name, user.Nickname),
     new(ClaimTypes.Email, user.Email),
-    new(ClaimTypes.Role, user.Role)
+    new(ClaimTypes.Role, user.Role),
+    new Claim("ProfileImageUrl", user.ProfileImageUrl ?? "~/images/DefaultProfilePicture.jpg"),
 };
 
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
