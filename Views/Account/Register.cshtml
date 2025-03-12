@@ -9,32 +9,32 @@
         <form asp-controller="Account" asp-action="RegisterSubmit" method="post" enctype="multipart/form-data" novalidate="">
             <div>
                 <label asp-for="Email" class="form-label mt-4">Emailová adresa</label>
-                <input asp-for="Email" class="form-control custom-input @ViewData.ValidationClass(model => model.Email)" placeholder="Váš email">
+                <input asp-for="Email" class="form-control custom-input" placeholder="Váš email">
                 <span asp-validation-for="Email" class="invalid-feedback"></span>
             </div>
             <div>
                 <label asp-for="Nickname" class="form-label mt-4">Pøezdívka</label>
-                <input asp-for="Nickname" class="form-control custom-input @ViewData.ValidationClass(model => model.Nickname)" placeholder="Vaše pøezdívka">
+                <input asp-for="Nickname" class="form-control custom-input" placeholder="Vaše pøezdívka">
                 <span asp-validation-for="Nickname" class="invalid-feedback"></span>
             </div>
             <div>
                 <label asp-for="Name" class="form-label mt-4">Køestní jméno</label>
-                <input asp-for="Name" class="form-control custom-input @ViewData.ValidationClass(model => model.Name)" placeholder="Køestní jméno">
+                <input asp-for="Name" class="form-control custom-input" placeholder="Køestní jméno">
                 <span asp-validation-for="Name" class="invalid-feedback"></span>
             </div>
             <div>
                 <label asp-for="Surname" class="form-label mt-4">Pøijmení</label>
-                <input asp-for="Surname" class="form-control custom-input @ViewData.ValidationClass(model => model.Surname)" placeholder="Pøijmení">
+                <input asp-for="Surname" class="form-control custom-input" placeholder="Pøijmení">
                 <span asp-validation-for="Surname" class="invalid-feedback"></span>
             </div>
             <div>
                 <label asp-for="Password" class="form-label mt-4">Heslo</label>
-                <input asp-for="Password" class="form-control custom-input @ViewData.ValidationClass(model => model.Password)" placeholder="Heslo">
+                <input asp-for="Password" class="form-control custom-input" placeholder="Heslo">
                 <span asp-validation-for="Password" class="invalid-feedback"></span>
             </div>
             <div>
                 <label asp-for="PasswordRepeat" class="form-label mt-4">Opakujte heslo</label>
-                <input asp-for="PasswordRepeat" class="form-control custom-input @ViewData.ValidationClass(model => model.PasswordRepeat)" placeholder="Heslo">
+                <input asp-for="PasswordRepeat" class="form-control custom-input" placeholder="Heslo">
                 <span asp-validation-for="PasswordRepeat" class="invalid-feedback"></span>
             </div>
             <div class="mt-4">
@@ -57,3 +57,5 @@
 @section Styles {
     <link href="~/css/authentication.css" rel="stylesheet" />
 }
+
+<script src="~/js/Validation_register.js"></script>

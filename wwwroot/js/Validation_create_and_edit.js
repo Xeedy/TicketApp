@@ -7,7 +7,6 @@
     const cityInput = document.querySelector("#City");
     const addressInput = document.querySelector("#Address");
     const descriptionInput = document.querySelector("#Description");
-    const passwordInput = document.querySelector("#Password");
 
     function showValidationMessage(input, message) {
         let errorSpan = input.parentNode.querySelector(".invalid-feedback");
@@ -41,6 +40,8 @@
         clearValidationMessage(cityInput);
         clearValidationMessage(addressInput);
         clearValidationMessage(descriptionInput);
+
+        
 
         if (startDate < now) {
             showValidationMessage(startDateInput, "Datum zahájení nesmí být v minulosti.");
@@ -78,12 +79,9 @@
             isValid = false;
         }
 
+       
         if (!isValid) {
             event.preventDefault();
         }
-
-        // Section login
-        // TODO
-        clearValidationMessage(passwordInput);
     });
 });
