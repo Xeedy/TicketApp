@@ -19,9 +19,9 @@
     font-weight: 400 !important;
 }
 
-.custom-input::placeholder {
-    color: #B6B6B6 !important;
-}
+    .custom-input::placeholder {
+        color: #B6B6B6 !important;
+    }
 
 textarea.form-control {
     min-height: 100px;
@@ -62,6 +62,9 @@ h2.section-title {
     height: 100%;
     align-items: stretch;
     text-align: left;
+    margin-bottom: 42px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    border: none !important;
 }
 
 .card-body {
@@ -69,7 +72,7 @@ h2.section-title {
     flex-direction: column;
     justify-content: space-between;
     flex-grow: 1;
-    padding: 12px !important
+    padding: 24px !important
 }
 
 .header {
@@ -77,6 +80,24 @@ h2.section-title {
     justify-content: space-between;
     width: 100% !important;
     align-items: flex-start;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    width: 100%;
+}
+
+.footer-a{
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    
+}
+
+.footer-a:hover{
+    text-decoration: underline;
 }
 
 .event-title {
@@ -96,13 +117,19 @@ h2.section-title {
     cursor: pointer;
 }
 
+.event-description{
+    font-size: 16px;
+    padding-bottom: 48px;
+    padding-top: 8px;
+}
+
 .event-details {
     font-size: 14px;
     color: #8C8C8C;
     width: 100%;
-    margin-top: auto;
     margin-bottom: 0 !important;
 }
+
 
 
 .add-event-button {
@@ -122,13 +149,13 @@ h2.section-title {
     white-space: nowrap;
 }
 
-.add-event-button:hover {
-    background-color: var(--hover-color);
-}
+    .add-event-button:hover {
+        background-color: var(--hover-color);
+    }
 
-.add-event-button .text {
-    display: none !important;
-}
+    .add-event-button .text {
+        display: none !important;
+    }
 
 @media (min-width: 768px) {
     .add-event-button .icon {
@@ -141,11 +168,14 @@ h2.section-title {
 }
 
 .down-pad {
-    margin-top: 24px !important;
+    margin-top: 0 !important; 
     display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    align-items: center; 
+    height: 100%; 
 }
+
+
+
 .is-invalid {
     border-color: #dc3545 !important;
     background-image: none !important;

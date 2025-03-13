@@ -8,7 +8,7 @@
 
     <div class="header">
 
-    <h1 class="h1-mg-24">Nadcházející události</h1>
+    <h1 class="h1-mg-24">Události ve Zlíně</h1>
 
         @if (User.Identity?.IsAuthenticated == true)
         {
@@ -24,12 +24,15 @@
         <div class="row">
             @foreach (var eventItem in Model.Where(e => e.EndDate >= DateTime.Now))
             {
-                <div class="col-md-4 mb-4">
+                <div>
                     <div class="card">
                         <div class="card-body">
                             <div class="header">
                                 <span class="event-title">@eventItem.Name</span>
                                 <!--<img src="~/icons/heart.svg" alt="Heart Icon" />-->
+                            </div>
+                            <div>
+                                <p class="event-description">@eventItem.Description</p>
                             </div>
                             <p class="event-details">
                                 @eventItem.Address · @eventItem.StartDate.ToString("dd.MM.yyyy HH:mm")

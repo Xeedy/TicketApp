@@ -18,20 +18,22 @@
         <div class="row">
             @foreach (var eventItem in Model)
             {
-                <div class="col-md-4 mb-4">
+                <div>
                     <div class="card">
                         <div class="card-body">
                             <div class="header">
                                 <span class="event-title">@eventItem.Name</span>
                                <!-- <img src="~/icons/heart.svg" alt="Heart Icon" /> -->
-                            </div> 
+                            </div>
+                            <div>
+                            <p class="event-description">@eventItem.Description</p>
+                            </div>
+                            <div class="footer">
                             <p class="event-details">
                                 @eventItem.Address · @eventItem.StartDate.ToString("dd.MM.yyyy HH:mm")
                             </p>
-                            @if (eventItem.UserId.ToString() == loggedInUserId)
-                            {
-                                <div class="down-pad">
-                                <a asp-controller="Event"
+                            <div class="down-pad">
+                                <a class="footer-a" asp-controller="Event"
                                    asp-action="Edit"
                                    asp-route-id="@eventItem.Id">
                                     Upravit
@@ -43,7 +45,8 @@
                                 </a>
                                 -->
                             </div>
-                            }
+                            </div>
+
                         </div>
                     </div>
                 </div>
