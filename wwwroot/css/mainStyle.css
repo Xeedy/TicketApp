@@ -1,12 +1,27 @@
 ﻿:root {
-    --main-color: #F48925;
-    --bs-primary: var(--main-color)
+    --primary-color: #F48925;
+    --hover-color: #FCA359;
+    --bs-primary: var(--primary-color)
 }
 
 .navbar {
-    text-transform: none;
+    font-family: 'Unbounded', sans-serif;
     font-size: 18px;
-    padding: 12px;
+    text-transform: none;
+    padding: 10px;
+}
+
+.navbar-title {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.navbar-btn {
+    text-decoration: none;
+}
+
+.navbar-btn:hover {
+    text-decoration: underline;
 }
 
 body {
@@ -15,7 +30,12 @@ body {
     font-weight: normal;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: 'Unbounded', sans-serif;
     letter-spacing: 0;
     font-weight: bold;
@@ -24,6 +44,10 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 {
     font-size: 26px;
+}
+
+.h1-mg-24 {
+    margin-bottom: 24px !important
 }
 
 h2 {
@@ -36,45 +60,15 @@ h2 {
     width: 100%;
     padding: 16px;
     font-size: 16px;
-    font-weight: 600 ;
-    background-color: #ff8c00;
+    font-weight: 600;
+    background-color: var(--primary-color);
     text-align: center;
     text-transform: none;
     font-family: 'Unbounded', sans-serif !important;
     color: #000000;
 }
 
-.dropdown-menu {
-    background-color: #ff8c00;
-    border-radius: 5px;
-    padding: 0;
-    transition: background-color 0.3s ease, border-radius 0.3s ease;
-}
-/* Apply styles to the items in the 'c' class */
-.dropdown-item {
+.btn-my:hover {
+    background-color: var(--hover-color);
     color: #000000;
-    font-weight: 500;
-    transition: background-color 0.3s ease, border-radius 0.3s ease; /* Smooth transition */
-}
-
-/* Hover effect: change background color and slightly adjust the rounding */
-    .dropdown-item:hover {
-        background-color: #ffffff; /* Darker orange when hovered */
-
-    }
-
-/* For the last dropdown item */
-.dropdown-menu li:last-child .dropdown-item:hover {
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-}
-
-/* For the first dropdown item */
-.dropdown-menu li:first-child .dropdown-item:hover {
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
 }

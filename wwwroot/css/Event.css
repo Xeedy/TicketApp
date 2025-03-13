@@ -106,7 +106,7 @@ h2.section-title {
 
 
 .add-event-button {
-    background-color: #F48925;
+    background-color: var(--primary-color);
     color: black;
     border: none;
     border-radius: 5px;
@@ -123,7 +123,7 @@ h2.section-title {
 }
 
 .add-event-button:hover {
-    background-color: #d86c1a;
+    background-color: var(--hover-color);
 }
 
 .add-event-button .text {
@@ -138,11 +138,6 @@ h2.section-title {
     .add-event-button .text {
         display: inline !important;
     }
-}
-
-.h1-nomg{
-    margin-top: 5px !important;
-    margin-bottom: 10px !important
 }
 
 .down-pad {

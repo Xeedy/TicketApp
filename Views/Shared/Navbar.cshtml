@@ -1,69 +1,53 @@
 <nav class="navbar navbar-light navbar-expand-lg bg-primary" data-bs-theme="light">
-    <div class="container">
-        <a class="navbar-brand" style="font-family: 'Unbounded', sans-serif; font-size: 24px; text-transform: none;" asp-controller="Home" asp-action="Index">Lorax</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01"
-        aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+    <div class="container" style="padding: 0px;">
+        <a class="navbar-brand navbar-title" asp-controller="Home" asp-action="Index">
+            Lorax
+        </a>
 
-        <div class="collapse navbar-collapse" id="navbarColor01">
-            <ul class="navbar-nav me-auto mt-3 mt-sm-0">
-                <li class="nav-item">
-                    <a asp-controller="Home" asp-action="Index" class="nav-link text-dark">
-                        Domov
-                    </a>
-                </li>
-
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <li class="nav-item dropdown">
-                        <a class="nav-link text-dark dropdown-toggle" href="#" id="eventsDropdown"
-                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Moje události
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="eventsDropdown">
-                            <li>
-                                <a class="dropdown-item" asp-controller="Event" asp-action="Index">
-                                    Události
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" asp-controller="Event" asp-action="Create">
-                                    Vytvořit událost
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                }
-            </ul>
-
+        <div class="collapse navbar-collapse ms-auto">
             @if (User.Identity?.IsAuthenticated == false)
             {
-                <div class="d-flex gap-2">
-                    <a asp-controller="Account" asp-action="Login" class="btn btn-secondary my-2 my-sm-0 text-dark rounded">Přihlásit se</a>
-                    <a asp-controller="Account" asp-action="Register" class="btn btn-secondary my-2 my-sm-0 text-dark rounded">Registrace</a>
-                </div>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item m-0" style="margin-right: 16px !important;">
+                        <a asp-controller="Account" asp-action="Login" class="navbar-btn">Přihlásit se</a>
+                    </li>
+                    <li class="nav-item m-0">
+                        <a asp-controller="Account" asp-action="Register" class="navbar-btn">Registrace</a>
+                    </li>
+
+                </ul>
             }
             else
             {
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a asp-controller="Account" asp-action="Index" class="nav-link m-0">
-                            @if (User.Identity?.IsAuthenticated == true)
-                            {
-                                var profileImageUrl = User.Claims.FirstOrDefault(c => c.Type == "ProfileImageUrl")?.Value;
+                <ul class="navbar-nav ms-auto">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item m-0" style="margin-right: 16px !important;">
+                            <a class="navbar-btn" asp-controller="Event" asp-action="Index">
+                                Události
+                            </a>
 
-                                if (string.IsNullOrEmpty(profileImageUrl))
+                        </li>
+                    }
+                    <!--
+                        <li class="nav-item">
+                            <a asp-controller="Account" asp-action="Index" class="nav-link m-0">
+                                @if (User.Identity?.IsAuthenticated == true)
                                 {
-                                    <img src="/images/DefaultProfilePicture.jpg" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
-                                }
+                                        var profileImageUrl = User.Claims.FirstOrDefault(c => c.Type == "ProfileImageUrl")?.Value;
 
-                                <img src="@profileImageUrl" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
-                            }
-                        </a>
-                    </li>
-                    <li class="nav-item m-0" style="display: flex; align-items: center;">
-                        <a asp-controller="Account" asp-action="Logout" class="btn btn-secondary my-2 my-sm-0 text-dark rounded" >Odhlásit se</a>
+                                        if (string.IsNullOrEmpty(profileImageUrl))
+                                        {
+                                                <img src="/images/DefaultProfilePicture.jpg" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
+                                        }
+
+                                        <img src="@profileImageUrl" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
+                                }
+                            </a>
+                        </li>
+                    -->
+                    <li class="nav-item m-0">
+                        <a asp-controller="Account" asp-action="Logout" class="navbar-btn">Odhlásit se</a>
                     </li>
                 </ul>
             }
@@ -72,6 +56,5 @@
 </nav>
 
 @section Styles {
-    <!-- Input additional csses here -->
     <link href="~/css/mainStyle.css" rel="stylesheet" />
 }
