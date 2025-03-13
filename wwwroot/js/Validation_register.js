@@ -29,8 +29,8 @@
             isValid = false;
         }
 
-        if (nickname.value.length < 1 || nickname.value.length > 20) {
-            showError(nickname, "Přezdívka musí mít 1-20 znaků.");
+        if (nickname.value.length < 3 || nickname.value.length > 20) {
+            showError(nickname, "Přezdívka musí mít 3-20 znaků.");
             isValid = false;
         }
 

@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Application.Logging;
 using System.Drawing.Imaging;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Api.Controllers;
 
@@ -29,7 +30,7 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         if (user == null)
         {
             Log.NoUserFound(logger, id);
-            return NotFound("U�ivatel nenalezen.");
+            return NotFound("Uživatel nenalezen.");
         }
 
         var profileImageUrl = user.ProfileImageData != null
@@ -78,13 +79,13 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         if (user == null)
         {
             Log.LoginAttemptFailedNoUser(logger, model.Email);
-            return View("Login", model with { Message = "Invalid credentials" });
+            return View("Login", model with { Message = "Neplatné přihlašovací údaje." });
         }
 
         if (!Password.Verify(model.Password, user.PasswordHash, user.PasswordSalt))
         {
             Log.LoginAttemptFailedInvalidPassword(logger, model.Email);
-            return View("Login", model with { Message = "Invalid credentials" });
+            return View("Login", model with { Message = "Neplatné přihlašovací údaje." });
         }
 
         Log.SendingLoginRequest(logger, HttpContext.Request.Path);
@@ -140,7 +141,20 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         if (existingUser != null)
         {
             Log.RegistrationFailedUserExists(logger, model.Email);
-            return View("Register", model with { Message = "U�ivatel s t�mto emailem ji� existuje" });
+            ModelState.AddModelError("Email", "Uživatel s tímto emailem již existuje");
+            return View("Register", model);
+        }
+
+        if (model.Password != model.PasswordRepeat)
+        {
+            ModelState.AddModelError("PasswordRepeat", "Hesla se neshodují.");
+            return View("Register", model);
+        }
+
+        if (!IsValidPassword(model.Password))
+        {
+            ModelState.AddModelError("Password", "Heslo musí mít alespoň 6 znaků, obsahovat velké písmeno, číslo a speciální znak.");
+            return View("Register", model);
         }
 
         var (passwordSalt, passwordHash) = Password.Create(model.Password);
@@ -196,6 +210,13 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         return View("RegisterSuccess");
     }
 
+    private bool IsValidPassword(string password)
+    {
+        var passwordRegex = new System.Text.RegularExpressions.Regex(@"^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+={}\[\]:;""'<>,.?/-]).{6,}$");
+        return passwordRegex.IsMatch(password);
+    }
+
+
     [HttpGet("profileimage/{id}")]
     public IActionResult GetProfileImage(Guid id)
     {
@@ -206,7 +227,7 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
             var defaultImageBytes = System.IO.File.ReadAllBytes(defaultImagePath);
             return File(defaultImageBytes, "image/jpeg");
         }
-        // ODD�LAT
+        // ODDĚLAT
         return File(user.ProfileImageData, "image/jpeg");
     }
 
@@ -216,14 +237,14 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
     {
         if (profileImage == null || profileImage.Length == 0)
         {
-            return BadRequest("Nebyl nahr�n ��dn� soubor.");
+            return BadRequest("Nebyl nahrán žádný soubor.");
         }
 
         var userId = User.GetId();
         var user = databaseContext.Users.FirstOrDefault(u => u.Id == userId);
         if (user == null)
         {
-            return NotFound("U�ivatel nebyl nalezen.");
+            return NotFound("Uživatel nebyl nalezen.");
         }
 
         byte[] imageData;

@@ -6,44 +6,49 @@
 <div class="row justify-content-center">
     <div class="col-sm-12 col-md-10 col-lg-7 col-xl-5">
         <h1>@ViewData["Title"]</h1>
-        <form asp-controller="Account" asp-action="RegisterSubmit" method="post" enctype="multipart/form-data" novalidate="">
+        <form asp-controller="Account" asp-action="RegisterSubmit" method="post" enctype="multipart/form-data" novalidate>
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
             <div>
                 <label asp-for="Email" class="form-label mt-4">Emailová adresa</label>
                 <input asp-for="Email" class="form-control custom-input" placeholder="Váš email">
-                <span asp-validation-for="Email" class="invalid-feedback"></span>
+                <span asp-validation-for="Email" class="text-danger"></span>
             </div>
             <div>
                 <label asp-for="Nickname" class="form-label mt-4">Přezdívka</label>
                 <input asp-for="Nickname" class="form-control custom-input" placeholder="Vaše přezdívka">
-                <span asp-validation-for="Nickname" class="invalid-feedback"></span>
+                <span asp-validation-for="Nickname" class="text-danger"></span>
             </div>
             <div>
                 <label asp-for="Name" class="form-label mt-4">Křestní jméno</label>
                 <input asp-for="Name" class="form-control custom-input" placeholder="Křestní jméno">
-                <span asp-validation-for="Name" class="invalid-feedback"></span>
+                <span asp-validation-for="Name" class="text-danger"></span>
             </div>
             <div>
-                <label asp-for="Surname" class="form-label mt-4">Přijmení</label>
-                <input asp-for="Surname" class="form-control custom-input" placeholder="Přijmení">
-                <span asp-validation-for="Surname" class="invalid-feedback"></span>
+                <label asp-for="Surname" class="form-label mt-4">Příjmení</label>
+                <input asp-for="Surname" class="form-control custom-input" placeholder="Příjmení">
+                <span asp-validation-for="Surname" class="text-danger"></span>
             </div>
             <div>
                 <label asp-for="Password" class="form-label mt-4">Heslo</label>
                 <input asp-for="Password" class="form-control custom-input" placeholder="Heslo">
-                <span asp-validation-for="Password" class="invalid-feedback"></span>
+                <span asp-validation-for="Password" class="text-danger"></span>
             </div>
             <div>
                 <label asp-for="PasswordRepeat" class="form-label mt-4">Opakujte heslo</label>
                 <input asp-for="PasswordRepeat" class="form-control custom-input" placeholder="Heslo">
-                <span asp-validation-for="PasswordRepeat" class="invalid-feedback"></span>
+                <span asp-validation-for="PasswordRepeat" class="text-danger"></span>
             </div>
             <div class="mt-4">
                 <label asp-for="ProfileImage" class="form-label">Profilový obrázek</label>
                 <input asp-for="ProfileImage" class="form-control custom-input" type="file" />
-                <span asp-validation-for="ProfileImage" class="invalid-feedback"></span>
+                <span asp-validation-for="ProfileImage" class="text-danger"></span>
             </div>
+
             <button type="submit" class="btn btn-primary w-100 mt-4 btn-my">Založit účet</button>
         </form>
+
 
         @if (!string.IsNullOrWhiteSpace(Model.Message))
         {
@@ -58,4 +63,4 @@
     <link href="~/css/authentication.css" rel="stylesheet" />
 }
 
-<script src="~/js/Validation_register.js"></script>
+ <script src="~/js/Validation_register.js"></script> 
