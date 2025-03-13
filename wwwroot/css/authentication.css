@@ -10,3 +10,10 @@
 .custom-input::placeholder {
     color: #B6B6B6 !important;
 }
+
+.form-label {
+    font-weight: 500 !important;
+    font-size: 10px;
+    margin-bottom: 4px !important;
+    color: #8C8C8C !important;
+}
