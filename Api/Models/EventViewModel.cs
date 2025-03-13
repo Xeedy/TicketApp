@@ -8,7 +8,7 @@ namespace Application.Api.Models
         public Guid Id { get; set; }
 
         [Required(ErrorMessage = "Název události je povinný.")]
-        [MinLength(1, ErrorMessage = "Název musí mít alespoň 1 znaky.")]
+        [MinLength(1, ErrorMessage = "Název musí obsahovat alespoň 1 znak.")]
         public string Name { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Popis události je povinný.")]
@@ -22,11 +22,11 @@ namespace Application.Api.Models
         public DateTime EndDate { get; set; } = DateTime.Now;
 
         [Required(ErrorMessage = "Město je povinné.")]
-        [MinLength(2, ErrorMessage = "Město musí mít alespoň 2 znaky.")]
+        [MinLength(2, ErrorMessage = "Město musí obsahovat alespoň 2 znaky.")]
         public string City { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Adresa je povinná.")]
-        [RegularExpression(@"^[\p{L}]{2,}[ ,]\d+$", ErrorMessage = "Adresa musí být ve formátu: Adresa č.p. nebo Adresa, č.p.")]
+        [RegularExpression(@"^[\p{L}]{2,}[ ,]\d+$", ErrorMessage = "Adresa musí být ve formátu: Adresa č.p. nebo adresa,č.p")]
         public string Address { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "PSČ je povinné.")]
