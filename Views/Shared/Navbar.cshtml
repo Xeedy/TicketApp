@@ -19,17 +19,17 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link text-dark dropdown-toggle" href="#" id="eventsDropdown"
                            role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Moje události
+                            Moje udÃ¡losti
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="eventsDropdown">
                             <li>
                                 <a class="dropdown-item" asp-controller="Event" asp-action="Index">
-                                    Události
+                                    UdÃ¡losti
                                 </a>
                             </li>
                             <li>
                                 <a class="dropdown-item" asp-controller="Event" asp-action="Create">
-                                    Vytvoøit událost
+                                    VytvoÅ™it udÃ¡lost
                                 </a>
                             </li>
                         </ul>
@@ -40,7 +40,7 @@
             @if (User.Identity?.IsAuthenticated == false)
             {
                 <div class="d-flex gap-2">
-                    <a asp-controller="Account" asp-action="Login" class="btn btn-secondary my-2 my-sm-0 text-dark rounded">Pøihlásit se</a>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-secondary my-2 my-sm-0 text-dark rounded">PÅ™ihlÃ¡sit se</a>
                     <a asp-controller="Account" asp-action="Register" class="btn btn-secondary my-2 my-sm-0 text-dark rounded">Registrace</a>
                 </div>
             }
@@ -63,7 +63,7 @@
                         </a>
                     </li>
                     <li class="nav-item m-0" style="display: flex; align-items: center;">
-                        <a asp-controller="Account" asp-action="Logout" class="btn btn-secondary my-2 my-sm-0 text-dark rounded" >Odhlásit se</a>
+                        <a asp-controller="Account" asp-action="Logout" class="btn btn-secondary my-2 my-sm-0 text-dark rounded" >OdhlÃ¡sit se</a>
                     </li>
                 </ul>
             }

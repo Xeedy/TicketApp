@@ -1,6 +1,6 @@
 @model AccountViewModel
 @{
-    ViewData["Title"] = "Váš úèet";
+    ViewData["Title"] = "VÃ¡Å¡ ÃºÄet";
 }
 
 <div class="row justify-content-center">
@@ -8,19 +8,19 @@
         <h1>@ViewData["Title"]</h1>
         <form>
             <div class="mb-3">
-                <label asp-for="Nickname" class="form-label mt-4">Pøezdívka</label>
+                <label asp-for="Nickname" class="form-label mt-4">PÅ™ezdÃ­vka</label>
                 <input asp-for="Nickname" class="form-control" disabled />
             </div>
             <div class="mb-3">
-                <label asp-for="Email" class="form-label mt-4">Emailová adresa</label>
+                <label asp-for="Email" class="form-label mt-4">EmailovÃ¡ adresa</label>
                 <input asp-for="Email" class="form-control" disabled />
             </div>
             <div class="mb-3">
-                <label asp-for="Name" class="form-label mt-4">Køestní jméno</label>
+                <label asp-for="Name" class="form-label mt-4">KÅ™estnÃ­ jmÃ©no</label>
                 <input asp-for="Name" class="form-control" disabled />
             </div>
             <div class="mb-3">
-                <label asp-for="Surname" class="form-label mt-4">Pøíjmení</label>
+                <label asp-for="Surname" class="form-label mt-4">PÅ™ijmenÃ­</label>
                 <input asp-for="Surname" class="form-control" disabled />
             </div>
             <div class="mb-3">
@@ -28,7 +28,7 @@
                 <input asp-for="Role" class="form-control" disabled />
             </div>
             <div class="mb-3">
-                <label class="form-label mt-4">Profilovı obrázek</label>
+                <label class="form-label mt-4">ProfilovÃ½ obrÃ¡zek</label>
                 @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
                 {
                     <div>
@@ -37,13 +37,13 @@
                 }
                 else
                 {
-                    <p>Nemáte nastavenı profilovı obrázek</p>
+                    <p>NemÃ¡te nastavenÃ½ profilovÃ½ obrÃ¡zek</p>
                 }
             </div>
             <div class="mb-3">
-                <a asp-controller="AccountEdit" asp-action="EditNickname" class="btn btn-secondary me-2">Zmìna pøezdívky</a>
-                <a asp-controller="AccountEdit" asp-action="EditProfileImage" class="btn btn-secondary me-2">Zmìna profilového obrázku</a>
-                <a asp-controller="AccountEdit" asp-action="ChangePassword" class="btn btn-secondary">Zmìna hesla</a>
+                <a asp-controller="AccountEdit" asp-action="EditNickname" class="btn btn-secondary me-2">ZmÄ›na pÅ™ezdÃ­vky</a>
+                <a asp-controller="AccountEdit" asp-action="EditProfileImage" class="btn btn-secondary me-2">ZmÄ›na profilovÃ©ho obrÃ¡zku</a>
+                <a asp-controller="AccountEdit" asp-action="ChangePassword" class="btn btn-secondary">ZmÄ›na hesla</a>
             </div>
         </form>
     </div>

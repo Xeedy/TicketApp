@@ -1,6 +1,6 @@
 @model LoginViewModel
 @{
-    ViewData["Title"] = "Pøihlásit se";
+    ViewData["Title"] = "PÅ™ihlÃ¡sit se";
 }
 
 <div class="row justify-content-center">
@@ -9,8 +9,8 @@
         <form asp-controller="Account" asp-action="LoginSubmit" method="post" novalidate="">
             <input type="hidden" asp-for="ReturnUrl" />
             <div>
-                <label asp-for="Email" class="form-label mt-4">Emailová adresa</label>
-                <input asp-for="Email" class="form-control custom-input @ViewData.ValidationClass(model => model.Email)" placeholder="Vaše emailová adresa">
+                <label asp-for="Email" class="form-label mt-4">EmailovÃ¡ adresa</label>
+                <input asp-for="Email" class="form-control custom-input @ViewData.ValidationClass(model => model.Email)" placeholder="Vaï¿½e emailovï¿½ adresa">
                 <span asp-validation-for="Email" class="invalid-feedback"></span>
             </div>
             <div>
@@ -18,7 +18,7 @@
                 <input asp-for="Password" class="form-control custom-input @ViewData.ValidationClass(model => model.Password)" placeholder="Zadejte heslo">
                 <span asp-validation-for="Password" class="invalid-feedback"></span>
             </div>
-            <button type="submit" class="btn btn-primary w-100 mt-4 btn-my">Pøihlásit se</button>
+            <button type="submit" class="btn btn-primary w-100 mt-4 btn-my">PÅ™ihlÃ¡sit se</button>
         </form>
 
         @if (string.IsNullOrWhiteSpace(Model.Message) == false)
