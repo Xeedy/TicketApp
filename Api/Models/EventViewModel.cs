@@ -8,7 +8,7 @@ namespace Application.Api.Models
         public Guid Id { get; set; }
 
         [Required(ErrorMessage = "Název události je povinný.")]
-        [MinLength(3, ErrorMessage = "Název musí mít alespoň 3 znaky.")]
+        [MinLength(1, ErrorMessage = "Název musí mít alespoň 1 znaky.")]
         public string Name { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Popis události je povinný.")]
