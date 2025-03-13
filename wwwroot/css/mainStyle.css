@@ -11,9 +11,20 @@
     padding: 10px;
 }
 
+@media (max-width: 512px) {
+    .nav-cont {
+        padding: 0;
+    }
+}
+
 .navbar-title {
     font-size: 24px;
     font-weight: 900;
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
 }
 
 .navbar-btn {

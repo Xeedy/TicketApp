@@ -1,10 +1,15 @@
 <nav class="navbar navbar-light navbar-expand-lg bg-primary" data-bs-theme="light">
-    <div class="container" style="padding: 0px;">
+    <div class="container nav-cont">
         <a class="navbar-brand navbar-title" asp-controller="Home" asp-action="Index">
             Lorax
         </a>
 
-        <div class="collapse navbar-collapse ms-auto">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01"
+                aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation" style="padding: 0px; margin:0px;">
+            <img src="/icons/menu.svg" alt="menu" class="nav-icon">
+        </button>
+
+        <div class="collapse navbar-collapse ms-auto" id="navbarColor01">
             @if (User.Identity?.IsAuthenticated == false)
             {
                 <ul class="navbar-nav ms-auto">
