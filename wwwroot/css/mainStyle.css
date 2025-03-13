@@ -29,6 +29,7 @@
 
 .navbar-btn {
     text-decoration: none;
+    font-weight: 400;
 }
 
 .navbar-btn:hover {
