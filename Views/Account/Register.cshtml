@@ -8,23 +8,23 @@
         <h1>@ViewData["Title"]</h1>
         <form asp-controller="Account" asp-action="RegisterSubmit" method="post" enctype="multipart/form-data" novalidate="">
             <div>
-                <label asp-for="Email" class="form-label mt-4">Emailov· adresa</label>
-                <input asp-for="Email" class="form-control custom-input" placeholder="V·ö email">
+                <label asp-for="Email" class="form-label mt-4">Emailov√° adresa</label>
+                <input asp-for="Email" class="form-control custom-input" placeholder="V√°≈° email">
                 <span asp-validation-for="Email" class="invalid-feedback"></span>
             </div>
             <div>
-                <label asp-for="Nickname" class="form-label mt-4">P¯ezdÌvka</label>
-                <input asp-for="Nickname" class="form-control custom-input" placeholder="Vaöe p¯ezdÌvka">
+                <label asp-for="Nickname" class="form-label mt-4">P≈ôezd√≠vka</label>
+                <input asp-for="Nickname" class="form-control custom-input" placeholder="Va≈°e p≈ôezd√≠vka">
                 <span asp-validation-for="Nickname" class="invalid-feedback"></span>
             </div>
             <div>
-                <label asp-for="Name" class="form-label mt-4">K¯estnÌ jmÈno</label>
-                <input asp-for="Name" class="form-control custom-input" placeholder="K¯estnÌ jmÈno">
+                <label asp-for="Name" class="form-label mt-4">K≈ôestn√≠ jm√©no</label>
+                <input asp-for="Name" class="form-control custom-input" placeholder="K≈ôestn√≠ jm√©no">
                 <span asp-validation-for="Name" class="invalid-feedback"></span>
             </div>
             <div>
-                <label asp-for="Surname" class="form-label mt-4">P¯ijmenÌ</label>
-                <input asp-for="Surname" class="form-control custom-input" placeholder="P¯ijmenÌ">
+                <label asp-for="Surname" class="form-label mt-4">P≈ôijmen√≠</label>
+                <input asp-for="Surname" class="form-control custom-input" placeholder="P≈ôijmen√≠">
                 <span asp-validation-for="Surname" class="invalid-feedback"></span>
             </div>
             <div>
@@ -38,11 +38,11 @@
                 <span asp-validation-for="PasswordRepeat" class="invalid-feedback"></span>
             </div>
             <div class="mt-4">
-                <label asp-for="ProfileImage" class="form-label">Profilov˝ obr·zek</label>
+                <label asp-for="ProfileImage" class="form-label">Profilov√Ω obr√°zek</label>
                 <input asp-for="ProfileImage" class="form-control custom-input" type="file" />
                 <span asp-validation-for="ProfileImage" class="invalid-feedback"></span>
             </div>
-            <button type="submit" class="btn btn-primary w-100 mt-4 btn-my">Zaloûit ˙Ëet</button>
+            <button type="submit" class="btn btn-primary w-100 mt-4 btn-my">Zalo≈æit √∫ƒçet</button>
         </form>
 
         @if (!string.IsNullOrWhiteSpace(Model.Message))
