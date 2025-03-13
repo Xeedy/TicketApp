@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace Application.Api.Models
 {
@@ -6,12 +7,30 @@ namespace Application.Api.Models
     {
         public Guid Id { get; set; }
 
+        [Required(ErrorMessage = "Název události je povinný.")]
+        [MinLength(3, ErrorMessage = "Název musí mít alespoň 3 znaky.")]
         public string Name { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Popis události je povinný.")]
+        [MinLength(10, ErrorMessage = "Popis musí obsahovat alespoň 10 znaků.")]
         public string Description { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Datum zahájení je povinné.")]
         public DateTime StartDate { get; set; } = DateTime.Now;
+
+        [Required(ErrorMessage = "Datum ukončení je povinné.")]
         public DateTime EndDate { get; set; } = DateTime.Now;
+
+        [Required(ErrorMessage = "Město je povinné.")]
+        [MinLength(2, ErrorMessage = "Město musí mít alespoň 2 znaky.")]
         public string City { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Adresa je povinná.")]
+        [RegularExpression(@"^[\p{L}]{2,}[ ,]\d+$", ErrorMessage = "Adresa musí být ve formátu: Adresa č.p. nebo Adresa, č.p.")]
         public string Address { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "PSČ je povinné.")]
+        [RegularExpression(@"^\d{3} ?\d{2}$", ErrorMessage = "PSČ musí být ve formátu 12345 nebo 123 45.")]
         public string ZipCode { get; set; } = string.Empty;
 
         public Guid UserId { get; set; }

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Application.Infastructure.Database;
@@ -88,6 +88,17 @@ namespace Application.Api.Controllers
                 return Unauthorized();
             }
 
+            if (model.StartDate < DateTime.Now)
+            {
+                ModelState.AddModelError("StartDate", "Datum zahájení nesmí být v minulosti.");
+                return View("Create", model);
+            }
+
+            if (model.EndDate < model.StartDate)
+            {
+                ModelState.AddModelError("EndDate", "Datum ukončení nesmí být před datem zahájení.");
+                return View("Create", model);
+            }
 
             var user = await context.Users.FindAsync(userId);
             if (user == null)
