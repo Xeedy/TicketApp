@@ -34,23 +34,26 @@
 
                         </li>
                     }
-                    <!--
-                        <li class="nav-item">
-                            <a asp-controller="Account" asp-action="Index" class="nav-link m-0">
-                                @if (User.Identity?.IsAuthenticated == true)
+                    <li class="nav-item m-0">
+                        <a asp-controller="Account" asp-action="Index" class="nav-link m-0">
+                            @(User.Identity?.Name ?? "User")
+                            <!--
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                var profileImageUrl = User.Claims.FirstOrDefault(c => c.Type == "ProfileImageUrl")?.Value;
+                                if (string.IsNullOrEmpty(profileImageUrl))
                                 {
-                                        var profileImageUrl = User.Claims.FirstOrDefault(c => c.Type == "ProfileImageUrl")?.Value;
-
-                                        if (string.IsNullOrEmpty(profileImageUrl))
-                                        {
-                                                <img src="/images/DefaultProfilePicture.jpg" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
-                                        }
-
-                                        <img src="@profileImageUrl" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
+                                                                <img src="/images/DefaultProfilePicture.jpg" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
                                 }
-                            </a>
-                        </li>
-                    -->
+                                else
+                                {
+                                                                <img src="@profileImageUrl" alt="Profile Image" class="rounded-circle" style="width:40px; height:40px;" />
+                                }
+                            }
+                            -->
+                        </a>
+                    </li>
+
                     <li class="nav-item m-0">
                         <a asp-controller="Account" asp-action="Logout" class="navbar-btn">Odhlásit se</a>
                     </li>
