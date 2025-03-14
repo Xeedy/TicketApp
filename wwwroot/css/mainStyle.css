@@ -1,6 +1,7 @@
 ﻿:root {
     --primary-color: #F48925;
     --hover-color: #FCA359;
+    --background-color: #FAFAFA;
     --bs-primary: var(--primary-color)
 }
 
@@ -42,6 +43,7 @@ body {
     font-size: 16px;
     font-weight: normal;
     letter-spacing: 0 !important;
+    background-color: var(--background-color);
 }
 
 h1,
