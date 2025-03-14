@@ -32,6 +32,7 @@
 .navbar-btn {
     text-decoration: none;
     font-weight: 400;
+    transition: background 0.2s ease-in-out;
 }
 
 .navbar-btn:hover {
@@ -44,6 +45,13 @@ body {
     font-weight: normal;
     letter-spacing: 0 !important;
     background-color: var(--background-color);
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    width: 100% !important;
+    align-items: center;
+    margin-bottom: 24px;
 }
 
 h1,
@@ -82,6 +90,7 @@ h2 {
     text-transform: none;
     font-family: 'Unbounded', sans-serif !important;
     color: #000000;
+    transition: background 0.2s ease-in-out;
 }
 
 .btn-my:hover {

@@ -66,6 +66,7 @@ h2.section-title {
     margin-bottom: 42px;
     box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.03);
     border: none !important;
+    transition: background 0.2s ease-in-out;
 }
 
 .card:hover {
@@ -80,7 +81,7 @@ h2.section-title {
     padding: 24px !important
 }
 
-.header {
+.header-card {
     display: flex;
     justify-content: space-between;
     width: 100% !important;
@@ -94,12 +95,12 @@ h2.section-title {
     width: 100%;
 }
 
-.footer-a{
+.footer-a {
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
     letter-spacing: 0px;
-    
+    transition: background 0.2s ease-in-out;
 }
 
 .footer-a:hover{
