@@ -24,6 +24,10 @@
     color: #B6B6B6 !important;
 }
 
+.custom-input:focus {
+    box-shadow: 0 0 0 .06rem #C5C5C5 !important;
+}
+
 textarea.form-control {
     min-height: 100px;
 }
