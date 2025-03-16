@@ -26,7 +26,7 @@ namespace Application.Api.Models
         public string City { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Adresa je povinná.")]
-        [RegularExpression(@"^[\p{L}]{2,}[ ,]\d+$", ErrorMessage = "Adresa musí být ve formátu: Adresa č.p. nebo adresa,č.p")]
+        [RegularExpression(@"^[\p{L}0-9\s.,\/-]+$", ErrorMessage = "Adresa musí obsahovat pouze písmena, čísla, čárky, mezery, lomítka nebo pomlčky.")]
         public string Address { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "PSČ je povinné.")]

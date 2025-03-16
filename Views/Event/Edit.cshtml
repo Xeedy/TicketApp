@@ -41,26 +41,20 @@
                     <span asp-validation-for="EndDate" class="text-danger"></span>
                 </div>
 
-                <h2 class="section-title">Adresa</h2>
 
                 <div class="form-group">
-                    <label asp-for="City" class="form-label">MĚSTO</label>
-                    <input asp-for="City" class="form-control custom-input" placeholder="Zadejte město" />
-                    <span asp-validation-for="City" class="text-danger"></span>
+                    <label class="form-label">ADRESA</label>
+                    <input id="fullAddressInput"
+                           class="form-control custom-input"
+                           placeholder="Zadejte adresu"
+                           value="@($"{Model.Address}, {Model.City}, {Model.ZipCode}")"
+                           oninput="searchAddress()" />
+                    <div id="suggestions" class="autocomplete-suggestions"></div>
                 </div>
 
-                <div class="form-group">
-                    <label asp-for="ZipCode" class="form-label">PSČ</label>
-                    <input asp-for="ZipCode" class="form-control custom-input" placeholder="012 34"
-                           type="text" maxlength="6" pattern="\d{3} \d{2}" title="PSČ musí být ve formátu 123 45" required />
-                    <span asp-validation-for="ZipCode" class="text-danger"></span>
-                </div>
-
-                <div class="form-group">
-                    <label asp-for="Address" class="form-label">ULICE A ČÍSLO POPISNÉ</label>
-                    <input asp-for="Address" class="form-control custom-input" placeholder="Zadejte ulici a číslo popisné" />
-                    <span asp-validation-for="Address" class="text-danger"></span>
-                </div>
+                <input type="hidden" asp-for="City" id="cityInput" value="@Model.City" />
+                <input type="hidden" asp-for="ZipCode" id="zipInput" value="@Model.ZipCode" />
+                <input type="hidden" asp-for="Address" id="addressInput" value="@Model.Address" />
 
                 <input type="hidden" asp-for="UserId" />
 
@@ -77,4 +71,6 @@
 @section Scripts {
     <script src="~/js/Validation_create_and_edit.js"></script>
     <script src="~/js/DateTrimmer.js"></script>
+    <script src="~/js/addressAutocomplete.js"></script>
+
 }

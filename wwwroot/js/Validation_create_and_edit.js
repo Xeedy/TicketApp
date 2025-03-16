@@ -7,9 +7,20 @@
     const cityInput = document.querySelector("#City");
     const addressInput = document.querySelector("#Address");
     const descriptionInput = document.querySelector("#Description");
+    const fullAddressInput = document.getElementById("fullAddressInput");
+
+    let validAddresses = [];
+
+    function parseAndNormalizeAddress(address) {
+        return address
+            .split(",")
+            .map(part => part.trim().toLowerCase())
+            .join(",");
+    }
 
     function showValidationMessage(input, message) {
-        let errorSpan = input.parentNode.querySelector(".invalid-feedback");
+        if (!input) return;
+        let errorSpan = input.parentNode?.querySelector(".invalid-feedback");
         if (!errorSpan) {
             errorSpan = document.createElement("div");
             errorSpan.classList.add("invalid-feedback");
@@ -20,67 +31,115 @@
     }
 
     function clearValidationMessage(input) {
-        let errorSpan = input.parentNode.querySelector(".invalid-feedback");
+        if (!input) return;
+        let errorSpan = input.parentNode?.querySelector(".invalid-feedback");
         if (errorSpan) {
             errorSpan.textContent = "";
         }
         input.classList.remove("is-invalid");
     }
 
+    async function searchAddress() {
+        const query = fullAddressInput.value.trim();
+        if (query.length < 3) return;
+
+        const apiKey = "yOY0SNcqrfWm0kCLQ_LuFYFB8mfWtyllXbjJTR4alyY";
+        const url = `https://api.mapy.cz/v1/suggest?lang=cs&apikey=${apiKey}&query=${encodeURIComponent(query)}&limit=5&type=regional.address&locality=Zlínský kraj`;
+
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Chyba při načítání API");
+            const data = await response.json();
+            console.log("Odpověď z API:", data);
+
+            if (data.items && data.items.length > 0) {
+                validAddresses = data.items.map(item => {
+                    let zip = item.zip || "";
+                    const city = item.location.split(",")[0].trim();
+                    const streetAndNumber = item.name;
+                    const suggestionText = `${streetAndNumber}, ${city}, ${zip}`.trim();
+                    return parseAndNormalizeAddress(suggestionText);
+                });
+            } else {
+                console.warn("⚠️ Žádné výsledky z API Mapy.cz");
+                validAddresses = [];
+            }
+        } catch (error) {
+            console.error("❌ Chyba při načítání adres:", error);
+            validAddresses = [];
+        }
+    }
+
+    fullAddressInput.addEventListener("input", searchAddress);
+
     form.addEventListener("submit", function (event) {
         let isValid = true;
         const now = new Date();
-        const startDate = new Date(startDateInput.value);
-        const endDate = new Date(endDateInput.value);
+        const startDate = startDateInput ? new Date(startDateInput.value) : null;
+        const endDate = endDateInput ? new Date(endDateInput.value) : null;
 
-        clearValidationMessage(startDateInput);
-        clearValidationMessage(endDateInput);
-        clearValidationMessage(zipCodeInput);
-        clearValidationMessage(nameInput);
-        clearValidationMessage(cityInput);
-        clearValidationMessage(addressInput);
-        clearValidationMessage(descriptionInput);
+        [
+            startDateInput,
+            endDateInput,
+            zipCodeInput,
+            nameInput,
+            cityInput,
+            addressInput,
+            descriptionInput,
+            fullAddressInput
+        ].forEach(clearValidationMessage);
 
-        
 
-        if (startDate < now) {
+        if (startDate && startDate < now) {
             showValidationMessage(startDateInput, "Datum zahájení nesmí být v minulosti.");
             isValid = false;
         }
-        if (endDate < startDate) {
+        if (endDate && startDate && endDate < startDate) {
             showValidationMessage(endDateInput, "Datum ukončení nesmí být před datem zahájení.");
             isValid = false;
         }
 
         const zipCodePattern = /^\d{3} ?\d{2}$/;
-        if (!zipCodePattern.test(zipCodeInput.value)) {
+        if (zipCodeInput && !zipCodePattern.test(zipCodeInput.value)) {
             showValidationMessage(zipCodeInput, "PSČ musí být ve formátu 12345 nebo 123 45.");
             isValid = false;
         }
 
-        if (nameInput.value.trim().length < 1) {
+        if (nameInput && nameInput.value.trim().length < 1) {
             showValidationMessage(nameInput, "Název musí obsahovat alespoň 1 znak.");
             isValid = false;
         }
 
-        if (cityInput.value.trim().length < 2) {
+        if (cityInput && cityInput.value.trim().length < 2) {
             showValidationMessage(cityInput, "Město musí obsahovat alespoň 2 znaky.");
             isValid = false;
         }
 
-        if (descriptionInput.value.trim().length < 10) {
+        if (descriptionInput && descriptionInput.value.trim().length < 10) {
             showValidationMessage(descriptionInput, "Popis musí obsahovat alespoň 10 znaků.");
             isValid = false;
         }
 
-        const addressPattern = /^[\p{L}]{2,}[ ,]\d+$/u;
-        if (!addressPattern.test(addressInput.value.trim())) {
-            showValidationMessage(addressInput, "Adresa musí být ve formátu: Adresa č.p. nebo adresa,č.p");
+        const addressPattern = /^[\p{L}0-9\s.,\/-]+$/u;
+        if (addressInput && !addressPattern.test(addressInput.value.trim())) {
+            showValidationMessage(addressInput, "Adresa musí být ve správném formátu.");
             isValid = false;
         }
 
-       
+        if (!fullAddressInput || fullAddressInput.value.trim() === "") {
+            showValidationMessage(fullAddressInput, "Vyplňte prosím adresu.");
+            isValid = false;
+        }
+
+        const normalizedInputAddress = parseAndNormalizeAddress(fullAddressInput.value);
+        const isValidAddress = validAddresses.some(addr => addr === normalizedInputAddress);
+        if (!isValidAddress) {
+            showValidationMessage(fullAddressInput, "Zadejte platnou adresu.");
+            isValid = false;
+        }
+
         if (!isValid) {
+            console.warn("Formulář nebyl odeslán! Některé hodnoty jsou neplatné.");
             event.preventDefault();
         }
     });
