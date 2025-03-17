@@ -28,7 +28,16 @@
                                <!-- <img src="~/icons/heart.svg" alt="Heart Icon" /> -->
                             </div>
                             <div>
-                            <p class="event-description">@eventItem.Description</p>
+                            <p class="event-description">
+                                @{
+                                    var description = eventItem.Description;
+                                    if (description.Length > 250)
+                                    {
+                                        description = description.Substring(0, 250) + "...";
+                                    }
+                                }
+                                @description
+                            </p>
                             </div>
                             <div class="footer">
                             <p class="event-details">

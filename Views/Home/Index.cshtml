@@ -32,7 +32,6 @@
     <div class="row">
         @foreach (var eventItem in Model.Where(e => e.EndDate >= DateTime.UtcNow))
         {
-            // Convert the stored UTC time back to Prague time for display
             var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);
             <div>
                 <div class="card">
