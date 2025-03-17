@@ -1,4 +1,4 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
     const form = document.querySelector("form");
     const startDateInput = document.querySelector("#StartDate");
     const endDateInput = document.querySelector("#EndDate");
@@ -10,6 +10,7 @@
     const fullAddressInput = document.getElementById("fullAddressInput");
 
     let validAddresses = [];
+    const originalAddress = fullAddressInput.value.trim();
 
     function parseAndNormalizeAddress(address) {
         return address
@@ -39,7 +40,7 @@
         input.classList.remove("is-invalid");
     }
 
-    async function searchAddress() {
+    async function searchAddress(initialLoad = false) {
         const query = fullAddressInput.value.trim();
         if (query.length < 3) return;
 
@@ -50,7 +51,6 @@
             const response = await fetch(url);
             if (!response.ok) throw new Error("Chyba při načítání API");
             const data = await response.json();
-            console.log("Odpověď z API:", data);
 
             if (data.items && data.items.length > 0) {
                 validAddresses = data.items.map(item => {
@@ -60,17 +60,23 @@
                     const suggestionText = `${streetAndNumber}, ${city}, ${zip}`.trim();
                     return parseAndNormalizeAddress(suggestionText);
                 });
+
+                // If this is an initial load, check the existing value
+                if (initialLoad) {
+                    const normalizedInputAddress = parseAndNormalizeAddress(fullAddressInput.value);
+                    if (validAddresses.includes(normalizedInputAddress)) {
+                        clearValidationMessage(fullAddressInput);
+                    }
+                }
             } else {
-                console.warn("⚠️ Žádné výsledky z API Mapy.cz");
                 validAddresses = [];
             }
         } catch (error) {
-            console.error("❌ Chyba při načítání adres:", error);
             validAddresses = [];
         }
     }
 
-    fullAddressInput.addEventListener("input", searchAddress);
+    fullAddressInput.addEventListener("input", () => searchAddress());
 
     form.addEventListener("submit", function (event) {
         let isValid = true;
@@ -88,7 +94,6 @@
             descriptionInput,
             fullAddressInput
         ].forEach(clearValidationMessage);
-
 
         if (startDate && startDate < now) {
             showValidationMessage(startDateInput, "Datum zahájení nesmí být v minulosti.");
@@ -131,16 +136,21 @@
             isValid = false;
         }
 
-        const normalizedInputAddress = parseAndNormalizeAddress(fullAddressInput.value);
-        const isValidAddress = validAddresses.some(addr => addr === normalizedInputAddress);
-        if (!isValidAddress) {
-            showValidationMessage(fullAddressInput, "Zadejte platnou adresu.");
-            isValid = false;
+        if (fullAddressInput.value.trim() !== originalAddress) {
+            const normalizedInputAddress = parseAndNormalizeAddress(fullAddressInput.value);
+            const isValidAddress = validAddresses.some(addr => addr === normalizedInputAddress);
+            if (!isValidAddress) {
+                showValidationMessage(fullAddressInput, "Zadejte platnou adresu.");
+                isValid = false;
+            }
         }
 
         if (!isValid) {
-            console.warn("Formulář nebyl odeslán! Některé hodnoty jsou neplatné.");
             event.preventDefault();
         }
     });
+
+    if (fullAddressInput.value.trim() !== "") {
+        searchAddress(true);
+    }
 });
