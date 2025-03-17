@@ -43,9 +43,9 @@
             isValid = false;
         }
 
-        const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+={}\[\]:;"'<>,.?/-]).{6,}$/;
+        const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
         if (!passwordRegex.test(password.value)) {
-            showError(password, "Heslo musí mít alespoň 6 znaků, obsahovat velké písmeno, číslo a speciální znak.");
+            showError(password, "Heslo musí mít alespoň 6 znaků, obsahovat velké písmeno a číslo.");
             isValid = false;
         }
 

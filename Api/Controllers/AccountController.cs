@@ -153,7 +153,7 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
 
         if (!IsValidPassword(model.Password))
         {
-            ModelState.AddModelError("Password", "Heslo musí mít alespoň 6 znaků, obsahovat velké písmeno, číslo a speciální znak.");
+            ModelState.AddModelError("Password", "Heslo musí mít alespoň 6 znaků, obsahovat velké písmeno a číslo.");
             return View("Register", model);
         }
 
@@ -212,7 +212,7 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
 
     private bool IsValidPassword(string password)
     {
-        var passwordRegex = new System.Text.RegularExpressions.Regex(@"^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+={}\[\]:;""'<>,.?/-]).{6,}$");
+        var passwordRegex = new System.Text.RegularExpressions.Regex(@"^(?=.*[A-Z])(?=.*\d).{6,}$");
         return passwordRegex.IsMatch(password);
     }
 
