@@ -1,6 +1,7 @@
 using Application.Api.Models;
 using Application.Infastructure.Database;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Api.Controllers;
 
@@ -11,9 +12,10 @@ public class HomeController(DatabaseContext context, ILogger<HomeController> log
     public IActionResult Index()
     {
         var allEvents = context.Events
-        .Where(e => e.EndDate >= DateTime.Now) // Filter out past events
-        .OrderBy(e => e.StartDate) // Optional: Sort by start date
-        .ToList();
+            .Include(e => e.User)
+            .Where(e => e.EndDate >= DateTime.Now)
+            .OrderBy(e => e.StartDate)
+            .ToList();
 
         var eventViewModels = allEvents.Select(e => new EventViewModel
         {
@@ -25,17 +27,15 @@ public class HomeController(DatabaseContext context, ILogger<HomeController> log
             Address = e.Address,
             ZipCode = e.ZipCode,
             StartDate = e.StartDate,
-            EndDate = e.EndDate
+            EndDate = e.EndDate,
+            NickName = e.User != null ? e.User.Nickname : "Neznámý uživatel"
         }).ToList();
-
 
         return View("Index", eventViewModels);
     }
 
-
-
     //public IActionResult Index() =>
-     //   View();
+    //   View();
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error() =>

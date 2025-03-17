@@ -20,10 +20,9 @@ namespace Application.Api.Controllers
 
             if (string.IsNullOrEmpty(loggedInUserId))
             {
-                return RedirectToAction("Login", "Account"); // Redirect if not logged in
+                return RedirectToAction("Login", "Account");
             }
 
-            // Check if your UserId is stored as an int or Guid in the database
             if (!Guid.TryParse(loggedInUserId, out Guid userIdGuid))
             {
                 logger.LogError("Invalid User ID format: " + loggedInUserId);
@@ -31,8 +30,9 @@ namespace Application.Api.Controllers
             }
 
             var userEvents = context.Events
-                .Where(e => e.UserId == userIdGuid) // Ensure UserId in DB is Guid
+                .Where(e => e.UserId == userIdGuid)
                 .OrderBy(e => e.StartDate)
+                .Include(e => e.User)
                 .ToList();
 
             logger.LogInformation($"Found {userEvents.Count} events for user {loggedInUserId}");
@@ -47,12 +47,13 @@ namespace Application.Api.Controllers
                 Address = e.Address,
                 ZipCode = e.ZipCode,
                 StartDate = e.StartDate,
-                EndDate = e.EndDate
+                EndDate = e.EndDate,
+                NickName = e.User != null ? e.User.Nickname : User.Identity?.Name ?? "Neznámý uživatel"
             }).ToList();
 
             return View("Index", eventViewModels);
-
         }
+
 
         [HttpGet("create")]
         [Authorize]

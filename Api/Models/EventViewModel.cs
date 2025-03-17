@@ -34,5 +34,7 @@ namespace Application.Api.Models
         public string ZipCode { get; set; } = string.Empty;
 
         public Guid UserId { get; set; }
+
+        public string NickName { get; set; } = string.Empty;
     }
 }
