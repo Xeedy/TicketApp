@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Vaše události";
     var loggedInUserId = User.FindFirstValue("Id");
+    var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
 }
 
     <div class="header">
@@ -18,6 +19,7 @@
         <div class="row">
             @foreach (var eventItem in Model)
             {
+            var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);
             <div>
                      <div class="card">
                         <div class="card-body">
@@ -30,7 +32,7 @@
                             </div>
                             <div class="footer">
                             <p class="event-details">
-                                @eventItem.NickName · @eventItem.StartDate.ToString("dd.MM.yyyy 'od' HH:mm")
+                                @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
                             </p>
                             <div class="down-pad">
                                 <a class="footer-a" asp-controller="Event"

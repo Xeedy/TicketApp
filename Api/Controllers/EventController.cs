@@ -54,7 +54,6 @@ namespace Application.Api.Controllers
             return View("Index", eventViewModels);
         }
 
-
         [HttpGet("create")]
         [Authorize]
         public IActionResult Create()
@@ -65,13 +64,17 @@ namespace Application.Api.Controllers
                 return Unauthorized();
             }
 
+            var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+            var nowPrague = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, pragueTimeZone);
+
             var model = new EventViewModel
             {
-                UserId = userId
+                UserId = userId,
+                StartDate = nowPrague,
+                EndDate = nowPrague.AddHours(1)
             };
             return View("Create", model);
         }
-
 
         [HttpPost("create")]
         [ValidateAntiForgeryToken]
@@ -133,7 +136,6 @@ namespace Application.Api.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
         [HttpGet("edit/{id}")]
         [Authorize]
         public IActionResult Edit(Guid id)
@@ -144,6 +146,7 @@ namespace Application.Api.Controllers
                 return NotFound();
             }
 
+            var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
             var model = new EventViewModel
             {
                 Id = existingEvent.Id,
@@ -153,8 +156,8 @@ namespace Application.Api.Controllers
                 City = existingEvent.City,
                 Address = existingEvent.Address,
                 ZipCode = existingEvent.ZipCode,
-                StartDate = existingEvent.StartDate,
-                EndDate = existingEvent.EndDate
+                StartDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.StartDate, pragueTimeZone),
+                EndDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.EndDate, pragueTimeZone)
             };
 
             return View("Edit", model);
@@ -181,13 +184,29 @@ namespace Application.Api.Controllers
                 return NotFound();
             }
 
+            var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+            DateTime startDateUtc = TimeZoneInfo.ConvertTimeToUtc(model.StartDate, pragueTimeZone);
+            DateTime endDateUtc = TimeZoneInfo.ConvertTimeToUtc(model.EndDate, pragueTimeZone);
+
+            if (startDateUtc < DateTime.UtcNow)
+            {
+                ModelState.AddModelError("StartDate", "Datum zahájení nesmí být v minulosti.");
+                return View("Edit", model);
+            }
+
+            if (endDateUtc < startDateUtc)
+            {
+                ModelState.AddModelError("EndDate", "Datum ukončení nesmí být před datem zahájení.");
+                return View("Edit", model);
+            }
+
             existingEvent.Name = model.Name;
             existingEvent.Description = model.Description;
             existingEvent.City = model.City;
             existingEvent.Address = model.Address;
             existingEvent.ZipCode = model.ZipCode;
-            existingEvent.StartDate = model.StartDate;
-            existingEvent.EndDate = model.EndDate;
+            existingEvent.StartDate = startDateUtc;
+            existingEvent.EndDate = endDateUtc;
 
             context.Entry(existingEvent).State = EntityState.Modified;
 
@@ -206,7 +225,6 @@ namespace Application.Api.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
 
         [HttpGet("delete/{id}")]
         [Authorize]
