@@ -16,7 +16,8 @@
             <img class="icon" src="~/icons/plus.svg" alt="Add Icon" />
             <span class="text">Vytvořit událost</span>
         </a>
-    } else
+    }
+    else
     {
         <a class="add-event-button" asp-controller="Account" asp-action="Login">
             <img class="icon" src="~/icons/plus.svg" alt="Add Icon" />
@@ -25,34 +26,43 @@
     }
 </div>
 
-    @if (Model != null && Model.Any())
-    {
-        <div class="row">
-            @foreach (var eventItem in Model.Where(e => e.EndDate >= DateTime.Now))
-            {
-                <div>
-                    <div class="card">
-                        <div class="card-body">
+@if (Model != null && Model.Any())
+{
+    <div class="row">
+        @foreach (var eventItem in Model.Where(e => e.EndDate >= DateTime.Now))
+        {
+            <div>
+                <div class="card">
+                    <div class="card-body">
                         <div class="header-card">
-                                <span class="event-title">@eventItem.Name</span>
-                                <!--<img src="~/icons/heart.svg" alt="Heart Icon" />-->
-                            </div>
-                            <div>
-                                <p class="event-description">@eventItem.Description</p>
-                            </div>
-                            <p class="event-details">
-                            @eventItem.NickName · @eventItem.StartDate.ToString("dd.MM.yyyy 'od' HH:mm")
+                            <span class="event-title">@eventItem.Name</span>
+                            <!--<img src="~/icons/heart.svg" alt="Heart Icon" />-->
+                        </div>
+                        <div>
+                            <p class="event-description">
+                                @{
+                                    var description = eventItem.Description;
+                                    if (description.Length > 250)
+                                    {
+                                        description = description.Substring(0, 250) + "...";
+                                    }
+                                }
+                                @description
                             </p>
                         </div>
+                        <p class="event-details">
+                            @eventItem.NickName · @eventItem.StartDate.ToString("dd.MM.yyyy 'od' HH:mm")
+                        </p>
                     </div>
                 </div>
-            }
-        </div>
-    }
-    else
-    {
-        <p>Smůla, nic tu není.</p>
-    }
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>Smůla, nic tu není.</p>
+}
 
 @section Styles {
     <link href="~/css/Event.css" rel="stylesheet" />
