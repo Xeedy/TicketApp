@@ -89,13 +89,17 @@ namespace Application.Api.Controllers
                 return Unauthorized();
             }
 
-            if (model.StartDate < DateTime.Now)
+            var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+            DateTime startDateUtc = TimeZoneInfo.ConvertTimeToUtc(model.StartDate, pragueTimeZone);
+            DateTime endDateUtc = TimeZoneInfo.ConvertTimeToUtc(model.EndDate, pragueTimeZone);
+
+            if (startDateUtc < DateTime.UtcNow)
             {
                 ModelState.AddModelError("StartDate", "Datum zahájení nesmí být v minulosti.");
                 return View("Create", model);
             }
 
-            if (model.EndDate < model.StartDate)
+            if (endDateUtc < startDateUtc)
             {
                 ModelState.AddModelError("EndDate", "Datum ukončení nesmí být před datem zahájení.");
                 return View("Create", model);
@@ -112,8 +116,8 @@ namespace Application.Api.Controllers
                 Id = Guid.NewGuid(),
                 Name = model.Name,
                 Description = model.Description,
-                StartDate = model.StartDate,
-                EndDate = model.EndDate,
+                StartDate = startDateUtc,
+                EndDate = endDateUtc,
                 City = model.City,
                 ZipCode = model.ZipCode,
                 Address = model.Address,
