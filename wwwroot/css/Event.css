@@ -1,4 +1,4 @@
-﻿.form-group {
+.form-group {
     margin-bottom: 16px;
 }
 
@@ -118,6 +118,7 @@ h2.section-title {
     font-size: 24px;
     color: black;
     flex: 1;
+    width: 100%;
 }
 
 .event-favorite {

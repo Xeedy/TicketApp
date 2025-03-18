@@ -110,8 +110,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             isValid = false;
         }
 
-        if (nameInput && nameInput.value.trim().length < 1) {
-            showValidationMessage(nameInput, "Název musí obsahovat alespoň 1 znak.");
+        if (nameInput && nameInput.value.trim().length < 1 || nameInput.value.trim().length > 110) {
+            showValidationMessage(nameInput, "Název musí mít 1-110 znaků.");
             isValid = false;
         }
 

@@ -9,6 +9,7 @@ namespace Application.Api.Models
 
         [Required(ErrorMessage = "Název události je povinný.")]
         [MinLength(1, ErrorMessage = "Název musí obsahovat alespoň 1 znak.")]
+        [MaxLength(110, ErrorMessage = "Název nesmí být delší než 110 znaků.")]
         public string Name { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Popis události je povinný.")]
