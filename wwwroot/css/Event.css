@@ -20,13 +20,13 @@
     font-weight: 400 !important;
 }
 
-.custom-input::placeholder {
-    color: #B6B6B6 !important;
-}
+    .custom-input::placeholder {
+        color: #B6B6B6 !important;
+    }
 
-.custom-input:focus {
-    box-shadow: 0 0 0 .06rem #C5C5C5 !important;
-}
+    .custom-input:focus {
+        box-shadow: 0 0 0 .06rem #C5C5C5 !important;
+    }
 
 textarea.form-control {
     min-height: 100px;
@@ -59,43 +59,69 @@ h2.section-title {
 }
 
 .card {
-    display: flex;
-    border-radius: 8px;
-    flex-direction: column;
-    flex: 1;
-    justify-content: space-between;
-    height: 100%;
+    display: flex !important;
+    flex-direction: row !important;
     align-items: stretch;
-    text-align: left;
+    height: auto;
     margin-bottom: 42px;
     box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.03);
     border: none !important;
     transition: background 0.2s ease-in-out;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    padding: 0px !important;
 }
 
-.card:hover {
-    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.08);
+
+    .card:hover {
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.08);
+    }
+@media (min-width: 768px) and (max-width: 992px) {
+    .card-image {
+        width: 50% !important;
+    }
 }
 
+@media (max-width: 768px) {
+    .card {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        flex-direction: column !important;
+    }
+
+    .card-image {
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 8px 8px 0 0 !important;
+    }
+
+        .card-image img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    .card-body {
+        width: 100% !important;
+    }
+}
 .card-body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    flex-grow: 1;
+    flex: 1 !important;
     padding: 24px !important
 }
+
 
 .header-card {
     display: flex;
     justify-content: space-between;
-    width: 100% !important;
     align-items: center;
 }
 
 .footer {
     display: flex;
     justify-content: space-between;
-    align-items: center; 
+    align-items: center;
     width: 100%;
 }
 
@@ -107,9 +133,9 @@ h2.section-title {
     transition: background 0.2s ease-in-out;
 }
 
-.footer-a:hover{
-    text-decoration: underline;
-}
+    .footer-a:hover {
+        text-decoration: underline;
+    }
 
 .event-title {
     font-family: 'Unbounded', sans-serif;
@@ -127,7 +153,7 @@ h2.section-title {
     cursor: pointer;
 }
 
-.event-description{
+.event-description {
     font-size: 16px;
     padding-bottom: 48px;
     padding-top: 8px;
@@ -141,7 +167,62 @@ h2.section-title {
     margin-bottom: 0 !important;
 }
 
+.card-image {
+    width: 40%; /* Standardnì zabírá 40 % šíøky */
+    max-width: 100%;
+    aspect-ratio: 16 / 9 !important; /* Zachování pomìru stran */
+    overflow: hidden;
+    border-radius: 8px 0 0 8px; /* Zaoblení pouze levé strany */
+    flex-shrink: 0;
+}
+    .card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Udrží pomìr stran bez deformace */
+    }
 
+.event-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.event-search {
+    height: 40px;
+    padding: 12px !important;
+    font-size: 16px !important;
+    border-radius: 5px !important;
+    border: 1px solid #E1E1E1 !important;
+    background-color: #F0F0F0 !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    width: 40%
+}
+
+@media (max-width: 768px) {
+    .event-search {
+        display: none !important;
+    }
+}
+
+    .event-search::placeholder {
+        color: #B6B6B6 !important;
+    }
+
+    .event-search:focus-visible {
+        box-shadow: 0 0 0 .06rem #C5C5C5 !important;
+        outline: #C5C5C5 auto 1px;
+    }
+
+    .event-search:focus {
+        box-shadow: 0 0 0 .06rem #C5C5C5 !important;
+    }
 
 .add-event-button {
     background-color: var(--primary-color);
@@ -169,7 +250,7 @@ h2.section-title {
         display: none !important;
     }
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
     .add-event-button .icon {
         display: none !important;
     }
@@ -179,17 +260,17 @@ h2.section-title {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
     .add-event-button {
         padding: 8px;
     }
 }
 
 .down-pad {
-    margin-top: 0 !important; 
+    margin-top: 0 !important;
     display: flex;
-    align-items: center; 
-    height: 100%; 
+    align-items: center;
+    height: 100%;
 }
 
 
