@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const addressInput = document.querySelector("#Address");
     const descriptionInput = document.querySelector("#Description");
     const fullAddressInput = document.getElementById("fullAddressInput");
+    const tagsInput = document.querySelector("#Tags");
 
     let validAddresses = [];
     const originalAddress = fullAddressInput.value.trim();
@@ -61,7 +62,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                     return parseAndNormalizeAddress(suggestionText);
                 });
 
-                // If this is an initial load, check the existing value
                 if (initialLoad) {
                     const normalizedInputAddress = parseAndNormalizeAddress(fullAddressInput.value);
                     if (validAddresses.includes(normalizedInputAddress)) {
@@ -92,7 +92,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             cityInput,
             addressInput,
             descriptionInput,
-            fullAddressInput
+            fullAddressInput,
+            tagsInput
         ].forEach(clearValidationMessage);
 
         if (startDate && startDate < now) {
@@ -111,17 +112,17 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         if (nameInput && nameInput.value.trim().length < 1 || nameInput.value.trim().length > 110) {
-            showValidationMessage(nameInput, "Název musí mít 1-110 znaků.");
+            showValidationMessage(nameInput, "Název musí obsahovat 1-110 znaků.");
             isValid = false;
         }
 
         if (cityInput && cityInput.value.trim().length < 2) {
-            showValidationMessage(cityInput, "Město musí obsahovat alespoň 2 znaky.");
+            showValidationMessage(cityInput, "Město musí obsahovat minimálně 2 znaky.");
             isValid = false;
         }
 
         if (descriptionInput && descriptionInput.value.trim().length < 10) {
-            showValidationMessage(descriptionInput, "Popis musí obsahovat alespoň 10 znaků.");
+            showValidationMessage(descriptionInput, "Popis musí obsahovat minimálně 10 znaků.");
             isValid = false;
         }
 
@@ -141,6 +142,14 @@ document.addEventListener("DOMContentLoaded", async function () {
             const isValidAddress = validAddresses.some(addr => addr === normalizedInputAddress);
             if (!isValidAddress) {
                 showValidationMessage(fullAddressInput, "Zadejte platnou adresu.");
+                isValid = false;
+            }
+        }
+
+        const tagPattern = /^([\p{L}0-9-]+(?:\s[\p{L}0-9-]+)?)(,\s*[\p{L}0-9-]+(?:\s[\p{L}0-9-]+)?)*$/u;
+        if (tagsInput && tagsInput.value.trim() !== "") {
+            if (!tagsPattern.test(tagsInput.value.trim())) {
+                showValidationMessage(tagsInput, "Klíčová slova musí být odděleny čárkou a nesmí obsahovat speciální znaky.");
                 isValid = false;
             }
         }

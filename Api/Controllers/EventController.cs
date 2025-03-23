@@ -14,28 +14,36 @@ namespace Application.Api.Controllers
     {
         [HttpGet("")]
         [HttpGet("index")]
-        public IActionResult Index()
+        public IActionResult Index(string? searchQuery)
         {
             var loggedInUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("Id");
 
-            if (string.IsNullOrEmpty(loggedInUserId))
-            {
-                return RedirectToAction("Login", "Account");
-            }
-
-            if (!Guid.TryParse(loggedInUserId, out Guid userIdGuid))
-            {
-                logger.LogError("Invalid User ID format: " + loggedInUserId);
-                return RedirectToAction("Error", "Home");
-            }
-
-            var userEvents = context.Events
-                .Where(e => e.UserId == userIdGuid)
+            var eventsQuery = context.Events
                 .OrderBy(e => e.StartDate)
                 .Include(e => e.User)
-                .ToList();
+                .AsQueryable();
 
-            logger.LogInformation($"Found {userEvents.Count} events for user {loggedInUserId}");
+            if (!string.IsNullOrEmpty(searchQuery))
+            {
+                searchQuery = searchQuery.ToLower();
+                var eventsList = eventsQuery.ToList();
+                eventsList = eventsList.Where(e =>
+                        e.Name.ToLower().Contains(searchQuery) ||
+                        e.Description.ToLower().Contains(searchQuery) ||
+                        (e.Tags != null && e.Tags.ToLower().Split(new char[] { ',' })
+                            .Any(tag => tag.Trim().Contains(searchQuery)))
+                    ).ToList();
+                eventsQuery = eventsList.AsQueryable();
+            }
+            else if (!string.IsNullOrEmpty(loggedInUserId) && Guid.TryParse(loggedInUserId, out Guid userIdGuid))
+            {
+                // Only filter by UserId when there's no search query
+                eventsQuery = eventsQuery.Where(e => e.UserId == userIdGuid);
+            }
+
+            var userEvents = eventsQuery.ToList();
+
+            logger.LogInformation($"Found {userEvents.Count} events with search '{searchQuery}'");
 
             var eventViewModels = userEvents.Select(e => new EventViewModel
             {
@@ -48,11 +56,15 @@ namespace Application.Api.Controllers
                 ZipCode = e.ZipCode,
                 StartDate = e.StartDate,
                 EndDate = e.EndDate,
+                Tags = e.Tags,
                 NickName = e.User != null ? e.User.Nickname : User.Identity?.Name ?? "Neznámý uživatel"
             }).ToList();
 
             return View("Index", eventViewModels);
         }
+
+
+
 
         [HttpGet("create")]
         [Authorize]
@@ -125,7 +137,8 @@ namespace Application.Api.Controllers
                 ZipCode = model.ZipCode,
                 Address = model.Address,
                 UserId = user.Id,
-                User = user
+                User = user,
+                Tags = model.Tags
             };
 
             await context.Events.AddAsync(entity);
@@ -157,7 +170,8 @@ namespace Application.Api.Controllers
                 Address = existingEvent.Address,
                 ZipCode = existingEvent.ZipCode,
                 StartDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.StartDate, pragueTimeZone),
-                EndDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.EndDate, pragueTimeZone)
+                EndDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.EndDate, pragueTimeZone),
+                Tags = existingEvent.Tags
             };
 
             return View("Edit", model);
@@ -207,6 +221,7 @@ namespace Application.Api.Controllers
             existingEvent.ZipCode = model.ZipCode;
             existingEvent.StartDate = startDateUtc;
             existingEvent.EndDate = endDateUtc;
+            existingEvent.Tags = model.Tags;
 
             context.Entry(existingEvent).State = EntityState.Modified;
 

@@ -1,4 +1,4 @@
-﻿@model EventViewModel
+@model EventViewModel
 @{
     ViewData["Title"] = "Upravit událost";
 }
@@ -57,6 +57,11 @@
                 <input type="hidden" asp-for="Address" id="addressInput" value="@Model.Address" />
 
                 <input type="hidden" asp-for="UserId" />
+
+                <div class="form-group">
+                    <label class="form-label">Klíčová slova (oddělené čárkou)</label>
+                    <input type="text" id="Tags" name="Tags" class="form-control custom-input" value="@Model?.Tags" placeholder="Např. hudba, koncert, festival" />
+                </div>
 
                 <button type="submit" class="btn bg-primary btn-mar btn-my" style="margin-top: 24px;">Uložit změny</button>
             </form>

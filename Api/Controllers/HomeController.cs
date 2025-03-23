@@ -9,13 +9,25 @@ public class HomeController(DatabaseContext context, ILogger<HomeController> log
 {
     [HttpGet("")]
     [HttpGet("index")]
-    public IActionResult Index()
+    public IActionResult Index(string? searchQuery)
     {
-        var allEvents = context.Events
+        var eventsQuery = context.Events
             .Include(e => e.User)
-            .Where(e => e.EndDate >= DateTime.Now)
+            .Where(e => e.EndDate >= DateTime.UtcNow)
             .OrderBy(e => e.StartDate)
-            .ToList();
+            .AsQueryable();
+
+        if (!string.IsNullOrEmpty(searchQuery))
+        {
+            searchQuery = searchQuery.ToLower();
+            eventsQuery = eventsQuery.Where(e =>
+                e.Name.ToLower().Contains(searchQuery) ||
+                e.Description.ToLower().Contains(searchQuery) ||
+                (e.Tags != null && e.Tags.ToLower().Contains(searchQuery))
+            );
+        }
+
+        var allEvents = eventsQuery.ToList();
 
         var eventViewModels = allEvents.Select(e => new EventViewModel
         {
@@ -28,7 +40,7 @@ public class HomeController(DatabaseContext context, ILogger<HomeController> log
             ZipCode = e.ZipCode,
             StartDate = e.StartDate,
             EndDate = e.EndDate,
-            NickName = e.User != null ? e.User.Nickname : "Nezn·m˝ uûivatel"
+            NickName = e.User != null ? e.User.Nickname : "Nezn√°m√Ω u≈æivatel"
         }).ToList();
 
         return View("Index", eventViewModels);

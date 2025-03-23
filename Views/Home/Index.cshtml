@@ -1,4 +1,4 @@
-﻿@model List<EventViewModel>
+@model List<EventViewModel>
 
 @{
     ViewData["Title"] = "Lorax";
@@ -12,7 +12,13 @@
     <h1 class="m-0">Události ve Zlíně</h1>
 
 
-     <input type="text" class="event-search" placeholder="Hledat události..." />
+    <form method="get" action="@Url.Action("Index", "Home")">
+        <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..." />
+    </form>
+
+    <!--
+     <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..." />
+     -->
 
     @if (User.Identity?.IsAuthenticated == true)
     {

@@ -8,12 +8,12 @@ namespace Application.Api.Models
         public Guid Id { get; set; }
 
         [Required(ErrorMessage = "Název události je povinný.")]
-        [MinLength(1, ErrorMessage = "Název musí obsahovat alespoň 1 znak.")]
+        [MinLength(1, ErrorMessage = "Název musí obsahovat  minimálně 1 znak.")]
         [MaxLength(110, ErrorMessage = "Název nesmí být delší než 110 znaků.")]
         public string Name { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Popis události je povinný.")]
-        [MinLength(10, ErrorMessage = "Popis musí obsahovat alespoň 10 znaků.")]
+        [MinLength(10, ErrorMessage = "Popis musí obsahovat  minimálně 10 znaků.")]
         public string Description { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Datum zahájení je povinné.")]
@@ -23,7 +23,7 @@ namespace Application.Api.Models
         public DateTime EndDate { get; set; } = DateTime.Now;
 
         [Required(ErrorMessage = "Město je povinné.")]
-        [MinLength(2, ErrorMessage = "Město musí obsahovat alespoň 2 znaky.")]
+        [MinLength(2, ErrorMessage = "Město musí obsahovat  minimálně 2 znaky.")]
         public string City { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Adresa je povinná.")]
@@ -37,5 +37,11 @@ namespace Application.Api.Models
         public Guid UserId { get; set; }
 
         public string NickName { get; set; } = string.Empty;
+
+        [RegularExpression(@"^\s*[\p{L}0-9]+(?:\s[\p{L}0-9]+)?(?:\s*,\s*[\p{L}0-9]+(?:\s[\p{L}0-9]+)?)*\s*$",
+    ErrorMessage = "Klíčová slova musí být odděleny čárkou a mohou obsahovat jedno nebo dvě slova.")]
+
+        public string? Tags { get; set; }
+
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Application.Infastructure.Database.Models;
 
@@ -15,4 +15,6 @@ public class Event
     public Guid UserId { get; set; }
     [ForeignKey("UserId")]
     public required UserDo User { get; set; }
+
+    public string? Tags { get; set; }
 }
