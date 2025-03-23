@@ -33,8 +33,7 @@ async function searchAddress() {
     const query = document.getElementById("fullAddressInput").value;
     if (query.length < 3) return;
 
-    const apiKey = "yOY0SNcqrfWm0kCLQ_LuFYFB8mfWtyllXbjJTR4alyY";
-    const url = `https://api.mapy.cz/v1/suggest?lang=cs&apikey=${apiKey}&query=${encodeURIComponent(query)}&limit=5&type=regional.address&locality=Zlínský kraj`;
+    const url = `/api/mapy/suggest?query=${encodeURIComponent(query)}`;
 
     // NEPOUŽÍVAT TRY AND CATCH!!!!! Pokud dokážeš ošetřit podmínku, ošetři ji, jinak nech chybu vyhodit
 
@@ -43,19 +42,10 @@ async function searchAddress() {
         if (!response.ok) throw new Error("Chyba při načítání API");
 
         const data = await response.json();
-        console.log("Odpověď z API:", data);
-
-        if (data.items && data.items.length > 0) {
-            const filteredResults = data.items.filter(item =>
-                item.regionalStructure.some(region => region.name === "Zlínský kraj")
-            );
-            showSuggestions(filteredResults);
-        } else {
-            console.warn("Žádné výsledky z API Mapy.cz");
-            const suggestionsDiv = document.getElementById("suggestions");
-            suggestionsDiv.innerHTML = "";
-            suggestionsDiv.style.display = "none";
-        }
+        const filteredResults = data.items.filter(item =>
+            item.regionalStructure.some(region => region.name === "Zlínský kraj")
+        );
+        showSuggestions(filteredResults);
     } catch (error) {
         console.error("Chyba při načítání adres:", error);
     }

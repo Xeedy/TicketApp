@@ -333,3 +333,111 @@ h2.section-title {
     align-items: center;
     height: 100%;
 }
+
+.card-link {
+    text-decoration: none; 
+}
+
+/* Hlavní obal detailu */
+.detail-container {
+    max-width: 1200px; /* nebo šířka dle tvého layoutu */
+    margin-top: 42px;
+    margin-left: 30px;
+    padding: 24px; /* default vnější odsazení, pokud Figma říká jinak, upravíme */
+    font-family: 'Unbounded', sans-serif; /* Využijeme tvůj font */
+    font-size: 24px;
+}
+
+/* Horní hlavička (logo, text, datum) */
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detail-header-left {
+    display: flex;
+    align-items: center;
+}
+
+.detail-image {
+    width: 660px;
+    height: 371.9px; /* klidně zaokrouhli na 372px */
+    border-radius: 8px;
+    object-fit: cover; /* případně, pokud chceš zachovat poměr stran */
+    display: block; /* aby se chovalo jako blokový prvek */
+}
+
+.detail-title-text h1 {
+    font-size: 28px; /* nastavit dle Figma */
+    margin: 0;
+    color: #000; /* nebo jiná barva z Figma */
+}
+
+.sub-title {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Datum, délka akce */
+.detail-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.event-date {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: #000;
+}
+
+.event-duration {
+    font-size: 14px;
+    color: #8C8C8C;
+}
+
+/* Sekce s textem, popisem */
+.detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px !important;
+}
+
+/* Popis akce */
+.detail-description h2 {
+    font-size: 24px; /* nebo podle Figma */
+    margin-top: 24px;
+    margin-bottom: -8px;
+    color: #000;
+    max-width: 660px;
+}
+
+.detail-description p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+    margin-top: 8px !important;
+    font-family: 'Rubik', sans-serif; /* Využijeme tvůj font */
+    font-size: 14px;
+    max-width: 660px;
+}
+
+/* Mapka */
+.detail-map-section h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.detail-map {
+    width: 100%;
+    max-width: 600px; /* omezit šířku mapy, pokud chceš */
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.event-nt-description {
+    font-family: 'Rubik', sans-serif; /* Využijeme tvůj font */
+    font-size: 14px;
+}
