@@ -282,9 +282,10 @@ namespace Application.Api.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-<<<<<<< Updated upstream
         #endregion
-=======
+
+        #region Details
+
         [HttpGet("details/{id}")]
         public IActionResult Details(Guid id)
         {
@@ -314,6 +315,7 @@ namespace Application.Api.Controllers
 
             return View("Details", model);
         }
->>>>>>> Stashed changes
+
+        #endregion
     }
 }
