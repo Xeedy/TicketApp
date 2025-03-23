@@ -16,7 +16,7 @@
 
     @if (Model != null && Model.Any())
     {
-        <div class="row">
+        <div>
             @foreach (var eventItem in Model)
             {
             var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);

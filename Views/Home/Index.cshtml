@@ -1,7 +1,7 @@
 ﻿@model List<EventViewModel>
 
 @{
-    ViewData["Title"] = "Domovská stránka";
+    ViewData["Title"] = "Lorax";
     var loggedInUserId = User.FindFirstValue("Id");
     var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
 }
@@ -32,7 +32,7 @@
 
 @if (Model != null && Model.Any())
 {
-    <div class="row">
+    <div>
         @foreach (var eventItem in Model.Where(e => e.EndDate >= DateTime.UtcNow))
         {
             var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);

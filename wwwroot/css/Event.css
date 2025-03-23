@@ -1,3 +1,4 @@
+Ôªø/* Obecn√© styly */
 .form-group {
     margin-bottom: 16px;
 }
@@ -35,195 +36,12 @@ textarea.form-control {
 input[type="datetime-local"] {
     padding: 8px;
     line-height: normal;
+    position: relative;
+    background-position: right 10px center;
+    background-repeat: no-repeat;
 }
 
-h2.section-title {
-    border-bottom: 2px solid #000;
-    margin-top: 32px;
-    margin-bottom: 16px;
-}
-
-.form-wrapper {
-    width: 100%;
-    max-width: 800px;
-}
-
-.row {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-.col-md-4 {
-    display: flex;
-    justify-content: stretch;
-}
-
-.card {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: stretch;
-    height: auto;
-    margin-bottom: 42px;
-    box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.03);
-    border: none !important;
-    transition: background 0.2s ease-in-out;
-    border-radius: 8px;
-    flex-wrap: wrap;
-    padding: 0px !important;
-}
-
-
-    .card:hover {
-        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.08);
-    }
-@media (min-width: 768px) and (max-width: 992px) {
-    .card-image {
-        width: 50% !important;
-    }
-}
-
-@media (max-width: 768px) {
-    .card {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
-        flex-direction: column !important;
-    }
-
-    .card-image {
-        width: 100% !important;
-        height: auto !important;
-        border-radius: 8px 8px 0 0 !important;
-    }
-
-        .card-image img {
-            width: 100% !important;
-            height: auto !important;
-        }
-    .card-body {
-        width: 100% !important;
-    }
-}
-.card-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1 !important;
-    padding: 24px !important
-}
-
-
-.header-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-}
-
-.footer-a {
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    letter-spacing: 0px;
-    transition: background 0.2s ease-in-out;
-}
-
-    .footer-a:hover {
-        text-decoration: underline;
-    }
-
-.event-title {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: bold;
-    text-transform: none;
-    font-size: 24px;
-    color: black;
-    flex: 1;
-    width: 100%;
-}
-
-.event-favorite {
-    font-size: 22px;
-    color: red;
-    cursor: pointer;
-}
-
-.event-description {
-    font-size: 16px;
-    padding-bottom: 48px;
-    padding-top: 8px;
-    color: #000000;
-}
-
-.event-details {
-    font-size: 14px;
-    color: #8C8C8C !important;
-    width: 100%;
-    margin-bottom: 0 !important;
-}
-
-.card-image {
-    width: 40%; /* StandardnÏ zabÌr· 40 % öÌ¯ky */
-    max-width: 100%;
-    aspect-ratio: 16 / 9 !important; /* Zachov·nÌ pomÏru stran */
-    overflow: hidden;
-    border-radius: 8px 0 0 8px; /* ZaoblenÌ pouze levÈ strany */
-    flex-shrink: 0;
-}
-    .card-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover; /* UdrûÌ pomÏr stran bez deformace */
-    }
-
-.event-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.event-search {
-    height: 40px;
-    padding: 12px !important;
-    font-size: 16px !important;
-    border-radius: 5px !important;
-    border: 1px solid #E1E1E1 !important;
-    background-color: #F0F0F0 !important;
-    font-size: 16px !important;
-    font-weight: 400 !important;
-    width: 40%
-}
-
-@media (max-width: 768px) {
-    .event-search {
-        display: none !important;
-    }
-}
-
-    .event-search::placeholder {
-        color: #B6B6B6 !important;
-    }
-
-    .event-search:focus-visible {
-        box-shadow: 0 0 0 .06rem #C5C5C5 !important;
-        outline: #C5C5C5 auto 1px;
-    }
-
-    .event-search:focus {
-        box-shadow: 0 0 0 .06rem #C5C5C5 !important;
-    }
-
+/* Tlaƒç√≠tka a odkazy */
 .add-event-button {
     background-color: var(--primary-color);
     font-family: 'Unbounded', sans-serif;
@@ -250,6 +68,230 @@ h2.section-title {
         display: none !important;
     }
 
+    .add-event-button .icon {
+        display: inline !important;
+    }
+
+.footer-a {
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0px;
+    transition: background 0.2s ease-in-out;
+}
+
+    .footer-a:hover {
+        text-decoration: underline;
+    }
+
+/* Karty a layout */
+.card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    height: auto;
+    margin-bottom: 42px;
+    box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.03);
+    border: none !important;
+    transition: background 0.2s ease-in-out;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    padding: 0px !important;
+}
+
+    .card:hover {
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.08);
+    }
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1 !important;
+    padding: 24px !important;
+}
+
+.header-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.card-image {
+    width: 40%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden;
+    border-radius: 8px 0 0 8px;
+    flex-shrink: 0;
+}
+
+    .card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.event-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: bold;
+    text-transform: none;
+    font-size: 24px;
+    color: black;
+    flex: 1;
+    width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-all;
+}
+
+.event-favorite {
+    font-size: 22px;
+    color: red;
+    cursor: pointer;
+}
+
+.event-description {
+    font-size: 16px;
+    padding-bottom: 48px;
+    padding-top: 8px;
+    color: #000000;
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.event-details {
+    font-size: 14px;
+    color: #8C8C8C !important;
+    width: 100%;
+    margin-bottom: 0 !important;
+}
+
+.event-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Hlava a vyhled√°v√°n√≠ */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.event-search {
+    height: 40px;
+    padding: 12px !important;
+    font-size: 16px !important;
+    border-radius: 5px !important;
+    border: 1px solid #E1E1E1 !important;
+    background-color: #F0F0F0 !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    width: 40%;
+}
+
+    .event-search::placeholder {
+        color: #B6B6B6 !important;
+    }
+
+    .event-search:focus-visible {
+        box-shadow: 0 0 0 .06rem #C5C5C5 !important;
+        outline: #C5C5C5 auto 1px;
+    }
+
+    .event-search:focus {
+        box-shadow: 0 0 0 .06rem #C5C5C5 !important;
+    }
+
+/* Sekce a z√°pat√≠ */
+h2.section-title {
+    border-bottom: 2px solid #000;
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 800px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.col-md-4 {
+    display: flex;
+    justify-content: stretch;
+}
+
+/* M√©dia dotazy */
+@media (min-width: 768px) and (max-width: 992px) {
+    .card-image {
+        width: 50% !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        flex-direction: column !important;
+    }
+
+    .card-image {
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 8px 8px 0 0 !important;
+    }
+
+        .card-image img {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+    .card-body {
+        width: 100% !important;
+        padding: 12px !important;
+    }
+
+    .event-search {
+        width: 100%;
+        margin-top: 18px;
+        order: 2;
+    }
+
+    .event-description {
+        display: none !important;
+    }
+
+    .header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+        .header h1 {
+            flex: 1;
+            margin: 0;
+        }
+
+    .add-event-button {
+        margin-left: auto;
+    }
+}
+
 @media (min-width: 992px) {
     .add-event-button .icon {
         display: none !important;
@@ -264,26 +306,17 @@ h2.section-title {
     .add-event-button {
         padding: 8px;
     }
+
+    .event-title {
+        font-size: 18px;
+    }
+
 }
 
-.down-pad {
-    margin-top: 0 !important;
-    display: flex;
-    align-items: center;
-    height: 100%;
-}
-
-
-
+/* Chybov√© stavy */
 .is-invalid {
     border-color: #dc3545 !important;
     background-image: none !important;
-}
-
-input[type="datetime-local"] {
-    position: relative;
-    background-position: right 10px center;
-    background-repeat: no-repeat;
 }
 
 .invalid-feedback {
@@ -291,4 +324,12 @@ input[type="datetime-local"] {
     color: #dc3545;
     font-size: 0.875rem;
     margin-top: 5px;
+}
+
+/* Specifick√© styly pro prvek s popiskem */
+.down-pad {
+    margin-top: 0 !important;
+    display: flex;
+    align-items: center;
+    height: 100%;
 }
