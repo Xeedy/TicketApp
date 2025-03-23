@@ -282,6 +282,38 @@ namespace Application.Api.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+<<<<<<< Updated upstream
         #endregion
+=======
+        [HttpGet("details/{id}")]
+        public IActionResult Details(Guid id)
+        {
+            var existingEvent = context.Events
+                .Include(e => e.User)
+                .FirstOrDefault(e => e.Id == id);
+
+            if (existingEvent == null)
+            {
+                return NotFound();
+            }
+
+            var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+            var model = new EventViewModel
+            {
+                Id = existingEvent.Id,
+                UserId = existingEvent.UserId,
+                Name = existingEvent.Name,
+                Description = existingEvent.Description,
+                City = existingEvent.City,
+                Address = existingEvent.Address,
+                ZipCode = existingEvent.ZipCode,
+                StartDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.StartDate, pragueTimeZone),
+                EndDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.EndDate, pragueTimeZone),
+                NickName = existingEvent.User?.Nickname ?? "Neznámý uživatel"
+            };
+
+            return View("Details", model);
+        }
+>>>>>>> Stashed changes
     }
 }
