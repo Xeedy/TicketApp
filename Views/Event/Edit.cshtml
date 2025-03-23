@@ -10,7 +10,7 @@
             <h2 class="section-title">Základní informace</h2>
             <form asp-controller="Event"
                   asp-action="EditSubmit"
-                  asp-route-id="@Model.Id"
+                  asp-route-id="@Model!.Id"
                   method="post"
                   novalidate="">
                 @Html.AntiForgeryToken()
@@ -47,7 +47,7 @@
                     <input id="fullAddressInput"
                            class="form-control custom-input"
                            placeholder="Zadejte adresu"
-                           value="@($"{Model.Address}, {Model.City}, {Model.ZipCode}")"
+                           value="@($"{Model!.Address}, {Model!.City}, {Model!.ZipCode}")"
                            oninput="searchAddress()" />
                     <div id="suggestions" class="autocomplete-suggestions"></div>
                 </div>
@@ -59,7 +59,7 @@
                 <input type="hidden" asp-for="UserId" />
 
                 <div class="form-group">
-                    <label class="form-label">Klíčová slova (oddělené čárkou)</label>
+                    <label class="form-label">Klíčová slova (oddělena čárkou)</label>
                     <input type="text" id="Tags" name="Tags" class="form-control custom-input" value="@Model?.Tags" placeholder="Např. hudba, koncert, festival" />
                 </div>
 

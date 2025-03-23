@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-
-namespace Application.Api.Models
+﻿namespace Application.Api.Models
 {
     public record ChangeProfileImageViewModel
     {

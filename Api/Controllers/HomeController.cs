@@ -17,7 +17,7 @@ public class HomeController(DatabaseContext context, ILogger<HomeController> log
             .OrderBy(e => e.StartDate)
             .AsQueryable();
 
-        if (!string.IsNullOrEmpty(searchQuery))
+        if (!string.IsNullOrWhiteSpace(searchQuery))
         {
             searchQuery = searchQuery.ToLower();
             eventsQuery = eventsQuery.Where(e =>
@@ -46,13 +46,7 @@ public class HomeController(DatabaseContext context, ILogger<HomeController> log
         return View("Index", eventViewModels);
     }
 
-    //public IActionResult Index() =>
-    //   View();
-
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error() =>
         View("Error");
-
-
-
 }

@@ -4,14 +4,12 @@
     form.addEventListener("submit", function (event) {
         let isValid = true;
 
-        // Reset all previous errors
         document.querySelectorAll(".invalid-feedback").forEach(el => {
             el.style.display = "none";
             el.textContent = "";
         });
         document.querySelectorAll(".form-control").forEach(el => el.classList.remove("is-invalid"));
 
-        // Get form fields by name instead of ID
         const email = form.querySelector("[name='Email']");
         const nickname = form.querySelector("[name='Nickname']");
         const name = form.querySelector("[name='Name']");

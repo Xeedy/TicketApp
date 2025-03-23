@@ -4,20 +4,19 @@ using Application.Api.Models;
 using Application.Core;
 using Application.Infastructure.Database;
 using System.Drawing;
-using Application.Infastructure.Database.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Application.Logging;
 using System.Drawing.Imaging;
-using Microsoft.EntityFrameworkCore;
 
 namespace Application.Api.Controllers;
 
 [Route("account")]
 public class AccountController(DatabaseContext databaseContext, ILogger<AccountController> logger) : Controller
 {
+    #region Index
 
     [HttpGet]
     [Authorize]
@@ -47,6 +46,9 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         });
     }
 
+    #endregion
+
+    #region Login
     [HttpGet("login")]
     public IActionResult Login(string? returnUrl)
     {
@@ -114,10 +116,14 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
 
         Log.UserLoggedInSuccessfully(logger, model.Email);
 
-        return string.IsNullOrEmpty(model.ReturnUrl)
+        return string.IsNullOrWhiteSpace(model.ReturnUrl)
             ? RedirectToAction("Index", "Home")
             : Redirect(model.ReturnUrl);
     }
+
+    #endregion
+
+    #region Register
 
     [HttpGet("register")]
     public IActionResult Register()
@@ -210,12 +216,18 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         return View("RegisterSuccess");
     }
 
+    #endregion
+
+    #region PasswordValidation
     private bool IsValidPassword(string password)
     {
         var passwordRegex = new System.Text.RegularExpressions.Regex(@"^(?=.*[A-Z])(?=.*\d).{6,}$");
         return passwordRegex.IsMatch(password);
     }
 
+    #endregion
+
+    #region ProfileImage
 
     [HttpGet("profileimage/{id}")]
     public IActionResult GetProfileImage(Guid id)
@@ -285,6 +297,10 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         return Ok(new { ImageUrl = imageUrl });
     }
 
+    #endregion
+
+    #region Logout
+
     [HttpGet("logout")]
     public async Task<IActionResult> Logout()
     {
@@ -296,4 +312,6 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         Log.UserLoggedOutSuccessfully(logger, userId);
         return RedirectToAction("Index", "Home");
     }
+
+    #endregion
 }

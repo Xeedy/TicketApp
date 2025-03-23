@@ -3,7 +3,6 @@ using Application.Api.Extensions;
 using Application.Api.Models;
 using Application.Core;
 using Application.Infastructure.Database;
-using Application.Infastructure.Database.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;

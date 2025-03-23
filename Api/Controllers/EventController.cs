@@ -12,6 +12,8 @@ namespace Application.Api.Controllers
     [Route("event")]
     public class EventController(DatabaseContext context, ILogger<EventController> logger) : Controller
     {
+        #region Index
+
         [HttpGet("")]
         [HttpGet("index")]
         public IActionResult Index(string? searchQuery)
@@ -23,7 +25,7 @@ namespace Application.Api.Controllers
                 .Include(e => e.User)
                 .AsQueryable();
 
-            if (!string.IsNullOrEmpty(searchQuery))
+            if (!string.IsNullOrWhiteSpace(searchQuery))
             {
                 searchQuery = searchQuery.ToLower();
                 var eventsList = eventsQuery.ToList();
@@ -35,15 +37,14 @@ namespace Application.Api.Controllers
                     ).ToList();
                 eventsQuery = eventsList.AsQueryable();
             }
-            else if (!string.IsNullOrEmpty(loggedInUserId) && Guid.TryParse(loggedInUserId, out Guid userIdGuid))
+            else if (!string.IsNullOrWhiteSpace(loggedInUserId) && Guid.TryParse(loggedInUserId, out Guid userIdGuid))
             {
-                // Only filter by UserId when there's no search query
                 eventsQuery = eventsQuery.Where(e => e.UserId == userIdGuid);
             }
 
             var userEvents = eventsQuery.ToList();
 
-            logger.LogInformation($"Found {userEvents.Count} events with search '{searchQuery}'");
+            Log.CreatedEvent(logger, searchQuery);
 
             var eventViewModels = userEvents.Select(e => new EventViewModel
             {
@@ -63,8 +64,9 @@ namespace Application.Api.Controllers
             return View("Index", eventViewModels);
         }
 
+        #endregion
 
-
+        #region Create
 
         [HttpGet("create")]
         [Authorize]
@@ -149,6 +151,10 @@ namespace Application.Api.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        #endregion
+
+        #region Edit
+
         [HttpGet("edit/{id}")]
         [Authorize]
         public IActionResult Edit(Guid id)
@@ -225,6 +231,8 @@ namespace Application.Api.Controllers
 
             context.Entry(existingEvent).State = EntityState.Modified;
 
+
+            // Vyvarovat se try catch!!!!
             try
             {
                 await context.SaveChangesAsync();
@@ -240,6 +248,10 @@ namespace Application.Api.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        #endregion
+
+        #region Delete
 
         [HttpGet("delete/{id}")]
         [Authorize]
@@ -269,5 +281,7 @@ namespace Application.Api.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        #endregion
     }
 }

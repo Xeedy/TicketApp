@@ -1,7 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
-using Application.Api.Models;
-
-namespace Application.Logging
+﻿namespace Application.Logging
 {
     internal static partial class Log
     {
@@ -58,5 +55,8 @@ namespace Application.Logging
 
         [LoggerMessage(EventId = 2017, Level = LogLevel.Information, Message = "Created event with id = {id}")]
         public static partial void CreatedEvent(ILogger logger, Guid? id);
+
+        [LoggerMessage(EventId = 2018, Level = LogLevel.Information, Message = "Found events with search {searchQuery}")]
+        public static partial void CreatedEvent(ILogger logger, string? searchQuery);
     }
 }

@@ -16,10 +16,6 @@
         <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..." />
     </form>
 
-    <!--
-     <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..." />
-     -->
-
     @if (User.Identity?.IsAuthenticated == true)
     {
         <a class="add-event-button" asp-controller="Event" asp-action="Create">
@@ -72,6 +68,7 @@
         }
     </div>
 }
+
 else
 {
     <p>Smůla, nic tu není.</p>

@@ -12,9 +12,8 @@ public class Event
     public required string City { get; set; }
     public required string Address { get; set; }
     public required string ZipCode { get; set; }
+    public string? Tags { get; set; }
     public Guid UserId { get; set; }
     [ForeignKey("UserId")]
     public required UserDo User { get; set; }
-
-    public string? Tags { get; set; }
 }

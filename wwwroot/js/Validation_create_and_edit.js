@@ -48,6 +48,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         const apiKey = "yOY0SNcqrfWm0kCLQ_LuFYFB8mfWtyllXbjJTR4alyY";
         const url = `https://api.mapy.cz/v1/suggest?lang=cs&apikey=${apiKey}&query=${encodeURIComponent(query)}&limit=5&type=regional.address&locality=Zlínský kraj`;
 
+        // VYVAROVAT SE TRY AND CATCH!!!!!
         try {
             const response = await fetch(url);
             if (!response.ok) throw new Error("Chyba při načítání API");
