@@ -11,6 +11,31 @@
     text-transform: uppercase !important;
 }
 
+.search-form {
+    display: flex;
+    width: 40%;
+}
+
+    .search-form input {
+        flex: 1;
+        height: 40px;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #E1E1E1;
+        background-color: #F0F0F0;
+        font-weight: 400;
+    }
+
+        .search-form input::placeholder {
+            color: #B6B6B6;
+        }
+
+        .search-form input:focus {
+            box-shadow: 0 0 0 .06rem #C5C5C5;
+            outline: #C5C5C5 auto 1px;
+        }
+
 .custom-input {
     padding: 12px !important;
     font-size: 16px !important;
@@ -266,7 +291,7 @@ h2.section-title {
         padding: 12px !important;
     }
 
-    .event-search {
+    .search-form {
         width: 100%;
         margin-top: 18px;
         order: 2;
@@ -340,11 +365,11 @@ h2.section-title {
 
 /* Hlavní obal detailu */
 .detail-container {
-    max-width: 1200px; /* nebo šířka dle tvého layoutu */
+    max-width: 1200px;
     margin-top: 42px;
     margin-left: 30px;
-    padding: 24px; /* default vnější odsazení, pokud Figma říká jinak, upravíme */
-    font-family: 'Unbounded', sans-serif; /* Využijeme tvůj font */
+    padding: 24px;
+    font-family: 'Unbounded', sans-serif;
     font-size: 24px;
 }
 
@@ -362,16 +387,16 @@ h2.section-title {
 
 .detail-image {
     width: 660px;
-    height: 371.9px; /* klidně zaokrouhli na 372px */
+    height: 371.9px;
     border-radius: 8px;
-    object-fit: cover; /* případně, pokud chceš zachovat poměr stran */
-    display: block; /* aby se chovalo jako blokový prvek */
+    object-fit: cover;
+    display: block;
 }
 
 .detail-title-text h1 {
-    font-size: 28px; /* nastavit dle Figma */
+    font-size: 28px;
     margin: 0;
-    color: #000; /* nebo jiná barva z Figma */
+    color: #000;
 }
 
 .sub-title {
@@ -407,7 +432,7 @@ h2.section-title {
 
 /* Popis akce */
 .detail-description h2 {
-    font-size: 24px; /* nebo podle Figma */
+    font-size: 24px;
     margin-top: 24px;
     margin-bottom: -8px;
     color: #000;
@@ -419,7 +444,7 @@ h2.section-title {
     line-height: 1.5;
     color: #333;
     margin-top: 8px !important;
-    font-family: 'Rubik', sans-serif; /* Využijeme tvůj font */
+    font-family: 'Rubik', sans-serif;
     font-size: 14px;
     max-width: 660px;
 }
@@ -432,12 +457,16 @@ h2.section-title {
 
 .detail-map {
     width: 100%;
-    max-width: 600px; /* omezit šířku mapy, pokud chceš */
+    max-width: 600px;
     border-radius: 8px;
     box-shadow: 0 0 8px rgba(0,0,0,0.1);
 }
 
 .event-nt-description {
-    font-family: 'Rubik', sans-serif; /* Využijeme tvůj font */
+    font-family: 'Rubik', sans-serif;
     font-size: 14px;
+}
+
+#mg-top-24 {
+    margin-top: 24px;
 }

@@ -12,7 +12,7 @@
     <h1 class="m-0">Události ve Zlíně</h1>
 
 
-    <form method="get" action="@Url.Action("Index", "Home")">
+    <form method="get" action="@Url.Action("Index", "Home")" class="search-form">
         <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..." />
     </form>
 
@@ -41,7 +41,7 @@
             <a class="card-link" asp-controller="Event" asp-action="Details" asp-route-id="@eventItem.Id">
                 <div class="card">
                     <div class="card-image">
-                        <img src="/images/try.jpg" alt="@eventItem.Name" class="event-image" />
+                        <img src="/images/placeholder-picture.jpg" alt="@eventItem.Name" class="event-image" />
                     </div>
                     <div class="card-body">
                         <div class="header-card">

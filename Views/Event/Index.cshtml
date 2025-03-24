@@ -22,8 +22,7 @@
             var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);
             <div class="card">
                 <div class="card-image">
-                    <!-- Změnit název toho obrázku. Nechci vidět na produkci -->
-                    <img src="/images/try.jpg" alt="@eventItem.Name" class="event-image" />
+                    <img src="/images/placeholder-picture.jpg" alt="@eventItem.Name" class="event-image" />
                 </div>
                 <div class="card-body">
                     <div class="header-card">
@@ -63,8 +62,4 @@
 
 @section Styles {
     <link href="~/css/Event.css" rel="stylesheet" />
-}
-
-@section Scripts {
-    <!-- Optional additional scripts -->
 }

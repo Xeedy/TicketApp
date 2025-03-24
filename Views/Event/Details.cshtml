@@ -4,34 +4,26 @@
 }
 
 <div class="detail-container">
-    <!-- Horní „banner“ (logo, název festivalu, atd.) -->
     <header class="detail-header">
         <div class="detail-header-left">
-            <!-- Logo nebo grafický prvek festivalu -->
-            <img src="/images/try.jpg" alt="Music Festival" class="detail-image" />
-            <!-- Velký nápis (např. Music Festival 2025) -->
+            <img src="/images/placeholder-picture.jpg" alt="Music Festival" class="detail-image" />
         </div>
 
-        <!-- Vpravo datum, čas, délka akce -->
         <div class="detail-header-right">
             <span class="event-date">@Model.StartDate.ToString("dd.MM.yyyy 'at' HH:mm")</span>
             <span class="event-duration">2:30h</span>
         </div>
     </header>
 
-    <!-- Hlavní obsah stránky -->
     <section class="detail-content">
-        <!-- Popis akce -->
         <div class="detail-description">
             <h2>@Model.Name</h2>
             <span class="event-nt-description">@Model.NickName · @Model.StartDate.ToString("dd.MM.yyyy 'od' HH:mm")</span>
             <p>
                 @Model.Description
-                <!-- (v reálu sem klidně vlož delší text) -->
             </p>
         </div>
 
-        <!-- Mapka / Kde se akce koná -->
         <div class="detail-map-section">
             <h3>Kde je event k nalezení ?</h3>
             <input type="hidden" id="eventFullAddress" value='@($"{Model.Address}, {Model.City}, {Model.ZipCode}")' />

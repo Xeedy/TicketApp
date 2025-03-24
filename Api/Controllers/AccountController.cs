@@ -213,7 +213,7 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         await databaseContext.SaveChangesAsync();
 
         Log.UserRegisteredSuccessfully(logger, model.Email);
-        return View("RegisterSuccess");
+        return RedirectToAction("Login");
     }
 
     #endregion
