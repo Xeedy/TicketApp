@@ -2,34 +2,52 @@
 @{
     ViewData["Title"] = "Detail události";
 }
+<div class="outer-container">
+    <div class="detail-container">
+        <section class="main-content">
+            <header class="detail-header">
+                <div class="detail-header-left">
+                    <img src="/images/placeholder-picture.jpg" alt="Music Festival" class="detail-image" />
+                </div>
+            </header>
 
-<div class="detail-container">
-    <header class="detail-header">
-        <div class="detail-header-left">
-            <img src="/images/placeholder-picture.jpg" alt="Music Festival" class="detail-image" />
-        </div>
+            <section class="detail-content">
+                <div class="detail-description">
+                    <h2>@Model.Name</h2>
+                    <span class="event-nt-description">@Model.NickName · @Model.StartDate.ToString("dd.MM.yyyy 'od' HH:mm")</span>
+                    <p>
+                        @Model.Description
+                    </p>
+                </div>
 
-        <div class="detail-header-right">
-            <span class="event-date">@Model.StartDate.ToString("dd.MM.yyyy 'at' HH:mm")</span>
-            <span class="event-duration">2:30h</span>
-        </div>
-    </header>
-
-    <section class="detail-content">
-        <div class="detail-description">
-            <h2>@Model.Name</h2>
-            <span class="event-nt-description">@Model.NickName · @Model.StartDate.ToString("dd.MM.yyyy 'od' HH:mm")</span>
-            <p>
-                @Model.Description
-            </p>
-        </div>
-
-        <div class="detail-map-section">
-            <h3>Kde je event k nalezení ?</h3>
-            <input type="hidden" id="eventFullAddress" value='@($"{Model.Address}, {Model.City}, {Model.ZipCode}")' />
-            <div id="eventMap" style="width:660px; height:400px;"></div>
-        </div>
-    </section>
+                <div class="detail-map-section">
+                    <h3>Kde je event k nalezení ?</h3>
+                    <input type="hidden" id="eventFullAddress" value='@($"{Model.Address}, {Model.City}, {Model.ZipCode}")' />
+                    <div id="eventMap" style="width:660px; height:400px;"></div>
+                </div>
+            </section>
+        </section>
+        <section class="side-content">
+            <div class="detail-right">
+                <div class="callout-icon">
+                    <img src="/icons/heart.svg" />                
+                 </div>
+                <div class="callout-date">
+                    <label class="callout-label">
+                        Kdy?
+                    </label>
+                    <span class="event-date">@Model.StartDate.ToString("dd.MM.yyyy 'v' HH:mm")</span>
+                </div>
+                <div class="callout-duration">
+                    <label class="callout-label">
+                        Jak dlouho?
+                    </label>
+                    <span class="event-duration">2:30 h</span>
+                </div>
+                
+            </div>
+        </section>
+    </div>
 </div>
 
 @section Styles {
@@ -38,13 +56,13 @@
 }
 
 @section Scripts {
-    
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-   
+
     <script src="~/js/DateTrimmer.js"></script>
     <script src="~/js/addressAutocomplete.js"></script>
     <script src="~/js/addressMap.js"></script>
-  
+
 }
 
