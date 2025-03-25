@@ -23,14 +23,14 @@
                 <div class="detail-map-section">
                     <h3>Kde je event k nalezení ?</h3>
                     <input type="hidden" id="eventFullAddress" value='@($"{Model.Address}, {Model.City}, {Model.ZipCode}")' />
-                    <div id="eventMap" style="width:660px; height:400px;"></div>
+                    <div id="eventMap" class="detail-map"></div>
                 </div>
             </section>
         </section>
         <section class="side-content">
             <div class="detail-right">
                 <div class="callout-icon">
-                    <img src="/icons/heart.svg" />                
+                    <img src="/icons/info.svg" />                
                  </div>
                 <div class="callout-date">
                     <label class="callout-label">
@@ -42,7 +42,8 @@
                     <label class="callout-label">
                         Jak dlouho?
                     </label>
-                    <span class="event-duration">2:30 h</span>
+                    
+                    <span class="event-duration">2:30h</span>
                 </div>
                 
             </div>
