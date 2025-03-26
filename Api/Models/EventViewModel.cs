@@ -10,36 +10,28 @@ namespace Application.Api.Models
         [MinLength(1, ErrorMessage = "Název musí obsahovat minimálně 1 znak.")]
         [MaxLength(110, ErrorMessage = "Název nesmí být delší než 110 znaků.")]
         public string Name { get; set; } = string.Empty;
-
         [Required(ErrorMessage = "Popis události je povinný.")]
         [MinLength(10, ErrorMessage = "Popis musí obsahovat minimálně 10 znaků.")]
         public string Description { get; set; } = string.Empty;
-
         [Required(ErrorMessage = "Datum zahájení je povinné.")]
         public DateTime StartDate { get; set; } = DateTime.Now;
-
         [Required(ErrorMessage = "Datum ukončení je povinné.")]
         public DateTime EndDate { get; set; } = DateTime.Now;
-
         [Required(ErrorMessage = "Město je povinné.")]
         [MinLength(2, ErrorMessage = "Město musí obsahovat minimálně 2 znaky.")]
         public string City { get; set; } = string.Empty;
-
         [Required(ErrorMessage = "Adresa je povinná.")]
         [RegularExpression(@"^[\p{L}0-9\s.,\/-]+$", ErrorMessage = "Adresa musí obsahovat pouze písmena, čísla, čárky, mezery, lomítka nebo pomlčky.")]
         public string Address { get; set; } = string.Empty;
-
         [Required(ErrorMessage = "PSČ je povinné.")]
         [RegularExpression(@"^\d{3} ?\d{2}$", ErrorMessage = "PSČ musí být ve formátu 12345 nebo 123 45.")]
         public string ZipCode { get; set; } = string.Empty;
-
         [RegularExpression(@"^\s*[\p{L}0-9]+(?:\s[\p{L}0-9]+)?(?:\s*,\s*[\p{L}0-9]+(?:\s[\p{L}0-9]+)?)*\s*$",
          ErrorMessage = "Klíčová slova musí být oddělena čárkou a mohou obsahovat jedno nebo dvě slova.")]
-
         public string? Tags { get; set; }
-
         public Guid UserId { get; set; }
-
         public string NickName { get; set; } = string.Empty;
+        public List<CommentViewModel> Comments { get; set; } = new List<CommentViewModel>();
+        public CommentViewModel NewComment { get; set; } = new CommentViewModel();
     }
 }

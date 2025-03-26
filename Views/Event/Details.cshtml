@@ -1,4 +1,4 @@
-﻿@model EventViewModel
+﻿@model Application.Api.Models.EventViewModel
 @{
     ViewData["Title"] = "Detail události";
 }
@@ -10,18 +10,16 @@
                     <img src="/images/placeholder-picture.jpg" alt="Music Festival" class="detail-image" />
                 </div>
             </header>
-
             <section class="detail-content">
                 <div class="detail-description">
                     <h2>@Model.Name</h2>
-                    <span class="event-nt-description">@Model.NickName · @Model.StartDate.ToString("dd.MM.yyyy 'od' HH:mm")</span>
-                    <p>
-                        @Model.Description
-                    </p>
+                    <span class="event-nt-description">
+                        @Model.NickName · @Model.StartDate.ToString("dd.MM.yyyy 'od' HH:mm")
+                    </span>
+                    <p>@Model.Description</p>
                 </div>
-
                 <div class="detail-map-section">
-                    <h3>Kde je event k nalezení ?</h3>
+                    <h3>Kde je event k nalezení?</h3>
                     <input type="hidden" id="eventFullAddress" value='@($"{Model.Address}, {Model.City}, {Model.ZipCode}")' />
                     <div id="eventMap" style="width:660px; height:400px;"></div>
                 </div>
@@ -30,24 +28,59 @@
         <section class="side-content">
             <div class="detail-right">
                 <div class="callout-icon">
-                    <img src="/icons/heart.svg" />                
-                 </div>
+                    <img src="/icons/heart.svg" />
+                </div>
                 <div class="callout-date">
-                    <label class="callout-label">
-                        Kdy?
-                    </label>
+                    <label class="callout-label">Kdy?</label>
                     <span class="event-date">@Model.StartDate.ToString("dd.MM.yyyy 'v' HH:mm")</span>
                 </div>
                 <div class="callout-duration">
-                    <label class="callout-label">
-                        Jak dlouho?
-                    </label>
+                    <label class="callout-label">Jak dlouho?</label>
                     <span class="event-duration">2:30 h</span>
                 </div>
-                
             </div>
         </section>
     </div>
+</div>
+
+<div class="comment-section">
+    <h3>Komentáře</h3>
+    <ul class="comments-list" id="commentsList">
+        @if (Model.Comments.Any())
+        {
+            @foreach (var comment in Model.Comments)
+            {
+                <li class="comment-item">
+                    <p>@comment.Content</p>
+                    <small>  @comment.NickName - @comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+                </li>
+            }
+        }
+        else
+        {
+            <p>Žádné komentáře.</p>
+        }
+    </ul>
+
+    @if (User?.Identity?.IsAuthenticated == true)
+    {
+        <h4>Přidat komentář</h4>
+        <form id="commentForm" action="@Url.Action("create", "Comment")" method="post">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label for="Content">Obsah komentáře</label>
+                <textarea id="Content" name="Content" class="form-control">@Model.NewComment?.Content</textarea>
+                <span class="text-danger field-validation-valid" data-valmsg-for="Content" data-valmsg-replace="true"></span>
+            </div>
+            <input type="hidden" name="EventId" value="@Model.Id" />
+            <input type="hidden" name="UserId" value='@User.FindFirstValue("Id")' />
+            <button type="submit" class="btn btn-primary">Odeslat komentář</button>
+        </form>
+    }
+    else
+    {
+        <p>Pro přidání komentáře se prosím přihlašte.</p>
+    }
 </div>
 
 @section Styles {
@@ -56,13 +89,10 @@
 }
 
 @section Scripts {
-
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-
     <script src="~/js/DateTrimmer.js"></script>
     <script src="~/js/addressAutocomplete.js"></script>
     <script src="~/js/addressMap.js"></script>
-
+    <script src="~/js/comment.js"></script>
 }
-

@@ -147,6 +147,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
         }
 
+        // TODO Fuckup three tags
         const tagPattern = /^([\p{L}0-9-]+(?:\s[\p{L}0-9-]+)?)(,\s*[\p{L}0-9-]+(?:\s[\p{L}0-9-]+)?)*$/u;
         if (tagsInput && tagsInput.value.trim() !== "") {
             if (!tagsPattern.test(tagsInput.value.trim())) {

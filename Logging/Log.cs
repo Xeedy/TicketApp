@@ -58,5 +58,8 @@
 
         [LoggerMessage(EventId = 2018, Level = LogLevel.Information, Message = "Found events with search {searchQuery}")]
         public static partial void CreatedEvent(ILogger logger, string? searchQuery);
+
+        [LoggerMessage(EventId = 2019, Level = LogLevel.Information, Message = "Created comment with id {commentId}")]
+        public static partial void CreatedComment(ILogger logger, Guid commentId);
     }
 }
