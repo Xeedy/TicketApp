@@ -324,7 +324,8 @@ namespace Application.Api.Controllers
                     Content = c.Content,
                     CreatedAt = c.CreatedAt,
                     EventId = c.EventId,
-                    UserId = c.UserId
+                    UserId = c.UserId,
+                    NickName = c.User == null ? "Neznámý uživatel" : c.User.Nickname
                 })
                 .ToList();
 

@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+
 
 namespace Application.Api.Models
 {
@@ -32,6 +34,7 @@ namespace Application.Api.Models
         public Guid UserId { get; set; }
         public string NickName { get; set; } = string.Empty;
         public List<CommentViewModel> Comments { get; set; } = new List<CommentViewModel>();
+        [ValidateNever]
         public CommentViewModel NewComment { get; set; } = new CommentViewModel();
     }
 }
