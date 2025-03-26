@@ -147,11 +147,11 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
         }
 
-        // TODO Fuckup three tags
-        const tagPattern = /^([\p{L}0-9-]+(?:\s[\p{L}0-9-]+)?)(,\s*[\p{L}0-9-]+(?:\s[\p{L}0-9-]+)?)*$/u;
+        const tagPattern = /^\s*[\p{L}0-9’'’-]+(?:\s[\p{L}0-9’'’-]+)?(?:\s*,\s*[\p{L}0-9’'’-]+(?:\s[\p{L}0-9’'’-]+)?)*\s*$/u
+
         if (tagsInput && tagsInput.value.trim() !== "") {
-            if (!tagsPattern.test(tagsInput.value.trim())) {
-                showValidationMessage(tagsInput, "Klíčová slova musí být odděleny čárkou a nesmí obsahovat speciální znaky.");
+            if (!tagPattern.test(tagsInput.value.trim())) {
+                showValidationMessage(tagsInput, "Klíčová slova musí být oddělena čárkou a mohou obsahovat jedno nebo dvě slova.");
                 isValid = false;
             }
         }

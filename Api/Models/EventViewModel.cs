@@ -28,8 +28,11 @@ namespace Application.Api.Models
         [Required(ErrorMessage = "PSČ je povinné.")]
         [RegularExpression(@"^\d{3} ?\d{2}$", ErrorMessage = "PSČ musí být ve formátu 12345 nebo 123 45.")]
         public string ZipCode { get; set; } = string.Empty;
-        [RegularExpression(@"^\s*[\p{L}0-9]+(?:\s[\p{L}0-9]+)?(?:\s*,\s*[\p{L}0-9]+(?:\s[\p{L}0-9]+)?)*\s*$",
-         ErrorMessage = "Klíčová slova musí být oddělena čárkou a mohou obsahovat jedno nebo dvě slova.")]
+
+
+        [RegularExpression(@"^\s*[\p{L}0-9’'’-]+(?:\s[\p{L}0-9’'’-]+)?(?:\s*,\s*[\p{L}0-9’'’-]+(?:\s[\p{L}0-9’'’-]+)?)*\s*$",
+        ErrorMessage = "Klíčová slova musí být oddělena čárkou a mohou obsahovat jedno nebo dvě slova.")]
+
         public string? Tags { get; set; }
         public Guid UserId { get; set; }
         public string NickName { get; set; } = string.Empty;
