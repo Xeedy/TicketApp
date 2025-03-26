@@ -66,7 +66,7 @@ function showSuggestions(results) {
     suggestionsDiv.style.border = "1px solid #ddd";
     suggestionsDiv.style.maxHeight = "150px";
     suggestionsDiv.style.overflowY = "auto";
-    suggestionsDiv.style.width = "25%";
+    suggestionsDiv.style.width = "37.5%";
     suggestionsDiv.style.boxSizing = "border-box";
     suggestionsDiv.style.zIndex = "1000";
 

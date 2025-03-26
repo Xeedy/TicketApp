@@ -24,6 +24,7 @@
 
     <ItemGroup>
       <Folder Include="Infastructure\Database\Migrations\" />
+      <Folder Include="Logging\" />
     </ItemGroup>
 
 </Project>

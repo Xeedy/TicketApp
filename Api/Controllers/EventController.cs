@@ -299,6 +299,7 @@ namespace Application.Api.Controllers
             }
 
             var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+
             var model = new EventViewModel
             {
                 Id = existingEvent.Id,
@@ -312,6 +313,20 @@ namespace Application.Api.Controllers
                 EndDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.EndDate, pragueTimeZone),
                 NickName = existingEvent.User?.Nickname ?? "Neznámý uživatel"
             };
+
+            model.Comments = context.Comments
+                .Where(c => c.EventId == id)
+                .Include(c => c.User)
+                .OrderBy(c => c.CreatedAt)
+                .Select(c => new CommentViewModel
+                {
+                    Id = c.Id,
+                    Content = c.Content,
+                    CreatedAt = c.CreatedAt,
+                    EventId = c.EventId,
+                    UserId = c.UserId
+                })
+                .ToList();
 
             return View("Details", model);
         }
