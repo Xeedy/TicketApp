@@ -21,14 +21,53 @@
                 <div class="detail-map-section">
                     <h3>Kde je event k nalezení?</h3>
                     <input type="hidden" id="eventFullAddress" value='@($"{Model.Address}, {Model.City}, {Model.ZipCode}")' />
-                    <div id="eventMap" style="width:660px; height:400px;"></div>
+                    <div id="eventMap" class="detail-map"></div>
                 </div>
             </section>
+            <div class="comment-section">
+                @if (User?.Identity?.IsAuthenticated == true)
+                {
+                    <h5 class="comment-label">Co si myslíte o této události?</h5>
+                    <form id="commentForm" action="@Url.Action("create", "Comment")" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="form-group">
+                            <textarea id="Content" name="Content" class="form-control custom-input" placeholder="Přidat komentář...">@Model.NewComment?.Content</textarea>
+                            <span class="text-danger field-validation-valid" data-valmsg-for="Content" data-valmsg-replace="true"></span>
+                        </div>
+                        <input type="hidden" name="EventId" value="@Model.Id" />
+                        <input type="hidden" name="UserId" value='@User.FindFirstValue("Id")' />
+                        <button type="submit" class="comment-btn">Odeslat</button>
+                    </form>
+                }
+                else
+                {
+                    <p>Pro přidání komentáře se prosím přihlašte.</p>
+                }
+
+                <h5 class="comment-label comment-divider">Komentáře</h5>
+                <ul class="comments-list" id="commentsList">
+                    @if (Model.Comments.Any())
+                    {
+                        @foreach (var comment in Model.Comments)
+                        {
+                            <li class="comment-item">
+                                <h6 class="comment-nickname">@comment.NickName</h6>
+                                <p class="comment-content">@comment.Content</p>
+                                <small class="comment-datetime">Přidáno v @comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <p>Žádné komentáře.</p>
+                    }
+                </ul>
+            </div>
         </section>
         <section class="side-content">
             <div class="detail-right">
                 <div class="callout-icon">
-                    <img src="/icons/heart.svg" />
+                    <img src="/icons/info.svg" />
                 </div>
                 <div class="callout-date">
                     <label class="callout-label">Kdy?</label>
@@ -41,46 +80,6 @@
             </div>
         </section>
     </div>
-</div>
-
-<div class="comment-section">
-    <h3>Komentáře</h3>
-    <ul class="comments-list" id="commentsList">
-        @if (Model.Comments.Any())
-        {
-            @foreach (var comment in Model.Comments)
-            {
-                <li class="comment-item">
-                    <p>@comment.Content</p>
-                    <small>  @comment.NickName - @comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
-                </li>
-            }
-        }
-        else
-        {
-            <p>Žádné komentáře.</p>
-        }
-    </ul>
-
-    @if (User?.Identity?.IsAuthenticated == true)
-    {
-        <h4>Přidat komentář</h4>
-        <form id="commentForm" action="@Url.Action("create", "Comment")" method="post">
-            @Html.AntiForgeryToken()
-            <div class="form-group">
-                <label for="Content">Obsah komentáře</label>
-                <textarea id="Content" name="Content" class="form-control">@Model.NewComment?.Content</textarea>
-                <span class="text-danger field-validation-valid" data-valmsg-for="Content" data-valmsg-replace="true"></span>
-            </div>
-            <input type="hidden" name="EventId" value="@Model.Id" />
-            <input type="hidden" name="UserId" value='@User.FindFirstValue("Id")' />
-            <button type="submit" class="btn btn-primary">Odeslat komentář</button>
-        </form>
-    }
-    else
-    {
-        <p>Pro přidání komentáře se prosím přihlašte.</p>
-    }
 </div>
 
 @section Styles {

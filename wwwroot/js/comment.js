@@ -9,9 +9,10 @@
             data: form.serialize(),
             success: function (result) {
                 if (result.success) {
-                    var newCommentHtml = '<li class="comment-item">' +
-                        '<p>' + result.comment.content + '</p>' +
-                        '<small>' + result.comment.nickName + ' - ' + result.comment.createdAt + '</small>' +
+                    var newCommentHtml = '<li class="comment-item">' + 
+                        '<h6 class="comment-nickname">' + result.comment.nickName + '</h6>' +
+                        '<p class="comment-content">' + result.comment.content + '</p>' +
+                        '<small class="comment-datetime">' + ' Přidáno v ' + result.comment.createdAt + '</small>' +
                         '</li>';
                     $("#commentsList").append(newCommentHtml);
                     form.find("textarea[name='Content']").val("");
