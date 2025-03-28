@@ -419,7 +419,7 @@ h2.section-title {
 }
 @media (max-width: 1024px) {
     .side-content {
-        display: flex;
+        display: block;
         max-width: 660px;
         width: 100%;
         margin-bottom: 24px;
