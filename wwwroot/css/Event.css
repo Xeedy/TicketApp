@@ -209,9 +209,6 @@ input[type="datetime-local"] {
     object-fit: cover;
 }
 
-.title-description-container {
-}
-
 /* Hlava a vyhledávání */
 .header {
     display: flex;
@@ -425,14 +422,12 @@ h2.section-title {
         display: flex;
         max-width: 660px;
         width: 100%;
-        justify-content: center;
         margin-bottom: 24px;
     }
 
     .detail-right{
         max-width: 992px;
-        width: 100%;
-        justify-content: space-between;
+        justify-content: start;
         margin: 0px !important;
     }
 
