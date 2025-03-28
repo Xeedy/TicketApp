@@ -97,15 +97,16 @@ input[type="datetime-local"] {
         display: inline !important;
     }
 
-.footer-a {
+.event-footer-span {
     font-size: 14px;
     font-weight: 500;
+    color: black;
     text-decoration: none;
     letter-spacing: 0px;
     transition: background 0.2s ease-in-out;
 }
 
-    .footer-a:hover {
+    .event-footer-span:hover {
         text-decoration: underline;
     }
 
@@ -142,11 +143,10 @@ input[type="datetime-local"] {
     align-items: center;
 }
 
-.footer {
+.event-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 100%;
 }
 
 .card-image {
@@ -456,13 +456,6 @@ h2.section-title {
 }
 
 /* Specifické styly pro prvek s popiskem */
-.down-pad {
-    margin-top: 0 !important;
-    display: flex;
-    align-items: center;
-    height: 100%;
-}
-
 .card-link {
     text-decoration: none;
 }

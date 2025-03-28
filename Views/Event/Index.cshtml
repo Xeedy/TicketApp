@@ -20,38 +20,41 @@
             @foreach (var eventItem in Model)
             {
             var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);
-            <div class="card">
-                <div class="card-image">
-                    <img src="/images/placeholder-picture.jpg" alt="@eventItem.Name" class="event-image" />
-                </div>
-                <div class="card-body">
-                    <div class="header-card">
-                        <span class="event-title">@eventItem.Name</span>
+            <a class="card-link" asp-controller="Event" asp-action="Details" asp-route-id="@eventItem.Id">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="/images/placeholder-picture.jpg" alt="@eventItem.Name" class="event-image" />
                     </div>
-                    <div>
-                        <p class="event-description">
-                            @{
-                                var description = eventItem.Description;
-                                if (description.Length > 250)
-                                {
-                                    description = description.Substring(0, 250) + "...";
-                                }
-                            }
-                            @description
-                        </p>
-                    </div>
-                    <div class="footer">
-                        <p class="event-details">
-                            @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
-                        </p>
-                        <div class="down-pad">
-                            <a class="footer-a" asp-controller="Event" asp-action="Edit" asp-route-id="@eventItem.Id">
-                                Upravit
-                            </a>
+                    <div class="card-body">
+                        <div class="title-description-container">
+                        <div class="header-card">
+                            <span class="event-title">@eventItem.Name</span>
                         </div>
-                    </div>
+                            <div>
+                                <p class="event-description">
+                                    @{
+                                        var description = eventItem.Description;
+                                        if (description.Length > 250)
+                                        {
+                                            description = description.Substring(0, 250) + "...";
+                                        }
+                                    }
+                                    @description
+                                </p>
+                            </div>
+                        </div>
+                        <div class="event-footer">
+                            <p class="event-details">
+                                @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
+                            </p>
+                            <span class="event-footer-span" style="cursor: pointer;"
+                                  onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
+                                Upravit
+                            </span>
+                        </div>                        
+                    </div>    
                 </div>
-            </div>
+            </a>
             }
         </div>
     }
