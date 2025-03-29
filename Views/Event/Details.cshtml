@@ -1,4 +1,4 @@
-﻿@model Application.Api.Models.EventViewModel
+@model Application.Api.Models.EventViewModel
 @{
     ViewData["Title"] = "Detail události";
 }
@@ -75,7 +75,23 @@
                 </div>
                 <div class="callout-duration">
                     <label class="callout-label">Jak dlouho?</label>
-                    <span class="event-duration">2:30 h</span>
+                    <span class="event-duration">
+                        @{
+                            var duration = Model.EndDate - Model.StartDate;
+                            if (duration.TotalHours >= 24)
+                            {
+                                @string.Format("{0} d {1}:{2:D2} h", duration.Days, duration.Hours, duration.Minutes)
+                            }
+                            else if (duration.Hours > 0)
+                            {
+                                @string.Format("{0}:{1:D2} h", duration.Hours, duration.Minutes)
+                            }
+                            else
+                            {
+                                @string.Format("{0} min", duration.Minutes)
+                            }
+                        }
+                        </span>
                 </div>
             </div>
         </section>

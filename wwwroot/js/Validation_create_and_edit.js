@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
         }
 
-        const tagPattern = /^\s*[\p{L}0-9’'’-]+(?:\s[\p{L}0-9’'’-]+)?(?:\s*,\s*[\p{L}0-9’'’-]+(?:\s[\p{L}0-9’'’-]+)?)*\s*$/u
+        const tagPattern = /^\s*[\p{L}0-9]+(?:\s+[\p{L}0-9]+)?(?:\s*,\s*[\p{L}0-9]+(?:\s+[\p{L}0-9]+)?)*\s*$/u;
 
         if (tagsInput && tagsInput.value.trim() !== "") {
             if (!tagPattern.test(tagsInput.value.trim())) {

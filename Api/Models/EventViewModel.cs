@@ -30,8 +30,9 @@ namespace Application.Api.Models
         public string ZipCode { get; set; } = string.Empty;
 
 
-        [RegularExpression(@"^\s*[\p{L}0-9’'’-]+(?:\s[\p{L}0-9’'’-]+)?(?:\s*,\s*[\p{L}0-9’'’-]+(?:\s[\p{L}0-9’'’-]+)?)*\s*$",
-        ErrorMessage = "Klíčová slova musí být oddělena čárkou a mohou obsahovat jedno nebo dvě slova.")]
+        [RegularExpression(@"^\s*[\p{L}0-9]+(?:\s+[\p{L}0-9]+)?(?:\s*,\s*[\p{L}0-9]+(?:\s+[\p{L}0-9]+)?)*\s*$",
+        ErrorMessage = "Klíčová slova musí být oddělena čárkou, mohou obsahovat maximálně dvě slova a nesmí obsahovat speciální znaky.")]
+
 
         public string? Tags { get; set; }
         public Guid UserId { get; set; }
