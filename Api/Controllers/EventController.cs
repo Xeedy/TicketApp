@@ -268,7 +268,6 @@ namespace Application.Api.Controllers
                     return View("Edit", model);
                 }
 
-                // Validate file extension
                 var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
                 var ext = Path.GetExtension(model.ImageFile.FileName).ToLowerInvariant();
                 if (!allowedExtensions.Contains(ext))

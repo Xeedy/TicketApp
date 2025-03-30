@@ -6,19 +6,19 @@
     var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
 }
 
-    <div class="header">
+<div class="header">
     <h1 class="m-0">@ViewData["Title"]</h1>
-        <a class="add-event-button" asp-controller="Event" asp-action="Create">
-            <img class="icon" src="~/icons/plus.svg" alt="Add Icon" />
-            <span class="text">Vytvořit událost</span>
-        </a>
-    </div>
+    <a class="add-event-button" asp-controller="Event" asp-action="Create">
+        <img class="icon" src="~/icons/plus.svg" alt="Add Icon" />
+        <span class="text">Vytvořit událost</span>
+    </a>
+</div>
 
-    @if (Model != null && Model.Any())
-    {
-        <div>
-            @foreach (var eventItem in Model)
-            {
+@if (Model != null && Model.Any())
+{
+    <div>
+        @foreach (var eventItem in Model)
+        {
             var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);
             <a class="card-link" asp-controller="Event" asp-action="Details" asp-route-id="@eventItem.Id">
                 <div class="card">
@@ -28,9 +28,9 @@
 
                     <div class="card-body">
                         <div class="title-description-container">
-                        <div class="header-card">
-                            <span class="event-title">@eventItem.Name</span>
-                        </div>
+                            <div class="header-card">
+                                <span class="event-title">@eventItem.Name</span>
+                            </div>
                             <div>
                                 <p class="event-description">
                                     @{
@@ -45,38 +45,49 @@
                             </div>
                         </div>
                         <div>
-                        <div class="event-footer">
-                            <p class="event-details">
-                                @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
-                            </p>
-                        </div>
-                        <div class="event-tags-span">
-                        <div class="event-tags">
-                            @if (!string.IsNullOrWhiteSpace(eventItem.Tags))
-                            {
-                                var tags = eventItem.Tags.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                                foreach (var tag in tags)
-                                {
-                                    <span class="tag">@tag.Trim()</span>
-                                }
-                            }
-                        </div>
+                            <div class="event-footer">
+                                <p class="event-details">
+                                    @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
+                                </p>
+                            </div>
+                            <div class="event-tags-span">
+                                <div class="event-tags">
+                                    @if (!string.IsNullOrWhiteSpace(eventItem.Tags))
+                                    {
+                                        var tags = eventItem.Tags.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                                        foreach (var tag in tags)
+                                        {
+                                            <span class="tag">@tag.Trim()</span>
+                                        }
+                                    }
+                                </div>
+                                <!-- TOTO EDITNOUT PLS-->
+                                <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id"
+                                      onsubmit="event.stopPropagation(); return confirm('Opravdu chcete smazat tuto událost?');"
+                                      style="display: inline; margin: 0; padding: 0;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="event-footer-span"
+                                            style="cursor: pointer; background: none; border: none; padding: 0; color: red;"
+                                            onclick="event.stopPropagation();">
+                                        Smazat
+                                    </button>
+                                </form>
                                 <span class="event-footer-span" style="cursor: pointer;"
                                       onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
                                     Upravit
                                 </span>
+                            </div>
                         </div>
-                        </div>
-                    </div>    
+                    </div>
                 </div>
             </a>
-            }
-        </div>
-    }
-    else
-    {
-        <p>Smůla, nic tu není.</p>
-    }
+        }
+    </div>
+}
+else
+{
+    <p>Smůla, nic tu není.</p>
+}
 
 @section Styles {
     <link href="~/css/Event.css" rel="stylesheet" />
