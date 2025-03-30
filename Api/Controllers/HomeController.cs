@@ -40,6 +40,7 @@ public class HomeController(DatabaseContext context, ILogger<HomeController> log
             ZipCode = e.ZipCode,
             StartDate = e.StartDate,
             EndDate = e.EndDate,
+            Tags = e.Tags,
             NickName = e.User != null ? e.User.Nickname : "Neznámý uživatel"
         }).ToList();
 

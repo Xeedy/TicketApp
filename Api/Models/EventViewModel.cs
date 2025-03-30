@@ -34,7 +34,7 @@ namespace Application.Api.Models
         ErrorMessage = "Klíčová slova musí být oddělena čárkou, mohou obsahovat maximálně dvě slova a nesmí obsahovat speciální znaky.")]
 
 
-        public string Tags { get; set; } = string.Empty;
+        public string? Tags { get; set; }
         public Guid UserId { get; set; }
         public string NickName { get; set; } = string.Empty;
         public List<CommentViewModel> Comments { get; set; } = new List<CommentViewModel>();
