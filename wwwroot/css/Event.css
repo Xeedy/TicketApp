@@ -36,6 +36,22 @@
             outline: #C5C5C5 auto 1px;
         }
 
+.search-block {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
 .custom-input {
     padding: 12px !important;
     font-size: 16px !important;
@@ -225,7 +241,7 @@ input[type="datetime-local"] {
     background-color: #F0F0F0 !important;
     font-size: 16px !important;
     font-weight: 400 !important;
-    width: 40%;
+    width: 100%;
 }
 
     .event-search::placeholder {
@@ -422,11 +438,10 @@ h2.section-title {
         font-size: 18px;
     }
     .detail-image {
+        max-width: 660px;
         width: 100%;
         aspect-ratio: 16 / 9 !important;
     }
-}
-@media (max-width: 1024px) {
     .side-content {
         display: block;
         max-width: 660px;
@@ -434,7 +449,7 @@ h2.section-title {
         margin-bottom: 24px;
     }
 
-    .detail-right{
+    .detail-right {
         max-width: 992px;
         justify-content: start;
         margin: 0px !important;
@@ -445,6 +460,7 @@ h2.section-title {
         align-items: center;
     }
 }
+
 
 /* Chybové stavy */
 .is-invalid {
@@ -490,7 +506,7 @@ h2.section-title {
 }
 
 .detail-image {
-    max-width: 660px;
+    width: 100%;
     aspect-ratio: 16 / 9 !important;
     border-radius: 8px;
     object-fit: cover;
@@ -513,6 +529,7 @@ h2.section-title {
 .detail-right {
     display: flex;
     position: sticky;
+    min-width: 340px;
     top: 24px;
     align-items: center;
     background-color: #FEEFE2;

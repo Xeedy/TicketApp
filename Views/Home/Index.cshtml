@@ -13,7 +13,11 @@
 
 
     <form method="get" action="@Url.Action("Index", "Home")" class="search-form">
-        <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..." />
+        <div class="search-block">
+            <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..."/>
+        <img class="search-icon" src="~/icons/search.svg" alt="Search"
+                 onclick="document.querySelector('.search-form').submit();" />
+             </div>
     </form>
 
     @if (User.Identity?.IsAuthenticated == true)
