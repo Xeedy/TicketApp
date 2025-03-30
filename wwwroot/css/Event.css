@@ -121,6 +121,7 @@ input[type="datetime-local"] {
     letter-spacing: 0px;
     transition: background 0.2s ease-in-out;
     margin-left: 16px;
+    margin-top: 8px;
 }
 
     .event-footer-span:hover {
@@ -649,6 +650,7 @@ top-24 {
     padding: 4px 8px 4px 8px;
     color: black;
     margin-right: 8px;
+    white-space: nowrap;
 }
 
 .event-tags-span {
