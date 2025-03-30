@@ -43,15 +43,29 @@
                                 </p>
                             </div>
                         </div>
+                        <div>
                         <div class="event-footer">
                             <p class="event-details">
                                 @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
                             </p>
-                            <span class="event-footer-span" style="cursor: pointer;"
-                                  onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
-                                Upravit
-                            </span>
-                        </div>                        
+                        </div>
+                        <div class="event-tags-span">
+                        <div class="event-tags">
+                            @if (!string.IsNullOrWhiteSpace(eventItem.Tags))
+                            {
+                                var tags = eventItem.Tags.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                                foreach (var tag in tags)
+                                {
+                                    <span class="tag">@tag.Trim()</span>
+                                }
+                            }
+                        </div>
+                                <span class="event-footer-span" style="cursor: pointer;"
+                                      onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
+                                    Upravit
+                                </span>
+                        </div>
+                        </div>
                     </div>    
                 </div>
             </a>

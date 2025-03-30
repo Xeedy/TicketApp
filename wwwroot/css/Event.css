@@ -627,3 +627,23 @@ h2.section-title {
 top-24 {
     margin-top: 24px;
 }
+
+.event-tags {
+    margin-top: 8px;
+}
+
+.tag {
+    background-color: #feefe2;
+    border-radius: 5px;
+    border: 1px solid;
+    border-color: #fcdfc5;
+    padding: 4px 8px 4px 8px;
+    color: black;
+    margin-right: 8px;
+}
+
+.event-tags-span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
