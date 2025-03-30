@@ -333,7 +333,12 @@ namespace Application.Api.Controllers
                 return NotFound();
             }
 
+            var comments = context.Comments.Where(c => c.EventId == id);
+
+            context.Comments.RemoveRange(comments);
+
             context.Events.Remove(existingEvent);
+
             await context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));
