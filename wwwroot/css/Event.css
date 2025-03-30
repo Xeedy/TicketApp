@@ -246,7 +246,13 @@ input[type="datetime-local"] {
     padding: 0 !important;
 }
 .comment-item {
-    padding-bottom: 24px !important;
+    background-color: #fcfcfc;
+    border-radius: 8px;
+    border: 1px solid;
+    border-color: #eaeaea;
+    align-content: center;
+    padding: 16px;
+    margin-bottom: 16px;
 }
 
 .comment-btn {
@@ -280,18 +286,21 @@ input[type="datetime-local"] {
         display: inline !important;
     }
 
-.comment-label {
+.comment-label-first{
     margin-bottom: 16px;
     font-weight: 600;
     color: black;
 }
 
-.comment-divider {
-    width: 100%;
-    border-bottom: 1px solid #E1E1E1;
-    padding-top: 8px;
 
+.comment-label-second {
+    margin-bottom: 16px;
+    font-weight: 600;
+    color: black;
+    border-bottom: 1px solid #E1E1E1;
+    padding-bottom: 8px;
 }
+
 
 .comment-nickname{
     font-size: 14px;
