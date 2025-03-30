@@ -120,6 +120,7 @@ input[type="datetime-local"] {
     text-decoration: none;
     letter-spacing: 0px;
     transition: background 0.2s ease-in-out;
+    margin-left: 16px;
 }
 
     .event-footer-span:hover {
@@ -417,6 +418,8 @@ h2.section-title {
     .detail-map {
         height: 227px !important;
     }
+
+
 }
 
 @media (min-width: 992px) {
@@ -427,6 +430,7 @@ h2.section-title {
     .add-event-button .text {
         display: inline !important;
     }
+
 }
 
 @media (max-width: 992px) {
@@ -630,6 +634,11 @@ top-24 {
 
 .event-tags {
     margin-top: 8px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .tag {
@@ -646,4 +655,8 @@ top-24 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.event-tags::-webkit-scrollbar {
+    display: none; 
 }
