@@ -7,7 +7,7 @@
         <section class="main-content">
             <header class="detail-header">
                 <div class="detail-header-left">
-                    <img src="/images/placeholder-picture.jpg" alt="Music Festival" class="detail-image" />
+                    <img src="@Url.Action("GetImage", "Event", new { id = Model.Id })" alt="@Model.Name" class="detail-image" />
                 </div>
             </header>
             <section class="detail-content">

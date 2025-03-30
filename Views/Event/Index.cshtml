@@ -23,8 +23,9 @@
             <a class="card-link" asp-controller="Event" asp-action="Details" asp-route-id="@eventItem.Id">
                 <div class="card">
                     <div class="card-image">
-                        <img src="/images/placeholder-picture.jpg" alt="@eventItem.Name" class="event-image" />
+                        <img src="@Url.Action("GetImage", "Event", new { id = eventItem.Id })" alt="@eventItem.Name" class="event-image" />
                     </div>
+
                     <div class="card-body">
                         <div class="title-description-container">
                         <div class="header-card">

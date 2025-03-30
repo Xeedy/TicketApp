@@ -16,4 +16,6 @@ public class Event
     public Guid UserId { get; set; }
     [ForeignKey("UserId")]
     public required UserDo User { get; set; }
+    public byte[]? ImageData { get; set; }
+    public string? ImageMimeType { get; set; }
 }

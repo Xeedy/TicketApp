@@ -12,7 +12,7 @@
             <h2 class="section-title">Základní informace</h2>
 
             <div class="form-container">
-                <form asp-controller="event" asp-action="CreateSubmit" method="post" novalidate="">
+                <form asp-controller="event" asp-action="CreateSubmit" method="post" enctype="multipart/form-data" novalidate="">
                     @Html.AntiForgeryToken()
 
                     <div class="form-group">
@@ -56,7 +56,23 @@
                         <input type="text" id="Tags" name="Tags" class="form-control custom-input" value="@Model?.Tags" placeholder="Např. hudba, koncert, festival" />
                     </div>
 
+                    <div class="form-group">
+                        <label asp-for="ImageFile" class="form-label">Obrázek události</label>
+                        <input asp-for="ImageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                        <span asp-validation-for="ImageFile" class="text-danger"></span>
+                    </div>
+
                     <button type="submit" class="btn bg-primary btn-mar btn-my" id="mg-top-24">Vytvořit událost</button>
+                    @*
+                    <div id="cropperModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5);">
+                        <div class="modal-content" style="position: relative; margin: 5% auto; width: 80%; max-width: 800px; background: #fff; padding: 20px;">
+                            <span class="close" style="position: absolute; top: 10px; right: 20px; cursor:pointer;">&times;</span>
+                            <h3>Ořízněte obrázek na 16:9</h3>
+                            <img id="cropperImage" src="" style="max-width: 100%;" />
+                            <button id="cropButton" style="margin-top: 10px;">Oříznout</button>
+                        </div>
+                    </div>
+                    *@
                 </form>
             </div>
         </div>
@@ -71,4 +87,11 @@
     <script src="~/js/Validation_create_and_edit.js"></script>
     <script src="~/js/DateTrimmer.js"></script>
     <script src="~/js/addressAutocomplete.js"></script>
+    @*
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"
+            integrity="ooSWpxJsiXe6t4+PPjCgYmVfr1NS5QXJACcR/FPpsdm6kqG1FmQ2SVyg2RXeVuCRBLr0lWHnWJP6Zs1Efvxzww=="
+            crossorigin="anonymous"></script>
+
+    <script src="~/js/CropperInit.js"></script>
+    *@
 }

@@ -40,5 +40,8 @@ namespace Application.Api.Models
         public List<CommentViewModel> Comments { get; set; } = new List<CommentViewModel>();
         [ValidateNever]
         public CommentViewModel NewComment { get; set; } = new CommentViewModel();
+
+        [Display(Name = "Obrázek události")]
+        public IFormFile? ImageFile { get; set; }
     }
 }

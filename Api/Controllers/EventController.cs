@@ -6,11 +6,14 @@ using Application.Infastructure.Database.Models;
 using Application.Logging;
 using Application.Api.Models;
 using System.Security.Claims;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats.Jpeg;
+using SixLabors.ImageSharp.Processing;
 
 namespace Application.Api.Controllers
 {
     [Route("event")]
-    public class EventController(DatabaseContext context, ILogger<EventController> logger) : Controller
+    public class EventController(DatabaseContext context, ILogger<EventController> logger, IWebHostEnvironment env) : Controller
     {
         #region Index
 
@@ -143,6 +146,33 @@ namespace Application.Api.Controllers
                 Tags = model.Tags
             };
 
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                if (model.ImageFile.Length > 2 * 1024 * 1024)
+                {
+                    ModelState.AddModelError("ImageFile", "Obrázek nesmí být větší než 2MB.");
+                    return View("Create", model);
+                }
+
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+                var ext = Path.GetExtension(model.ImageFile.FileName).ToLowerInvariant();
+                if (!allowedExtensions.Contains(ext))
+                {
+                    ModelState.AddModelError("ImageFile", "Nepodporovaný formát souboru. Podporovány jsou jpg, jpeg, png, webp.");
+                    return View("Create", model);
+                }
+
+                using (var image = await Image.LoadAsync(model.ImageFile.OpenReadStream()))
+                {
+                    using (var ms = new MemoryStream())
+                    {
+                        await image.SaveAsJpegAsync(ms, new JpegEncoder { Quality = 75 });
+                        entity.ImageData = ms.ToArray();
+                        entity.ImageMimeType = "image/jpeg";
+                    }
+                }
+            }
+
             await context.Events.AddAsync(entity);
             await context.SaveChangesAsync();
 
@@ -179,6 +209,7 @@ namespace Application.Api.Controllers
                 EndDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.EndDate, pragueTimeZone),
                 Tags = existingEvent.Tags
             };
+
 
             return View("Edit", model);
         }
@@ -229,10 +260,36 @@ namespace Application.Api.Controllers
             existingEvent.EndDate = endDateUtc;
             existingEvent.Tags = model.Tags;
 
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                if (model.ImageFile.Length > 2 * 1024 * 1024)
+                {
+                    ModelState.AddModelError("ImageFile", "Obrázek nesmí být větší než 2MB.");
+                    return View("Edit", model);
+                }
+
+                // Validate file extension
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+                var ext = Path.GetExtension(model.ImageFile.FileName).ToLowerInvariant();
+                if (!allowedExtensions.Contains(ext))
+                {
+                    ModelState.AddModelError("ImageFile", "Nepodporovaný formát souboru. Podporovány jsou jpg, jpeg, png, webp.");
+                    return View("Edit", model);
+                }
+
+                using (var image = await Image.LoadAsync(model.ImageFile.OpenReadStream()))
+                {
+                    using (var ms = new MemoryStream())
+                    {
+                        await image.SaveAsJpegAsync(ms, new JpegEncoder { Quality = 75 });
+                        existingEvent.ImageData = ms.ToArray();
+                        existingEvent.ImageMimeType = "image/jpeg";
+                    }
+                }
+            }
+
             context.Entry(existingEvent).State = EntityState.Modified;
 
-
-            // Vyvarovat se try catch!!!!
             try
             {
                 await context.SaveChangesAsync();
@@ -248,6 +305,7 @@ namespace Application.Api.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
 
         #endregion
 
@@ -330,6 +388,22 @@ namespace Application.Api.Controllers
                 .ToList();
 
             return View("Details", model);
+        }
+
+        #endregion
+
+        #region Image
+
+        [HttpGet("image/{id}")]
+        public IActionResult GetImage(Guid id)
+        {
+            var ev = context.Events.Find(id);
+            if (ev == null || ev.ImageData == null)
+            {
+                var filePath = Path.Combine(env.WebRootPath, "images", "placeholder-picture.jpg");
+                return PhysicalFile(filePath, "image/jpeg");
+            }
+            return File(ev.ImageData, ev.ImageMimeType ?? "image/jpeg");
         }
 
         #endregion
