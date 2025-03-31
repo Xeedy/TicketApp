@@ -722,6 +722,7 @@ top-24 {
     transition: background 0.2s ease-in-out;
     margin-left: 12px;
     margin-top: 8px;
+    padding-top: 1px;
 }
 
 .event-footer-span-change:hover {
@@ -730,4 +731,19 @@ top-24 {
 
 .event-ed{
     display: flex;
+}
+
+.event-tags-main {
+    width: 80%; /* zabere celou dostupnou šířku */
+    display: flex !important;
+    margin-top: 8px !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important; /* zarovná položky vlevo */
+    text-align: left !important; /* vynutí textové zarovnání vlevo */
+    overflow-x: auto !important;
+    -ms-overflow-style: none;
+}
+
+.event-tags-main::-webkit-scrollbar {
+    display: none;
 }

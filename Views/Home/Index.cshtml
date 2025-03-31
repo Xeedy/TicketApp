@@ -71,7 +71,7 @@
                                 @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
                             </p>
                         </div>
-                            <div class="event-tags">
+                            <div class="event-tags-main">
                             @if (!string.IsNullOrWhiteSpace(eventItem.Tags))
                             {
                                 var tags = eventItem.Tags.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
