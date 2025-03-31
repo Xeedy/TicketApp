@@ -54,7 +54,12 @@
                             <li class="comment-item">
                                 <h6 class="comment-nickname">@comment.NickName</h6>
                                 <p class="comment-content">@comment.Content</p>
-                                <small class="comment-datetime">Přidáno v @comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+                                @{
+                                    var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+                                    var localCreatedAt = TimeZoneInfo.ConvertTimeFromUtc(comment.CreatedAt, pragueTimeZone);
+                                }
+                                <small class="comment-datetime">Přidáno v @localCreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+
                             </li>
                         }
                     }

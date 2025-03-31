@@ -106,6 +106,15 @@ document.addEventListener("DOMContentLoaded", async function () {
             isValid = false;
         }
 
+        if (startDate && endDate) {
+            const maxDuration = 21 * 24 * 60 * 60 * 1000;
+            const duration = endDate - startDate;
+            if (duration > maxDuration) {
+                showValidationMessage(endDateInput, "Délka události nesmí přesáhnout 3 týdny.");
+                isValid = false;
+            }
+        }
+
         const zipCodePattern = /^\d{3} ?\d{2}$/;
         if (zipCodeInput && !zipCodePattern.test(zipCodeInput.value)) {
             showValidationMessage(zipCodeInput, "PSČ musí být ve formátu 12345 nebo 123 45.");
