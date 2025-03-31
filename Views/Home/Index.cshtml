@@ -71,13 +71,13 @@
                                 @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
                             </p>
                         </div>
-                        <div class="event-tags">
+                            <div class="event-tags">
                             @if (!string.IsNullOrWhiteSpace(eventItem.Tags))
                             {
                                 var tags = eventItem.Tags.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
                                 foreach (var tag in tags)
                                 {
-                                    <span class="tag">@tag.Trim()</span>
+                                        <span class="tag">@tag.Trim()</span>
                                 }
                             }
                         </div>
@@ -99,5 +99,5 @@ else
 }
 
 @section Scripts {
-    <!-- Optional additional scripts -->
+    <script src="~/js/slider.js"></script>
 }

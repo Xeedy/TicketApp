@@ -61,7 +61,7 @@
                                         }
                                     }
                                 </div>
-                                <div>
+                                <div class="event-ed">
                                     <!-- TOTO EDITNOUT PLS-->
                                     <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id" style="display: inline;" id="deleteForm-@eventItem.Id">
                                         @Html.AntiForgeryToken()
@@ -94,7 +94,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <span class="event-footer-span" style="cursor: pointer;"
+                                    <span class="event-footer-span-change" style="cursor: pointer;"
                                           onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
                                         Upravit
                                     </span>
@@ -114,4 +114,8 @@ else
 
 @section Styles {
     <link href="~/css/Event.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="~/js/slider.js"></script>
 }

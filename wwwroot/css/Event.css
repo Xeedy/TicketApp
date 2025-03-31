@@ -153,6 +153,7 @@ input[type="datetime-local"] {
     justify-content: space-between;
     flex: 1 !important;
     padding: 24px !important;
+    min-width: 0;
 }
 
 .header-card {
@@ -423,6 +424,51 @@ h2.section-title {
     }
 
 
+    .event-tags-span {
+        flex-direction: column;
+        align-content: flex-start;
+        margin-top: 12px !important;
+    }
+
+    .event-tags {
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        overflow-x: visible !important;
+        margin-bottom: 0px !important;
+        margin-top: 0px !important;
+  
+    }
+
+        .event-tags::-webkit-scrollbar {
+            display: none;
+        }
+
+    .event-tags-span > div:last-child {
+        width: 100%;
+        
+        align-content: flex-start;
+        
+    }
+
+    .event-footer-span{
+        margin-left: 0px;
+        margin-top: 0px !important;
+    }
+
+    .event-ed{
+        margin-top: 32px;
+    }
+
+    .tag{
+        margin-top: 0px;
+    }
+
+    .event-footer-span-change {
+        margin-top: 2px !important;
+    }
+
 }
 
 @media (min-width: 992px) {
@@ -635,11 +681,12 @@ top-24 {
 }
 
 .event-tags {
-    margin-top: 8px;
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    width: 80%; /* zabere celou dostupnou šířku */
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important; /* zarovná položky vlevo */
+    text-align: left !important; /* vynutí textové zarovnání vlevo */
+    overflow-x: auto !important;
     -ms-overflow-style: none;
 }
 
@@ -652,14 +699,35 @@ top-24 {
     color: black;
     margin-right: 8px;
     white-space: nowrap;
+    display: inline-block;
 }
 
 .event-tags-span {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-top: 8px;
 }
 
 .event-tags::-webkit-scrollbar {
     display: none; 
+}
+
+.event-footer-span-change {
+    font-size: 14px;
+    font-weight: 500;
+    color: black;
+    text-decoration: none;
+    letter-spacing: 0px;
+    transition: background 0.2s ease-in-out;
+    margin-left: 12px;
+    margin-top: 8px;
+}
+
+.event-footer-span-change:hover {
+    text-decoration: underline;
+}
+
+.event-ed{
+    display: flex;
 }
