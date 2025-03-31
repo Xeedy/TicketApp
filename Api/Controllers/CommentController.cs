@@ -99,6 +99,8 @@ namespace Application.Api.Controllers
 
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
             {
+                var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+                var localCreatedAt = TimeZoneInfo.ConvertTimeFromUtc(comment.CreatedAt, pragueTimeZone);
                 return Json(new
                 {
                     success = true,
@@ -106,7 +108,7 @@ namespace Application.Api.Controllers
                     {
                         id = comment.Id,
                         content = comment.Content,
-                        createdAt = comment.CreatedAt.ToString("dd.MM.yyyy HH:mm"),
+                        createdAt = localCreatedAt.ToString("dd.MM.yyyy HH:mm"),
                         nickName = user.Nickname ?? "Neznámý uživatel"
                     }
                 });
