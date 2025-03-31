@@ -61,21 +61,22 @@
                                         }
                                     }
                                 </div>
-                                <!-- TOTO EDITNOUT PLS-->
-                                <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id"
-                                      onsubmit="event.stopPropagation(); return confirm('Opravdu chcete smazat tuto událost?');"
-                                      style="display: inline; margin: 0; padding: 0;">
-                                    @Html.AntiForgeryToken()
-                                    <button type="submit" class="event-footer-span"
-                                            style="cursor: pointer; background: none; border: none; padding: 0; color: red;"
-                                            onclick="event.stopPropagation();">
-                                        Smazat
-                                    </button>
-                                </form>
-                                <span class="event-footer-span" style="cursor: pointer;"
-                                      onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
-                                    Upravit
-                                </span>
+                                <div>
+                                    <!-- TOTO EDITNOUT PLS-->
+                                    <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id"
+                                          onsubmit="event.stopPropagation(); return confirm('Opravdu chcete smazat tuto událost?');"
+                                          style="display: inline;">
+                                        @Html.AntiForgeryToken()
+                                        <span type="submit" class="event-footer-span" style="padding-right:12px; border-right: solid 1px #E1E1E1"
+                                                onclick="event.stopPropagation();">
+                                            Smazat
+                                        </span>
+                                    </form>
+                                    <span class="event-footer-span" style="cursor: pointer;"
+                                          onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
+                                        Upravit
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
