@@ -112,3 +112,11 @@ h2 {
     background-color: var(--hover-color);
     color: #000000;
 }
+
+.custom-modal {
+    border-radius: 8px !important;
+}
+
+.delete-button-modal {
+    border-radius: 5px;
+}

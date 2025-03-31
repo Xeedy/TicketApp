@@ -418,10 +418,10 @@ namespace Application.Api.Controllers
             var ev = context.Events.Find(id);
             if (ev == null || ev.ImageData == null)
             {
-                var filePath = Path.Combine(env.WebRootPath, "images", "placeholder-picture.jpg");
-                return PhysicalFile(filePath, "image/jpeg");
+                var filePath = Path.Combine(env.WebRootPath, "images", "placeholder-picture.webp");
+                return PhysicalFile(filePath, "image/webp");
             }
-            return File(ev.ImageData, ev.ImageMimeType ?? "image/jpeg");
+            return File(ev.ImageData, ev.ImageMimeType ?? "image/webp");
         }
 
         #endregion
