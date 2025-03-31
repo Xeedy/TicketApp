@@ -399,6 +399,7 @@ namespace Application.Api.Controllers
         #region Image
 
         [HttpGet("image/{id}")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public IActionResult GetImage(Guid id)
         {
             var ev = context.Events.Find(id);
