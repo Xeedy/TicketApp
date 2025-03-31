@@ -63,14 +63,36 @@
                                 </div>
                                 <div>
                                     <!-- TOTO EDITNOUT PLS-->
-                                    <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id"
-                                          onsubmit="event.stopPropagation(); return confirm('Opravdu chcete smazat tuto událost?');"
-                                          style="display: inline;">
+                                    <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id" style="display: inline;" id="deleteForm-@eventItem.Id">
                                         @Html.AntiForgeryToken()
-                                        <button type="submit" class="event-footer-span" style="padding-right:12px;background: none; border: none; border-right: solid 1px #E1E1E1">
+                                        <!-- Use a button type "button" to avoid immediate form submission -->
+                                        <button type="button"
+                                                class="event-footer-span"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#confirmDeleteModal-@eventItem.Id"
+                                                style="padding-right:12px; background: none; border: none; border-right: solid 1px #E1E1E1">
                                             Smazat
                                         </button>
                                     </form>
+
+                                    <!-- Modal -->
+                                    <div class="modal fade" id="confirmDeleteModal-@eventItem.Id" tabindex="-1" aria-labelledby="confirmDeleteModalLabel-@eventItem.Id" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="confirmDeleteModalLabel-@eventItem.Id">Potvrzení smazání</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    Opravdu chcete smazat tuto událost?
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zrušit</button>
+                                                    <button type="button" class="btn btn-danger" onclick="document.getElementById('deleteForm-@eventItem.Id').submit();">Smazat</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <span class="event-footer-span" style="cursor: pointer;"
                                           onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
                                         Upravit

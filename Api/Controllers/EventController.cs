@@ -7,7 +7,7 @@ using Application.Logging;
 using Application.Api.Models;
 using System.Security.Claims;
 using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Jpeg;
+using SixLabors.ImageSharp.Formats.Webp;
 using SixLabors.ImageSharp.Processing;
 
 namespace Application.Api.Controllers
@@ -164,11 +164,18 @@ namespace Application.Api.Controllers
 
                 using (var image = await Image.LoadAsync(model.ImageFile.OpenReadStream()))
                 {
+                    image.Mutate(x => x.AutoOrient()
+                                        .Resize(new ResizeOptions
+                                        {
+                                            Size = new Size(1036, 584),
+                                            Mode = ResizeMode.Crop
+                                        }));
+
                     using (var ms = new MemoryStream())
                     {
-                        await image.SaveAsJpegAsync(ms, new JpegEncoder { Quality = 75 });
+                        await image.SaveAsWebpAsync(ms, new SixLabors.ImageSharp.Formats.Webp.WebpEncoder { Quality = 80 });
                         entity.ImageData = ms.ToArray();
-                        entity.ImageMimeType = "image/jpeg";
+                        entity.ImageMimeType = "image/webp";
                     }
                 }
             }
@@ -262,9 +269,9 @@ namespace Application.Api.Controllers
 
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
-                if (model.ImageFile.Length > 2 * 1024 * 1024)
+                if (model.ImageFile.Length > 5 * 1024 * 1024)
                 {
-                    ModelState.AddModelError("ImageFile", "Obrázek nesmí být větší než 2MB.");
+                    ModelState.AddModelError("ImageFile", "Obrázek nesmí být větší než 5MB.");
                     return View("Edit", model);
                 }
 
@@ -278,11 +285,18 @@ namespace Application.Api.Controllers
 
                 using (var image = await Image.LoadAsync(model.ImageFile.OpenReadStream()))
                 {
+                    image.Mutate(x => x.AutoOrient()
+                                        .Resize(new ResizeOptions
+                                        {
+                                            Size = new Size(1036, 584),
+                                            Mode = ResizeMode.Crop
+                                        }));
+
                     using (var ms = new MemoryStream())
                     {
-                        await image.SaveAsJpegAsync(ms, new JpegEncoder { Quality = 75 });
+                        await image.SaveAsWebpAsync(ms, new SixLabors.ImageSharp.Formats.Webp.WebpEncoder { Quality = 80 });
                         existingEvent.ImageData = ms.ToArray();
-                        existingEvent.ImageMimeType = "image/jpeg";
+                        existingEvent.ImageMimeType = "image/webp";
                     }
                 }
             }
@@ -304,7 +318,6 @@ namespace Application.Api.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
 
         #endregion
 

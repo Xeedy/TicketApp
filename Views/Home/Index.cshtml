@@ -14,7 +14,7 @@
 
     <form method="get" action="@Url.Action("Index", "Home")" class="search-form">
         <div class="search-block">
-            <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..."/>
+            <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..." value="@Context.Request.Query["searchQuery"]" />
         <img class="search-icon" src="~/icons/search.svg" alt="Search"
                  onclick="document.querySelector('.search-form').submit();" />
              </div>
