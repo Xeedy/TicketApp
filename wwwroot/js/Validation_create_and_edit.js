@@ -169,6 +169,20 @@ document.addEventListener("DOMContentLoaded", async function () {
             isValid = false;
         }
 
+
+        if (!fullAddressInput || fullAddressInput.value.trim() === "") {
+            showValidationMessage(fullAddressInput, "Vyplňte prosím adresu.");
+            isValid = false;
+        }
+
+        const tagPattern = /^\s*[\p{L}0-9]+(?:\s+[\p{L}0-9]+)?(?:\s*,\s*[\p{L}0-9]+(?:\s+[\p{L}0-9]+)?)*\s*$/u;
+        if (tagsInput && tagsInput.value.trim() !== "") {
+            if (!tagPattern.test(tagsInput.value.trim())) {
+                showValidationMessage(tagsInput, "Klíčová slova musí být oddělena čárkou a mohou obsahovat jedno nebo dvě slova.");
+                isValid = false;
+            }
+        }
+
         if (tagsInput) {
             const tags = tagsInput.value.split(",").map(tag => tag.trim()).filter(tag => tag.length > 0);
 
@@ -181,7 +195,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
         }
 
-        // Kontrola formátu obrázku na server
         if (!validateImageFile()) {
             isValid = false;
         }
