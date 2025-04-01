@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const descriptionInput = document.querySelector("#Description");
     const fullAddressInput = document.getElementById("fullAddressInput");
     const tagsInput = document.querySelector("#Tags");
+    const imageInput = document.querySelector("#ImageUpload");
 
     let validAddresses = [];
     const originalAddress = fullAddressInput.value.trim();
@@ -48,36 +49,61 @@ document.addEventListener("DOMContentLoaded", async function () {
         const apiKey = "yOY0SNcqrfWm0kCLQ_LuFYFB8mfWtyllXbjJTR4alyY";
         const url = `https://api.mapy.cz/v1/suggest?lang=cs&apikey=${apiKey}&query=${encodeURIComponent(query)}&limit=5&type=regional.address&locality=Zlínský kraj`;
 
-        // VYVAROVAT SE TRY AND CATCH!!!!!
-        try {
-            const response = await fetch(url);
-            if (!response.ok) throw new Error("Chyba při načítání API");
-            const data = await response.json();
-
-            if (data.items && data.items.length > 0) {
-                validAddresses = data.items.map(item => {
-                    let zip = item.zip || "";
-                    const city = item.location.split(",")[0].trim();
-                    const streetAndNumber = item.name;
-                    const suggestionText = `${streetAndNumber}, ${city}, ${zip}`.trim();
-                    return parseAndNormalizeAddress(suggestionText);
-                });
-
-                if (initialLoad) {
-                    const normalizedInputAddress = parseAndNormalizeAddress(fullAddressInput.value);
-                    if (validAddresses.includes(normalizedInputAddress)) {
-                        clearValidationMessage(fullAddressInput);
-                    }
+        fetch(url)
+            .then(response => {
+                if (!response.ok) {
+                    validAddresses = [];
+                    return Promise.reject("Chyba při načítání API");
                 }
-            } else {
+                return response.json();
+            })
+            .then(data => {
+                if (data.items && data.items.length > 0) {
+                    validAddresses = data.items.map(item => {
+                        let zip = item.zip || "";
+                        const city = item.location.split(",")[0].trim();
+                        const streetAndNumber = item.name;
+                        return parseAndNormalizeAddress(`${streetAndNumber}, ${city}, ${zip}`.trim());
+                    });
+
+                    if (initialLoad) {
+                        const normalizedInputAddress = parseAndNormalizeAddress(fullAddressInput.value);
+                        if (validAddresses.includes(normalizedInputAddress)) {
+                            clearValidationMessage(fullAddressInput);
+                        }
+                    }
+                } else {
+                    validAddresses = [];
+                }
+            })
+            .catch(error => {
                 validAddresses = [];
-            }
-        } catch (error) {
-            validAddresses = [];
-        }
+                console.error(error);
+            });
     }
 
     fullAddressInput.addEventListener("input", () => searchAddress());
+
+    function validateImageFile() {
+        if (!imageInput || !imageInput.files.length) return true;
+
+        const file = imageInput.files[0];
+        const allowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
+        const fileExtension = file.name.split(".").pop().toLowerCase();
+
+        if (!allowedExtensions.includes(fileExtension)) {
+            showValidationMessage(imageInput, "Povolené formáty jsou: .jpg, .jpeg, .png, .webp.");
+            imageInput.value = ""; // Resetovat input, aby se soubor neuložil
+            return false;
+        }
+
+        clearValidationMessage(imageInput);
+        return true;
+    }
+
+    if (imageInput) {
+        imageInput.addEventListener("change", validateImageFile);
+    }
 
     form.addEventListener("submit", function (event) {
         let isValid = true;
@@ -94,7 +120,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             addressInput,
             descriptionInput,
             fullAddressInput,
-            tagsInput
+            tagsInput,
+            imageInput
         ].forEach(clearValidationMessage);
 
         if (startDate && startDate < now) {
@@ -142,27 +169,21 @@ document.addEventListener("DOMContentLoaded", async function () {
             isValid = false;
         }
 
-        if (!fullAddressInput || fullAddressInput.value.trim() === "") {
-            showValidationMessage(fullAddressInput, "Vyplňte prosím adresu.");
+        if (tagsInput) {
+            const tags = tagsInput.value.split(",").map(tag => tag.trim()).filter(tag => tag.length > 0);
+
+            if (tags.length > 15) {
+                showValidationMessage(tagsInput, "Maximální počet klíčových slov je 15.");
+                isValid = false;
+            } else if (tags.some(tag => tag.length > 30)) {
+                showValidationMessage(tagsInput, "Jedno klíčové slovo může mít maximálně 30 znaků.");
+                isValid = false;
+            }
+        }
+
+        // Kontrola formátu obrázku na server
+        if (!validateImageFile()) {
             isValid = false;
-        }
-
-        if (fullAddressInput.value.trim() !== originalAddress) {
-            const normalizedInputAddress = parseAndNormalizeAddress(fullAddressInput.value);
-            const isValidAddress = validAddresses.some(addr => addr === normalizedInputAddress);
-            if (!isValidAddress) {
-                showValidationMessage(fullAddressInput, "Zadejte platnou adresu.");
-                isValid = false;
-            }
-        }
-
-        const tagPattern = /^\s*[\p{L}0-9]+(?:\s+[\p{L}0-9]+)?(?:\s*,\s*[\p{L}0-9]+(?:\s+[\p{L}0-9]+)?)*\s*$/u;
-
-        if (tagsInput && tagsInput.value.trim() !== "") {
-            if (!tagPattern.test(tagsInput.value.trim())) {
-                showValidationMessage(tagsInput, "Klíčová slova musí být oddělena čárkou a mohou obsahovat jedno nebo dvě slova.");
-                isValid = false;
-            }
         }
 
         if (!isValid) {

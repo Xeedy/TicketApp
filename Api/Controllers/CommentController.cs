@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Application.Infastructure.Database;
@@ -21,6 +21,16 @@ namespace Application.Api.Controllers
         {
             if (!ModelState.IsValid)
             {
+                if (string.IsNullOrWhiteSpace(model.Content))
+                {
+                    if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                    {
+                        return Json(new { success = false, errors = new[] { "Komentář nemůže být prázdný nebo obsahovat pouze mezery." } });
+                    }
+                    ModelState.AddModelError("Content", "Komentář nemůže být prázdný nebo obsahovat pouze mezery.");
+                    return View("~/Views/Event/Details.cshtml", new EventViewModel { NewComment = model });
+                }
+
                 if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
                 {
                     return Json(new { success = false, errors = ModelState.Values.SelectMany(v => v.Errors) });
