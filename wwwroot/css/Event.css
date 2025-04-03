@@ -44,7 +44,7 @@
 
 .search-icon {
     position: absolute;
-    right: 10px;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
     width: 24px;
@@ -52,6 +52,15 @@
     cursor: pointer;
 }
 
+.cross-icon {
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
 .custom-input {
     padding: 12px !important;
     font-size: 16px !important;
@@ -73,6 +82,16 @@
 textarea.form-control {
     min-height: 100px;
 }
+
+input[type=file]::file-selector-button {
+    border-radius: 5px;
+    transition: background 0.2s ease-in-out;
+  }
+  
+  input[type=file]::file-selector-button:hover {
+    background-color: var(--primary-color) !important; 
+    color: black;
+  }                                                                                 
 
 input[type="datetime-local"] {
     padding: 8px;
@@ -146,6 +165,10 @@ input[type="datetime-local"] {
     .card:hover {
         box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.08);
     }
+
+.old-card {
+    background-color: #8c8c8c11 !important;
+}
 
 .card-body {
     display: flex;
@@ -466,7 +489,7 @@ h2.section-title {
     }
 
     .event-footer-span-change {
-        margin-top: 2px !important;
+        margin-top: 0.2px !important;
     }
 
 }
@@ -479,6 +502,7 @@ h2.section-title {
     .add-event-button .text {
         display: inline !important;
     }
+
 
 }
 
@@ -676,7 +700,7 @@ h2.section-title {
     color: #8C8C8C;
 }
 
-top-24 {
+.top-24 {
     margin-top: 24px;
 }
 
@@ -746,4 +770,33 @@ top-24 {
 
 .event-tags-main::-webkit-scrollbar {
     display: none;
+}
+
+.modal-header {
+    border-bottom: none !important;
+}
+
+.modal-footer {
+    border-top: none !important;
+}
+
+.modal-title {
+    color: #000000 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+}
+
+.modal-body {
+    padding-top: 0px !important                     ;
+    color: #000000 !important;
+    font-weight: 400!important;
+    letter-spacing: 0 !important;
+}
+
+.cancel-button-modal{
+    font-weight: 400 !important;
+}
+
+.delete-button-modal {
+    font-weight: 500 !important;
 }

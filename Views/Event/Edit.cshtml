@@ -66,8 +66,18 @@
 
                 <div class="form-group">
                     <label asp-for="ImageFile" class="form-label">Obrázek události</label>
-                    <input asp-for="ImageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                    <input asp-for="ImageFile" type="file" class="form-control custom-input" accept=".jpg,.jpeg,.png,.webp" />
                     <span asp-validation-for="ImageFile" class="text-danger"></span>
+                </div>
+                <div style="display: flex; justify-content: center;">
+                    <div id="imageSpinner" style="display: none; margin-top: 8px; margin-bottom: 2px !important; align-content: center;">
+                        <div class="spinner-border text-primary" role="status" style="width: 1.5rem; height: 1.5rem;">
+                            <span class="visually-hidden">Načítání...</span>
+                        </div>
+                    </div>
+                    <div>
+                        <img id="imagePreview" src="#" alt="Náhled obrázku" style="display: none; max-width: 100%; border-radius: 5px;" />
+                    </div>
                 </div>
 
                 <button type="submit" class="btn bg-primary btn-mar btn-my" id="mg-top-24">Uložit změny</button>
@@ -100,4 +110,5 @@
             crossorigin="anonymous"></script>
     <script src="~/js/CropperInit.js"></script>
     *@
+    <script src="~/js/previewImg.js"></script>
 }

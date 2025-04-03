@@ -14,10 +14,12 @@
 
     <form method="get" action="@Url.Action("Index", "Home")" class="search-form">
         <div class="search-block">
-            <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..." value="@Context.Request.Query["searchQuery"]" />
-        <img class="search-icon" src="~/icons/search.svg" alt="Search"
+            <input type="text" name="searchQuery" class="event-search" placeholder="Hledat události..." value="@Context.Request.Query["searchQuery"]" oninput="toggleClearButton()" />
+        <img class="cross-icon" src="~/icons/cross.svg" alt="Zrušit"
+             onclick="clearSearch()" style="display: none;" />
+        <img class="search-icon" src="~/icons/search.svg" alt="Vyhledat"
                  onclick="document.querySelector('.search-form').submit();" />
-             </div>
+        </div>
     </form>
 
     @if (User.Identity?.IsAuthenticated == true)
@@ -100,4 +102,25 @@ else
 
 @section Scripts {
     <script src="~/js/slider.js"></script>
+    <script>
+    function toggleClearButton() {
+        let input = document.querySelector('.event-search');
+        let crossIcon = document.querySelector('.cross-icon');
+
+        if (input.value.trim() !== '') {
+            crossIcon.style.display = 'inline-block';
+        } else {
+            crossIcon.style.display = 'none';
+        }
+    }
+
+    function clearSearch() {
+        let input = document.querySelector('.event-search');
+        input.value = '';
+        toggleClearButton();
+        document.querySelector('.search-form').submit(); 
+    }
+
+    document.addEventListener("DOMContentLoaded", toggleClearButton);
+</script>
 }

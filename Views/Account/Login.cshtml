@@ -5,6 +5,12 @@
 
 <div class="row justify-content-center">
     <div class="col-sm-12 col-md-10 col-lg-7 col-xl-5">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success" role="alert" style="margin-bottom: 32px">
+                @TempData["SuccessMessage"]
+            </div>
+        }
         <h1>@ViewData["Title"]</h1>
         <form asp-controller="Account" asp-action="LoginSubmit" method="post" novalidate="">
             <input type="hidden" asp-for="ReturnUrl" />

@@ -4,6 +4,8 @@
     ViewData["Title"] = "Vaše události";
     var loggedInUserId = User.FindFirstValue("Id");
     var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+    var activeEvents = Model.Where(e => e.EndDate > DateTime.UtcNow).ToList();
+    var expiredEvents = Model.Where(e => e.EndDate <= DateTime.UtcNow).ToList();
 }
 
 <div class="header">
@@ -16,96 +18,190 @@
 
 @if (Model != null && Model.Any())
 {
-    <div>
-        @foreach (var eventItem in Model)
-        {
-            var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);
-            <a class="card-link" asp-controller="Event" asp-action="Details" asp-route-id="@eventItem.Id">
-                <div class="card">
-                    <div class="card-image">
-                        <img src="@Url.Action("GetImage", "Event", new { id = eventItem.Id })" alt="@eventItem.Name" class="event-image" />
-                    </div>
+    @if (activeEvents.Any())
+    {
+        <div>
+            @foreach (var eventItem in activeEvents)
+            {
+                var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);
+                <a class="card-link" asp-controller="Event" asp-action="Details" asp-route-id="@eventItem.Id">
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="@Url.Action("GetImage", "Event", new { id = eventItem.Id })" alt="@eventItem.Name" class="event-image" />
+                        </div>
 
-                    <div class="card-body">
-                        <div class="title-description-container">
-                            <div class="header-card">
-                                <span class="event-title">@eventItem.Name</span>
+                        <div class="card-body">
+                            <div class="title-description-container">
+                                <div class="header-card">
+                                    <span class="event-title">@eventItem.Name</span>
+                                </div>
+                                <div>
+                                    <p class="event-description">
+                                        @{
+                                            var description = eventItem.Description;
+                                            if (description.Length > 250)
+                                            {
+                                                description = description.Substring(0, 250) + "...";
+                                            }
+                                        }
+                                        @description
+                                    </p>
+                                </div>
                             </div>
                             <div>
-                                <p class="event-description">
-                                    @{
-                                        var description = eventItem.Description;
-                                        if (description.Length > 250)
+                                <div class="event-footer">
+                                    <p class="event-details">
+                                        @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
+                                    </p>
+                                </div>
+                                <div class="event-tags-span">
+                                    <div class="event-tags">
+                                        @if (!string.IsNullOrWhiteSpace(eventItem.Tags))
                                         {
-                                            description = description.Substring(0, 250) + "...";
+                                            var tags = eventItem.Tags.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                                            foreach (var tag in tags)
+                                            {
+                                                <span class="tag">@tag.Trim()</span>
+                                            }
                                         }
-                                    }
-                                    @description
-                                </p>
+                                    </div>
+                                    <div class="event-ed">
+                                        <!-- TOTO EDITNOUT PLS-->
+                                        <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id" style="display: inline;" id="deleteForm-@eventItem.Id">
+                                            @Html.AntiForgeryToken()
+                                            <!-- Use a button type "button" to avoid immediate form submission -->
+                                            <button type="button"
+                                            class="event-footer-span"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#confirmDeleteModal-@eventItem.Id"
+                                            onclick="event.preventDefault();event.stopPropagation();"
+                                            style="padding-right:12px; background: none; border: none; border-right: solid 1px #E1E1E1">
+                                                Smazat
+                                            </button>
+                                        </form>
+
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="confirmDeleteModal-@eventItem.Id" tabindex="-1" aria-labelledby="confirmDeleteModalLabel-@eventItem.Id" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content custom-modal">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="confirmDeleteModalLabel-@eventItem.Id">Potvrzení smazání</h5>
+                                                        <button type="button" class="btn-close" onclick="event.preventDefault();event.stopPropagation();" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        Opravdu chcete smazat tuto událost?
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary cancel-button-modal" onclick="event.preventDefault();event.stopPropagation();"  data-bs-dismiss="modal">Zrušit</button>
+                                                        <button type="button" class="btn btn-danger delete-button-modal" onclick="event.preventDefault();event.stopPropagation();document.getElementById('deleteForm-@eventItem.Id').submit();">Smazat</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="event-footer-span-change" style="cursor: pointer;"
+                                        onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
+                                            Upravit
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div>
-                            <div class="event-footer">
-                                <p class="event-details">
-                                    @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
-                                </p>
-                            </div>
-                            <div class="event-tags-span">
-                                <div class="event-tags">
-                                    @if (!string.IsNullOrWhiteSpace(eventItem.Tags))
-                                    {
-                                        var tags = eventItem.Tags.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                                        foreach (var tag in tags)
-                                        {
-                                            <span class="tag">@tag.Trim()</span>
-                                        }
-                                    }
-                                </div>
-                                <div class="event-ed">
-                                    <!-- TOTO EDITNOUT PLS-->
-                                    <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id" style="display: inline;" id="deleteForm-@eventItem.Id">
-                                        @Html.AntiForgeryToken()
-                                        <!-- Use a button type "button" to avoid immediate form submission -->
-                                        <button type="button"
-                                                class="event-footer-span"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#confirmDeleteModal-@eventItem.Id"
-                                                onclick="event.preventDefault();event.stopPropagation();"
-                                                style="padding-right:12px; background: none; border: none; border-right: solid 1px #E1E1E1">
-                                            Smazat
-                                        </button>
-                                    </form>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+    @if (expiredEvents.Any())
+    {
+        <h1>Ukončené události</h1>
 
-                                    <!-- Modal -->
-                                    <div class="modal fade" id="confirmDeleteModal-@eventItem.Id" tabindex="-1" aria-labelledby="confirmDeleteModalLabel-@eventItem.Id" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content custom-modal">
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title" id="confirmDeleteModalLabel-@eventItem.Id">Potvrzení smazání</h5>
-                                                    <button type="button" class="btn-close" onclick="event.preventDefault();event.stopPropagation();" data-bs-dismiss="modal" aria-label="Zavřít"></button>
-                                                </div>
-                                                <div class="modal-body">
-                                                    Opravdu chcete smazat tuto událost?
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary" onclick="event.preventDefault();event.stopPropagation();"  data-bs-dismiss="modal">Zrušit</button>
-                                                    <button type="button" class="btn btn-danger delete-button-modal" onclick="event.preventDefault();event.stopPropagation();document.getElementById('deleteForm-@eventItem.Id').submit();">Smazat</button>
+        <div class="top-24">
+            @foreach (var eventItem in expiredEvents)
+            {
+                var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);
+                <a class="card-link" asp-controller="Event" asp-action="Details" asp-route-id="@eventItem.Id">
+                    <div class="card old-card">
+                        <div class="card-image">
+                            <img src="@Url.Action("GetImage", "Event", new { id = eventItem.Id })" alt="@eventItem.Name" class="event-image" />
+                        </div>
+
+                        <div class="card-body">
+                            <div class="title-description-container">
+                                <div class="header-card">
+                                    <span class="event-title">@eventItem.Name</span>
+                                </div>
+                                <div>
+                                    <p class="event-description">
+                                        @{
+                                            var description = eventItem.Description;
+                                            if (description.Length > 250)
+                                            {
+                                                description = description.Substring(0, 250) + "...";
+                                            }
+                                        }
+                                        @description
+                                    </p>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="event-footer">
+                                    <p class="event-details">
+                                        @eventItem.NickName · @localStartDate.ToString("dd.MM.yyyy 'od' HH:mm")
+                                    </p>
+                                </div>
+                                <div class="event-tags-span">
+                                    <div class="event-tags">
+                                        @if (!string.IsNullOrWhiteSpace(eventItem.Tags))
+                                        {
+                                            var tags = eventItem.Tags.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                                            foreach (var tag in tags)
+                                            {
+                                                <span class="tag">@tag.Trim()</span>
+                                            }
+                                        }
+                                    </div>
+                                    <div class="event-ed">
+                                        <!-- TOTO EDITNOUT PLS-->
+                                        <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id" style="display: inline;" id="deleteForm-@eventItem.Id">
+                                            @Html.AntiForgeryToken()
+                                            <!-- Use a button type "button" to avoid immediate form submission -->
+                                            <button type="button"
+                                                    class="event-footer-span"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#confirmDeleteModal-@eventItem.Id"
+                                                    onclick="event.preventDefault();event.stopPropagation();"
+                                                    style="padding-right:12px; background: none; border: none;">
+                                                Smazat
+                                            </button>
+                                        </form>
+
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="confirmDeleteModal-@eventItem.Id" tabindex="-1" aria-labelledby="confirmDeleteModalLabel-@eventItem.Id" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content custom-modal">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="confirmDeleteModalLabel-@eventItem.Id">Potvrzení smazání</h5>
+                                                        <button type="button" class="btn-close" onclick="event.preventDefault();event.stopPropagation();" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        Opravdu chcete smazat tuto událost?
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary cancel-button-modal" onclick="event.preventDefault();event.stopPropagation();" data-bs-dismiss="modal">Zrušit</button>
+                                                        <button type="button" class="btn btn-danger delete-button-modal" onclick="event.preventDefault();event.stopPropagation();document.getElementById('deleteForm-@eventItem.Id').submit();">Smazat</button>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <span class="event-footer-span-change" style="cursor: pointer;"
-                                          onclick="event.preventDefault(); event.stopPropagation(); window.location.href='@Url.Action("Edit", "Event", new { id = eventItem.Id })';">
-                                        Upravit
-                                    </span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </a>
-        }
-    </div>
+                </a>
+            }
+        </div>
+    }
 }
 else
 {

@@ -213,6 +213,7 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         await databaseContext.SaveChangesAsync();
 
         Log.UserRegisteredSuccessfully(logger, model.Email);
+        TempData["SuccessMessage"] = "Registrace proběhla úspěšně. Nyní se můžete přihlásit.";
         return RedirectToAction("Login");
     }
 
