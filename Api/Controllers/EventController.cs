@@ -103,6 +103,23 @@ namespace Application.Api.Controllers
                 return View("Create", model);
             }
 
+            if (model.RegistrationType == "Limited")
+            {
+                // Validate seats options based on selected SeatsType
+                if (model.SeatsType == "Exact" && !model.ExactSeats.HasValue)
+                {
+                    ModelState.AddModelError("ExactSeats", "Zadejte prosím počet míst.");
+                    return View("Create", model);
+                }
+                else if (model.SeatsType == "Range" && (!model.SeatsRangeMin.HasValue || !model.SeatsRangeMax.HasValue))
+                {
+                    ModelState.AddModelError("SeatsRangeMin", "Zadejte prosím minimální počet míst.");
+                    ModelState.AddModelError("SeatsRangeMax", "Zadejte prosím maximální počet míst.");
+                    return View("Create", model);
+                }
+                // For Infinity, you might assign a special value or simply skip storing a number.
+            }
+
             var userIdString = User.FindFirstValue("Id");
             if (!Guid.TryParse(userIdString, out Guid userId))
             {
@@ -143,7 +160,12 @@ namespace Application.Api.Controllers
                 Address = model.Address,
                 UserId = user.Id,
                 User = user,
-                Tags = model.Tags
+                Tags = model.Tags,
+                RegistrationType = model.RegistrationType,
+                SeatsType = model.SeatsType,
+                ExactSeats = model.ExactSeats,
+                SeatsRangeMin = model.SeatsRangeMin,
+                SeatsRangeMax = model.SeatsRangeMax
             };
 
             if (model.ImageFile != null && model.ImageFile.Length > 0)
@@ -214,9 +236,13 @@ namespace Application.Api.Controllers
                 ZipCode = existingEvent.ZipCode,
                 StartDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.StartDate, pragueTimeZone),
                 EndDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.EndDate, pragueTimeZone),
-                Tags = existingEvent.Tags
+                Tags = existingEvent.Tags,
+                RegistrationType = existingEvent.RegistrationType,
+                SeatsType = existingEvent.SeatsType,
+                ExactSeats = existingEvent.ExactSeats,
+                SeatsRangeMin = existingEvent.SeatsRangeMin,
+                SeatsRangeMax = existingEvent.SeatsRangeMax
             };
-
 
             return View("Edit", model);
         }
@@ -258,6 +284,7 @@ namespace Application.Api.Controllers
                 return View("Edit", model);
             }
 
+            // Update basic event properties
             existingEvent.Name = model.Name;
             existingEvent.Description = model.Description;
             existingEvent.City = model.City;
@@ -267,6 +294,40 @@ namespace Application.Api.Controllers
             existingEvent.EndDate = endDateUtc;
             existingEvent.Tags = model.Tags;
 
+            // Update registration and seats fields with nullification logic
+            existingEvent.RegistrationType = model.RegistrationType;
+            if (model.RegistrationType == "Limited")
+            {
+                existingEvent.SeatsType = model.SeatsType;
+                if (model.SeatsType == "Exact")
+                {
+                    existingEvent.ExactSeats = model.ExactSeats;
+                    existingEvent.SeatsRangeMin = null;
+                    existingEvent.SeatsRangeMax = null;
+                }
+                else if (model.SeatsType == "Range")
+                {
+                    existingEvent.ExactSeats = null;
+                    existingEvent.SeatsRangeMin = model.SeatsRangeMin;
+                    existingEvent.SeatsRangeMax = model.SeatsRangeMax;
+                }
+                else if (model.SeatsType == "Infinity")
+                {
+                    existingEvent.ExactSeats = null;
+                    existingEvent.SeatsRangeMin = null;
+                    existingEvent.SeatsRangeMax = null;
+                }
+            }
+            else
+            {
+                // For "Free" registration, clear all seats-related fields.
+                existingEvent.SeatsType = null;
+                existingEvent.ExactSeats = null;
+                existingEvent.SeatsRangeMin = null;
+                existingEvent.SeatsRangeMax = null;
+            }
+
+            // Handle image file update if a new image is provided
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
                 if (model.ImageFile.Length > 5 * 1024 * 1024)
@@ -321,6 +382,7 @@ namespace Application.Api.Controllers
 
         #endregion
 
+
         #region Delete
 
         [HttpGet("delete/{id}")]
@@ -369,9 +431,7 @@ namespace Application.Api.Controllers
                 .FirstOrDefault(e => e.Id == id);
 
             if (existingEvent == null)
-            {
                 return NotFound();
-            }
 
             var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
 
@@ -386,8 +446,25 @@ namespace Application.Api.Controllers
                 ZipCode = existingEvent.ZipCode,
                 StartDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.StartDate, pragueTimeZone),
                 EndDate = TimeZoneInfo.ConvertTimeFromUtc(existingEvent.EndDate, pragueTimeZone),
-                NickName = existingEvent.User?.Nickname ?? "Neznámý uživatel"
+                NickName = existingEvent.User?.Nickname ?? "Neznámý uživatel",
+                RegistrationType = existingEvent.RegistrationType,
+                SeatsType = existingEvent.SeatsType,
+                ExactSeats = existingEvent.ExactSeats,
+                SeatsRangeMin = existingEvent.SeatsRangeMin,
+                SeatsRangeMax = existingEvent.SeatsRangeMax,
+                RegisteredCount = existingEvent.RegisteredCount
             };
+
+            // Determine if current user is already registered.
+            if (User?.Identity?.IsAuthenticated == true)
+            {
+                var userIdStr = User.FindFirstValue("Id");
+                if (Guid.TryParse(userIdStr, out Guid userId))
+                {
+                    bool isRegistered = context.Registrations.Any(r => r.EventId == id && r.UserId == userId);
+                    model.IsUserRegistered = isRegistered;
+                }
+            }
 
             model.Comments = context.Comments
                 .Where(c => c.EventId == id)
@@ -407,8 +484,8 @@ namespace Application.Api.Controllers
             return View("Details", model);
         }
 
-        #endregion
 
+        #endregion
         #region Image
 
         [HttpGet("image/{id}")]
@@ -422,6 +499,107 @@ namespace Application.Api.Controllers
                 return PhysicalFile(filePath, "image/webp");
             }
             return File(ev.ImageData, ev.ImageMimeType ?? "image/webp");
+        }
+
+        #endregion
+
+        #region Registration
+
+        [HttpPost("register/{id}")]
+        [Authorize]
+        public async Task<IActionResult> Register(Guid id)
+        {
+            var userIdStr = User.FindFirstValue("Id");
+            if (!Guid.TryParse(userIdStr, out Guid userId))
+                return Unauthorized();
+
+            var ev = await context.Events.FindAsync(id);
+            if (ev == null)
+                return NotFound();
+
+            if (ev.RegistrationType != "Limited")
+                return BadRequest("Registration is not available for this event.");
+
+            if (context.Registrations.Any(r => r.EventId == id && r.UserId == userId))
+                return BadRequest("You have already registered for this event.");
+
+            int maxSeats = 0;
+            if (ev.SeatsType == "Exact")
+                maxSeats = ev.ExactSeats ?? 0;
+            else if (ev.SeatsType == "Range")
+                maxSeats = ev.SeatsRangeMax ?? 0;
+            else if (ev.SeatsType == "Infinity")
+                maxSeats = int.MaxValue;
+
+            if (ev.RegisteredCount >= maxSeats)
+                return BadRequest("No seats available.");
+
+            var registration = new Registration
+            {
+                Id = Guid.NewGuid(),
+                EventId = ev.Id,
+                UserId = userId,
+                RegistrationDate = DateTime.UtcNow
+            };
+            context.Registrations.Add(registration);
+            ev.RegisteredCount++;
+
+            await context.SaveChangesAsync();
+
+            int availableSeats = maxSeats - ev.RegisteredCount;
+            return Json(new
+            {
+                success = true,
+                registeredCount = ev.RegisteredCount,
+                availableSeats = availableSeats,
+                seatsType = ev.SeatsType,
+                maxSeats = maxSeats,
+                minSeats = ev.SeatsRangeMin ?? 0
+            });
+        }
+
+        #endregion
+
+        #region CancelRegister
+
+        [HttpPost("unregister/{id}")]
+        [Authorize]
+        public async Task<IActionResult> Unregister(Guid id)
+        {
+            var userIdStr = User.FindFirstValue("Id");
+            if (!Guid.TryParse(userIdStr, out Guid userId))
+                return Unauthorized();
+
+            var ev = await context.Events.FindAsync(id);
+            if (ev == null)
+                return NotFound();
+
+            var registration = context.Registrations.FirstOrDefault(r => r.EventId == id && r.UserId == userId);
+            if (registration == null)
+                return BadRequest("You are not registered for this event.");
+
+            context.Registrations.Remove(registration);
+            ev.RegisteredCount = Math.Max(0, ev.RegisteredCount - 1);
+            await context.SaveChangesAsync();
+
+            int maxSeats = 0;
+            if (ev.SeatsType == "Exact")
+                maxSeats = ev.ExactSeats ?? 0;
+            else if (ev.SeatsType == "Range")
+                maxSeats = ev.SeatsRangeMax ?? 0;
+            else if (ev.SeatsType == "Infinity")
+                maxSeats = int.MaxValue;
+
+            int availableSeats = maxSeats - ev.RegisteredCount;
+            return Json(new
+            {
+                success = true,
+                registeredCount = ev.RegisteredCount,
+                availableSeats = availableSeats,
+                seatsType = ev.SeatsType,
+                maxSeats = maxSeats,
+                minSeats = ev.SeatsRangeMin ?? 0
+            });
         }
 
         #endregion

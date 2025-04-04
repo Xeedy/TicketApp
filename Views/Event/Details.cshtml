@@ -35,7 +35,7 @@
                             <span class="text-danger field-validation-valid" data-valmsg-for="Content" data-valmsg-replace="true"></span>
                         </div>
                         <input type="hidden" name="EventId" value="@Model.Id" />
-                        <input type="hidden" name="UserId" value='@User.FindFirstValue("Id")' />
+                        <input type="hidden" name="UserId" value='@(User?.FindFirstValue("Id") ?? "")' />
                         <button type="submit" class="comment-btn">Odeslat</button>
                     </form>
                 }
@@ -59,7 +59,6 @@
                                     var localCreatedAt = TimeZoneInfo.ConvertTimeFromUtc(comment.CreatedAt, pragueTimeZone);
                                 }
                                 <small class="comment-datetime">Přidáno v @localCreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
-
                             </li>
                         }
                     }
@@ -97,8 +96,94 @@
                                 @string.Format("{0} min", duration.Minutes)
                             }
                         }
-                        </span>
+                    </span>
                 </div>
+
+                @* Registration block appears only for Limited events and when user is logged in *@
+                @if (Model.RegistrationType == "Limited")
+                {
+                    int maxSeats = 0;
+                    int minSeats = 0;
+                    string displayText = "";
+                    bool canRegister = true;
+
+                    if (Model.SeatsType == "Exact")
+                    {
+                        maxSeats = Model.ExactSeats ?? 0;
+                        if (Model.RegisteredCount >= maxSeats)
+                        {
+                            displayText = "Událost je plná.";
+                            canRegister = false;
+                        }
+                        else
+                        {
+                            displayText = $"Zaregistrováno: {Model.RegisteredCount} / {maxSeats}";
+                        }
+                    }
+                    else if (Model.SeatsType == "Range")
+                    {
+                        maxSeats = Model.SeatsRangeMax ?? 0;
+                        minSeats = Model.SeatsRangeMin ?? 0;
+                        if (Model.RegisteredCount >= maxSeats)
+                        {
+                            displayText = "Událost je plná.";
+                            canRegister = false;
+                        }
+                        else if (Model.RegisteredCount >= minSeats)
+                        {
+                            displayText = "Posledních pár míst!";
+                        }
+                        else
+                        {
+                            displayText = $"Zaregistrováno: {Model.RegisteredCount} / {maxSeats}";
+                        }
+                    }
+                    else if (Model.SeatsType == "Infinity")
+                    {
+                        displayText = $"Zaregistrováno: {Model.RegisteredCount} osob";
+                    }
+
+                    <div class="callout-registration" style="margin-top:20px;">
+                        <label class="callout-label">Rezervace:</label>
+                        <span class="registration-info" id="registrationInfo">
+                            @displayText
+                        </span>
+                        @if (User?.Identity?.IsAuthenticated == true)
+                        {
+                            if (!Model.IsUserRegistered)
+                            {
+                                if (canRegister)
+                                {
+                                    <button class="btn btn-register" id="registerButton" type="button"
+                                            data-event-id="@Model.Id"
+                                            data-seats-type="@Model.SeatsType"
+                                            data-exact-seats="@Model.ExactSeats"
+                                            data-range-min="@Model.SeatsRangeMin"
+                                            data-range-max="@Model.SeatsRangeMax">
+                                        Registrovat
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-register" id="registerButton" type="button" disabled>
+                                        Událost je plná
+                                    </button>
+                                }
+                            }
+                            else
+                            {
+                                <button class="btn btn-unregister" id="unregisterButton" type="button"
+                                        data-event-id="@Model.Id"
+                                        data-seats-type="@Model.SeatsType"
+                                        data-exact-seats="@Model.ExactSeats"
+                                        data-range-min="@Model.SeatsRangeMin"
+                                        data-range-max="@Model.SeatsRangeMax">
+                                    Zrušit registraci
+                                </button>
+                            }
+                        }
+                    </div>
+                }
             </div>
         </section>
     </div>
@@ -113,7 +198,51 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="~/js/DateTrimmer.js"></script>
-    <script src="~/js/addressAutocomplete.js"></script>
     <script src="~/js/addressMap.js"></script>
     <script src="~/js/comment.js"></script>
+    <script>
+                $(document).ready(function () {
+            $("#registerButton").click(function () {
+                var btn = $(this);
+                var eventId = btn.data("event-id");
+                $.ajax({
+                    url: '/event/register/' + eventId,
+                    type: 'POST',
+                    success: function (result) {
+                        if (result.success) {
+                            $("#registrationInfo").text("Zaregistrováno: " + result.registeredCount + " / " + (result.registeredCount + result.availableSeats));
+                            // Replace Register button with Unregister button
+                            btn.replaceWith("<button class='btn btn-unregister' id='unregisterButton' type='button' data-event-id='" + eventId + "'>Zrušit registraci</button>");
+                        } else {
+                            alert(result.message || "Chyba při registraci.");
+                        }
+                    },
+                    error: function (xhr) {
+                        alert(xhr.responseText || "Chyba při registraci.");
+                    }
+                });
+            });
+
+            $(document).on("click", "#unregisterButton", function () {
+                var btn = $(this);
+                var eventId = btn.data("event-id");
+                $.ajax({
+                    url: '/event/unregister/' + eventId,
+                    type: 'POST',
+                    success: function (result) {
+                        if (result.success) {
+                            $("#registrationInfo").text("Zaregistrováno: " + result.registeredCount + " / " + (result.registeredCount + result.availableSeats));
+                            // Replace Unregister button with Register button
+                            btn.replaceWith("<button class='btn btn-register' id='registerButton' type='button' data-event-id='" + eventId + "'>Registrovat</button>");
+                        } else {
+                            alert(result.message || "Chyba při rušení registrace.");
+                        }
+                    },
+                    error: function (xhr) {
+                        alert(xhr.responseText || "Chyba při rušení registrace.");
+                    }
+                });
+            });
+        });
+    </script>
 }

@@ -18,4 +18,11 @@ public class Event
     public required UserDo User { get; set; }
     public byte[]? ImageData { get; set; }
     public string? ImageMimeType { get; set; }
+    public string RegistrationType { get; set; } = "Free";
+    public string? SeatsType { get; set; }
+    public int? ExactSeats { get; set; }
+    public int? SeatsRangeMin { get; set; }
+    public int? SeatsRangeMax { get; set; }
+    public int RegisteredCount { get; set; } = 0;
+
 }

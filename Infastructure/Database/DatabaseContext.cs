@@ -10,6 +10,7 @@ namespace Application.Infastructure.Database
         public DbSet<UserDo> Users => Set<UserDo>();
         public DbSet<Event> Events => Set<Event>();
         public DbSet<Comment> Comments => Set<Comment>();
+        public DbSet<Registration> Registrations => Set<Registration>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -26,6 +27,10 @@ namespace Application.Infastructure.Database
                 .WithMany()
                 .HasForeignKey(c => c.EventId)
                 .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<Event>()
+                .Property(e => e.RegistrationType)
+                .HasDefaultValue("Free");
         }
     }
 }
