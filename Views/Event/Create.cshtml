@@ -71,6 +71,37 @@
                             <img id="imagePreview" src="#" alt="Náhled obrázku" style="display: none; max-width: 100%; border-radius: 5px;" />
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label class="form-label">Typ registrace</label><br />
+                        <input type="radio" id="regFree" name="RegistrationType" value="Free" checked />
+                        <label for="regFree">Zdarma</label>
+                        <input type="radio" id="regLimited" name="RegistrationType" value="Limited" style="margin-left:20px;" />
+                        <label for="regLimited">Omezený počet míst</label>
+                    </div>
+
+                    <div id="seatOptions" style="display: none; border: 1px solid #ccc; padding: 10px; margin-top:10px;">
+                        <label class="form-label">Výběr typu míst</label><br />
+                        <input type="radio" id="seatsExact" name="SeatsType" value="Exact" checked />
+                        <label for="seatsExact">Přesný počet</label>
+                        <input type="radio" id="seatsRange" name="SeatsType" value="Range" style="margin-left:20px;" />
+                        <label for="seatsRange">Rozmezí</label>
+                        <input type="radio" id="seatsInfinity" name="SeatsType" value="Infinity" style="margin-left:20px;" />
+                        <label for="seatsInfinity">Neomezeno</label>
+
+                        <div id="exactSeatsDiv" style="margin-top:10px;">
+                            <label class="form-label">Počet míst:</label>
+                            <input type="number" name="ExactSeats" class="form-control custom-input" min="1" />
+                        </div>
+
+                        <div id="rangeSeatsDiv" style="margin-top:10px; display: none;">
+                            <label class="form-label">Minimální počet míst:</label>
+                            <input type="number" name="SeatsRangeMin" class="form-control custom-input" min="1" />
+                            <label class="form-label" style="margin-top:10px;">Maximální počet míst:</label>
+                            <input type="number" name="SeatsRangeMax" class="form-control custom-input" min="1" />
+                        </div>
+                        <!-- No input is needed for Infinity -->
+                    </div>
+
 
                     <button type="submit" class="btn bg-primary btn-mar btn-my" id="mg-top-24">Vytvořit událost</button>
                     @*
@@ -97,6 +128,7 @@
     <script src="~/js/Validation_create_and_edit.js"></script>
     <script src="~/js/DateTrimmer.js"></script>
     <script src="~/js/addressAutocomplete.js"></script>
+    <script src="~/js/registerform.js"></script>
     @*
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"
             integrity="ooSWpxJsiXe6t4+PPjCgYmVfr1NS5QXJACcR/FPpsdm6kqG1FmQ2SVyg2RXeVuCRBLr0lWHnWJP6Zs1Efvxzww=="
