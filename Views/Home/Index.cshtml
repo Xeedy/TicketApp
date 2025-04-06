@@ -22,6 +22,12 @@
         </div>
     </form>
 
+   <select id="filterSelect">
+    <option value="time">Podle času</option>
+    <option value="location">Nejbližší poloha</option>
+    <!-- V budoucnu možné další možnosti -->
+</select>
+
     @if (User.Identity?.IsAuthenticated == true)
     {
         <a class="add-event-button" asp-controller="Event" asp-action="Create">
@@ -40,7 +46,9 @@
 
 @if (Model != null && Model.Any())
 {
-    <div>
+   <div id="errorContainer" style="display:none; color:red; margin:10px 0;"></div>
+
+    <div id="eventsContainer">
         @foreach (var eventItem in Model.Where(e => e.EndDate >= DateTime.UtcNow))
         {
             var localStartDate = TimeZoneInfo.ConvertTimeFromUtc(eventItem.StartDate, pragueTimeZone);
@@ -102,6 +110,7 @@ else
 
 @section Scripts {
     <script src="~/js/slider.js"></script>
+    <script src="~/js/Location.js"></script>
     <script>
     function toggleClearButton() {
         let input = document.querySelector('.event-search');

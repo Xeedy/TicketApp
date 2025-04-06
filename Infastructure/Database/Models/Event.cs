@@ -25,4 +25,7 @@ public class Event
     public int? SeatsRangeMax { get; set; }
     public int RegisteredCount { get; set; } = 0;
 
+    public string? Latitude { get; set; }
+    public string? Longitude { get; set; }
+
 }

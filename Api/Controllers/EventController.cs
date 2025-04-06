@@ -165,7 +165,9 @@ namespace Application.Api.Controllers
                 SeatsType = model.SeatsType,
                 ExactSeats = model.ExactSeats,
                 SeatsRangeMin = model.SeatsRangeMin,
-                SeatsRangeMax = model.SeatsRangeMax
+                SeatsRangeMax = model.SeatsRangeMax,
+                Longitude = model.Longitude,
+                Latitude = model.Latitude
             };
 
             if (model.ImageFile != null && model.ImageFile.Length > 0)
@@ -241,7 +243,9 @@ namespace Application.Api.Controllers
                 SeatsType = existingEvent.SeatsType,
                 ExactSeats = existingEvent.ExactSeats,
                 SeatsRangeMin = existingEvent.SeatsRangeMin,
-                SeatsRangeMax = existingEvent.SeatsRangeMax
+                SeatsRangeMax = existingEvent.SeatsRangeMax,
+                Latitude = existingEvent.Latitude,
+                Longitude = existingEvent.Longitude
             };
 
             return View("Edit", model);
@@ -293,6 +297,8 @@ namespace Application.Api.Controllers
             existingEvent.StartDate = startDateUtc;
             existingEvent.EndDate = endDateUtc;
             existingEvent.Tags = model.Tags;
+            existingEvent.Latitude = model.Latitude;
+            existingEvent.Longitude = model.Longitude;
 
             // Update registration and seats fields with nullification logic
             existingEvent.RegistrationType = model.RegistrationType;
@@ -600,6 +606,81 @@ namespace Application.Api.Controllers
                 maxSeats = maxSeats,
                 minSeats = ev.SeatsRangeMin ?? 0
             });
+        }
+
+        #endregion
+
+        #region Poloha
+
+        [HttpPost("nearby")]
+        public IActionResult NearbyEvents([FromBody] NearbyEventsRequest request)
+        {
+            var events = context.Events
+                .Include(e => e.User)
+                .ToList()
+                .Select(e => {
+                    if (double.TryParse(e.Latitude, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double evLat) &&
+                        double.TryParse(e.Longitude, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double evLon))
+                    {
+                        return new
+                        {
+                            Event = e,
+                            Distance = GetDistance(request.UserLat, request.UserLon, evLat, evLon)
+                        };
+                    }
+                    return null;
+                })
+                .Where(x => x != null)
+                .OrderBy(x => x!.Distance)
+                .ThenBy(x => x!.Event.StartDate)
+                .Skip(request.Skip)
+                .Take(request.Take)
+                .ToList();
+
+            var result = events.Select(x => new EventViewModel
+            {
+                Id = x!.Event.Id,
+                UserId = x!.Event.UserId,
+                Name = x!.Event.Name,
+                Description = x!.Event.Description,
+                City = x!.Event.City,
+                Address = x!.Event.Address,
+                ZipCode = x!.Event.ZipCode,
+                StartDate = x!.Event.StartDate,
+                EndDate = x!.Event.EndDate,
+                Tags = x!.Event.Tags,
+                NickName = x!.Event.User != null ? x!.Event.User.Nickname : "Neznámý uživatel",
+                Distance = Math.Round(x!.Distance, 2)
+            }).ToList();
+
+            return Json(result);
+        }
+
+
+        private double GetDistance(double lat1, double lon1, double lat2, double lon2)
+        {
+            const double earthRadiusKm = 6371;
+            double dLat = DegreesToRadians(lat2 - lat1);
+            double dLon = DegreesToRadians(lon2 - lon1);
+
+            double a = Math.Pow(Math.Sin(dLat / 2), 2) +
+                       Math.Cos(DegreesToRadians(lat1)) * Math.Cos(DegreesToRadians(lat2)) *
+                       Math.Pow(Math.Sin(dLon / 2), 2);
+            double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+            return earthRadiusKm * c;
+        }
+
+        private double DegreesToRadians(double degrees)
+        {
+            return degrees * Math.PI / 180;
+        }
+
+        public class NearbyEventsRequest
+        {
+            public double UserLat { get; set; }
+            public double UserLon { get; set; }
+            public int Skip { get; set; } = 0;
+            public int Take { get; set; } = 10;
         }
 
         #endregion

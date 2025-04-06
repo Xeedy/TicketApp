@@ -1,4 +1,4 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
     const addressInput = document.getElementById("fullAddressInput");
     const cityInput = document.getElementById("cityInput");
     const zipInput = document.getElementById("zipInput");
@@ -73,23 +73,27 @@ function showSuggestions(results) {
         const zipCode = item.zip || "";
         const city = item.location.split(",")[0].trim();
         const streetAndNumber = item.name;
+        const lat = item.position.lat;
+        const lon = item.position.lon;
         const suggestionText = `${streetAndNumber}, ${city}, ${zipCode}`.trim();
         const div = document.createElement("div");
         div.classList.add("suggestion-item");
         div.innerText = suggestionText;
         div.style.padding = "10px";
         div.style.cursor = "pointer";
-        div.onclick = () => selectAddress(streetAndNumber, city, zipCode);
+        div.onclick = () => selectAddress(streetAndNumber, city, zipCode, lat, lon);
         suggestionsDiv.appendChild(div);
     });
 }
 
-function selectAddress(streetAndNumber, city, zipCode) {
+function selectAddress(streetAndNumber, city, zipCode, lat, lon) {
     const fullFormattedAddress = `${streetAndNumber}, ${city}, ${zipCode}`.trim();
     document.getElementById("fullAddressInput").value = fullFormattedAddress;
     document.getElementById("addressInput").value = streetAndNumber;
     document.getElementById("cityInput").value = city;
     document.getElementById("zipInput").value = zipCode;
+    document.getElementById("latitudeInput").value = lat;
+    document.getElementById("longitudeInput").value = lon;
     const suggestionsDiv = document.getElementById("suggestions");
     suggestionsDiv.innerHTML = "";
     suggestionsDiv.style.display = "none";

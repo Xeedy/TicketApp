@@ -66,5 +66,9 @@ namespace Application.Api.Models
         public int? RegisteredCount { get; set; }
 
         public bool IsUserRegistered { get; set; }
+
+        public string? Latitude { get; set; }
+        public string? Longitude { get; set; }
+        public double Distance { get; set; }
     }
 }
