@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Application.Infastructure.Database.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20250404192928_poloha")]
-    partial class poloha
+    [Migration("20250407133214_Location")]
+    partial class Location
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
