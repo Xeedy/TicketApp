@@ -617,6 +617,70 @@ h2.section-title {
     margin-left: 24px;
 }
 
+.detail-right-registration {
+    position: sticky;
+    min-width: 340px;
+    top: 104.3px;
+    align-items: center;
+    border: 1px solid #E1E1E1;
+    border-radius: 8px;
+    padding: 12px;
+    margin-left: 24px;
+    margin-top: 16px;
+}
+
+.detail-registration-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: black;
+    margin: 0px !important;
+}
+
+.detail-registration-ticket-available{
+    font-size: 12px;
+    font-weight: 400;
+    color: #8C8C8C;
+    margin: 0px !important;
+}
+
+.btn-add-rem {
+    border: 1px solid;
+    border-radius: 5px;
+    background-color: #FEEFE2;
+    border-color: #FCDFC5;
+    padding: 10px 26px;
+}
+
+    .btn-add-rem:hover {
+        background-color: #fcdec3;
+    }
+
+.detail-right-registration-addrm-ticket {
+    margin-top: 16px;
+    margin-bottom: 32px;
+}
+
+.detail-right-registration-price {
+    color: black;
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 8px !important;
+}
+
+.detail-right-registration-price-highlight{
+    font-weight: 500;
+}
+
+.detail-right-registration-count-highlight {
+    font-size: 16px;
+    font-weight: 500;
+    color: black;
+}
+
+.btn-margin-top {
+    margin-top: 8px !important;
+}
+
 .callout-label {
     font-weight: 500;
     font-size: 10px;
@@ -799,4 +863,23 @@ h2.section-title {
 
 .delete-button-modal {
     font-weight: 500 !important;
+}
+
+.homepage-select {
+    border: 1px solid;
+    border-radius: 4px;
+    border-color: #fcdfc5;
+    background-color: #f9f9f9;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 400 !important;
+    margin-bottom: 16px;
+}
+
+.homepage-select:hover {
+    border-color: #fcdfc5 !important;
+}
+
+.homepage-select:focus {
+    border-color: #fcdfc5 !important;
 }

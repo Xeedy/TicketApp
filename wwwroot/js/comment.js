@@ -3,7 +3,7 @@ $(document).ready(function () {
 
     const textarea = $("textarea[name='Content']");
     if (textarea.length && $("#charCount").length === 0) {
-        textarea.after("<span id='charCount'></span>");
+        textarea.after("<span id='charCount' class='d-block text-end mt-1'></span>");
     }
 
     const submitButton = $("#commentForm button[type='submit']");

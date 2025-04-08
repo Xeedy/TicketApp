@@ -98,11 +98,33 @@
                         }
                     </span>
                 </div>
-
+            </div>
+            <div class="detail-right-registration">
                 @* Registration block appears only for Limited events and when user is logged in *@
                 @if (Model.RegistrationType == "Limited")
                 {
-                    int maxSeats = 0;
+                <div class="d-flex justify-content-between">
+                    <h5 class="detail-registration-title">Vaše objednávka</h5>
+                    <p class="detail-registration-ticket-available  align-self-center">@(Model.SeatsRangeMax - Model.RegisteredCount) dostupných lístků</p>
+                </div>
+                <div class="d-flex justify-content-between align-items-center detail-right-registration-addrm-ticket">
+                    <button class="btn-add-rem"><img src="~/icons/minus_circle.svg" alt="Minus" /></button>
+                    <p class="mb-0 align-self-center detail-right-registration-count-highlight">0 lístků</p>
+                     <button class="btn-add-rem"><img src="~/icons/plus_circle.svg" alt="Plus" /></button>
+                </div>
+                <div class="d-flex justify-content-between detail-right-registration-price">
+                    <p class="m-0">Cena za lístek: </p>
+                        <p class="detail-right-registration-price-highlight m-0">? Kč</p>
+                </div>
+                <div class="d-flex justify-content-between detail-right-registration-price">
+                        <p class="m-0">Cena dohromady: </p>
+                        <p class="detail-right-registration-price-highlight m-0">? Kč</p>
+                </div>
+                
+                <button type="submit" class="btn-my" style="margin-top: 8px !important; border: none;">Jít k zaplacení</button>
+                
+
+                    <!-- int maxSeats = 0;
                     int minSeats = 0;
                     string displayText = "";
                     bool canRegister = true;
@@ -146,9 +168,9 @@
                     <div class="callout-registration" style="margin-top:20px;">
                         <label class="callout-label">Rezervace:</label>
                         <span class="registration-info" id="registrationInfo">
-                            @displayText
+                            displayText
                         </span>
-                        @if (User?.Identity?.IsAuthenticated == true)
+                        if (User?.Identity?.IsAuthenticated == true)
                         {
                             if (!Model.IsUserRegistered)
                             {
@@ -181,9 +203,13 @@
                                     Zrušit registraci
                                 </button>
                             }
+
                         }
-                    </div>
+
+                    </div> -->
                 }
+
+
             </div>
         </section>
     </div>

@@ -22,12 +22,6 @@
         </div>
     </form>
 
-   <select id="filterSelect">
-    <option value="time">Podle času</option>
-    <option value="location">Nejbližší poloha</option>
-    <!-- V budoucnu možné další možnosti -->
-</select>
-
     @if (User.Identity?.IsAuthenticated == true)
     {
         <a class="add-event-button" asp-controller="Event" asp-action="Create">
@@ -43,7 +37,12 @@
         </a>
     }
 </div>
-
+<div style="text-align: right;">
+   <select class="homepage-select" id="filterSelect">
+        <option value="time">Podle času</option>
+        <option value="location">Nejbližší poloha</option>
+   </select>
+</div>
 @if (Model != null && Model.Any())
 {
    <div id="errorContainer" style="display:none; color:red; margin:10px 0;"></div>
