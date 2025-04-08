@@ -66,10 +66,8 @@
                                         }
                                     </div>
                                     <div class="event-ed">
-                                        <!-- TOTO EDITNOUT PLS-->
                                         <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id" style="display: inline;" id="deleteForm-@eventItem.Id">
                                             @Html.AntiForgeryToken()
-                                            <!-- Use a button type "button" to avoid immediate form submission -->
                                             <button type="button"
                                             class="event-footer-span"
                                             data-bs-toggle="modal"
@@ -80,7 +78,6 @@
                                             </button>
                                         </form>
 
-                                        <!-- Modal -->
                                         <div class="modal fade" id="confirmDeleteModal-@eventItem.Id" tabindex="-1" aria-labelledby="confirmDeleteModalLabel-@eventItem.Id" aria-hidden="true">
                                             <div class="modal-dialog">
                                                 <div class="modal-content custom-modal">
@@ -161,10 +158,8 @@
                                         }
                                     </div>
                                     <div class="event-ed">
-                                        <!-- TOTO EDITNOUT PLS-->
                                         <form method="post" asp-controller="Event" asp-action="DeleteConfirm" asp-route-id="@eventItem.Id" style="display: inline;" id="deleteForm-@eventItem.Id">
                                             @Html.AntiForgeryToken()
-                                            <!-- Use a button type "button" to avoid immediate form submission -->
                                             <button type="button"
                                                     class="event-footer-span"
                                                     data-bs-toggle="modal"
@@ -175,7 +170,6 @@
                                             </button>
                                         </form>
 
-                                        <!-- Modal -->
                                         <div class="modal fade" id="confirmDeleteModal-@eventItem.Id" tabindex="-1" aria-labelledby="confirmDeleteModalLabel-@eventItem.Id" aria-hidden="true">
                                             <div class="modal-dialog">
                                                 <div class="modal-content custom-modal">

@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         if (!allowedExtensions.includes(fileExtension)) {
             showValidationMessage(imageInput, "Povolené formáty jsou: .jpg, .jpeg, .png, .webp.");
-            imageInput.value = ""; // Resetovat input, aby se soubor neuložil
+            imageInput.value = "";
             return false;
         }
 

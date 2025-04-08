@@ -111,13 +111,6 @@ namespace Application.Api.Controllers
                     ModelState.AddModelError("ExactSeats", "Zadejte prosím počet míst.");
                     return View("Create", model);
                 }
-                else if (model.SeatsType == "Range" && (!model.SeatsRangeMin.HasValue || !model.SeatsRangeMax.HasValue))
-                {
-                    ModelState.AddModelError("SeatsRangeMin", "Zadejte prosím minimální počet míst.");
-                    ModelState.AddModelError("SeatsRangeMax", "Zadejte prosím maximální počet míst.");
-                    return View("Create", model);
-                }
-                // For Infinity, you might assign a special value or simply skip storing a number.
             }
 
             var userIdString = User.FindFirstValue("Id");
@@ -164,8 +157,6 @@ namespace Application.Api.Controllers
                 RegistrationType = model.RegistrationType,
                 SeatsType = model.SeatsType,
                 ExactSeats = model.ExactSeats,
-                SeatsRangeMin = model.SeatsRangeMin,
-                SeatsRangeMax = model.SeatsRangeMax,
                 Longitude = model.Longitude,
                 Latitude = model.Latitude
             };
@@ -242,8 +233,6 @@ namespace Application.Api.Controllers
                 RegistrationType = existingEvent.RegistrationType,
                 SeatsType = existingEvent.SeatsType,
                 ExactSeats = existingEvent.ExactSeats,
-                SeatsRangeMin = existingEvent.SeatsRangeMin,
-                SeatsRangeMax = existingEvent.SeatsRangeMax,
                 Latitude = existingEvent.Latitude,
                 Longitude = existingEvent.Longitude
             };
@@ -288,7 +277,6 @@ namespace Application.Api.Controllers
                 return View("Edit", model);
             }
 
-            // Update basic event properties
             existingEvent.Name = model.Name;
             existingEvent.Description = model.Description;
             existingEvent.City = model.City;
@@ -300,7 +288,6 @@ namespace Application.Api.Controllers
             existingEvent.Latitude = model.Latitude;
             existingEvent.Longitude = model.Longitude;
 
-            // Update registration and seats fields with nullification logic
             existingEvent.RegistrationType = model.RegistrationType;
             if (model.RegistrationType == "Limited")
             {
@@ -308,32 +295,18 @@ namespace Application.Api.Controllers
                 if (model.SeatsType == "Exact")
                 {
                     existingEvent.ExactSeats = model.ExactSeats;
-                    existingEvent.SeatsRangeMin = null;
-                    existingEvent.SeatsRangeMax = null;
-                }
-                else if (model.SeatsType == "Range")
-                {
-                    existingEvent.ExactSeats = null;
-                    existingEvent.SeatsRangeMin = model.SeatsRangeMin;
-                    existingEvent.SeatsRangeMax = model.SeatsRangeMax;
                 }
                 else if (model.SeatsType == "Infinity")
                 {
                     existingEvent.ExactSeats = null;
-                    existingEvent.SeatsRangeMin = null;
-                    existingEvent.SeatsRangeMax = null;
                 }
             }
             else
             {
-                // For "Free" registration, clear all seats-related fields.
                 existingEvent.SeatsType = null;
                 existingEvent.ExactSeats = null;
-                existingEvent.SeatsRangeMin = null;
-                existingEvent.SeatsRangeMax = null;
             }
 
-            // Handle image file update if a new image is provided
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
                 if (model.ImageFile.Length > 5 * 1024 * 1024)
@@ -456,12 +429,9 @@ namespace Application.Api.Controllers
                 RegistrationType = existingEvent.RegistrationType,
                 SeatsType = existingEvent.SeatsType,
                 ExactSeats = existingEvent.ExactSeats,
-                SeatsRangeMin = existingEvent.SeatsRangeMin,
-                SeatsRangeMax = existingEvent.SeatsRangeMax,
                 RegisteredCount = existingEvent.RegisteredCount
             };
 
-            // Determine if current user is already registered.
             if (User?.Identity?.IsAuthenticated == true)
             {
                 var userIdStr = User.FindFirstValue("Id");
@@ -492,6 +462,7 @@ namespace Application.Api.Controllers
 
 
         #endregion
+
         #region Image
 
         [HttpGet("image/{id}")]
@@ -532,10 +503,6 @@ namespace Application.Api.Controllers
             int maxSeats = 0;
             if (ev.SeatsType == "Exact")
                 maxSeats = ev.ExactSeats ?? 0;
-            else if (ev.SeatsType == "Range")
-                maxSeats = ev.SeatsRangeMax ?? 0;
-            else if (ev.SeatsType == "Infinity")
-                maxSeats = int.MaxValue;
 
             if (ev.RegisteredCount >= maxSeats)
                 return BadRequest("No seats available.");
@@ -558,9 +525,7 @@ namespace Application.Api.Controllers
                 success = true,
                 registeredCount = ev.RegisteredCount,
                 availableSeats = availableSeats,
-                seatsType = ev.SeatsType,
-                maxSeats = maxSeats,
-                minSeats = ev.SeatsRangeMin ?? 0
+                seatsType = ev.SeatsType
             });
         }
 
@@ -591,10 +556,6 @@ namespace Application.Api.Controllers
             int maxSeats = 0;
             if (ev.SeatsType == "Exact")
                 maxSeats = ev.ExactSeats ?? 0;
-            else if (ev.SeatsType == "Range")
-                maxSeats = ev.SeatsRangeMax ?? 0;
-            else if (ev.SeatsType == "Infinity")
-                maxSeats = int.MaxValue;
 
             int availableSeats = maxSeats - ev.RegisteredCount;
             return Json(new
@@ -602,15 +563,13 @@ namespace Application.Api.Controllers
                 success = true,
                 registeredCount = ev.RegisteredCount,
                 availableSeats = availableSeats,
-                seatsType = ev.SeatsType,
-                maxSeats = maxSeats,
-                minSeats = ev.SeatsRangeMin ?? 0
+                seatsType = ev.SeatsType
             });
         }
 
         #endregion
 
-        #region Poloha
+        #region Location
 
         [HttpPost("nearby")]
         public IActionResult NearbyEvents([FromBody] NearbyEventsRequest request)

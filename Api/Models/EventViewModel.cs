@@ -57,12 +57,6 @@ namespace Application.Api.Models
         [Display(Name = "Počet míst (přesně)")]
         public int? ExactSeats { get; set; }
 
-        [Display(Name = "Minimální počet míst")]
-        public int? SeatsRangeMin { get; set; }
-
-        [Display(Name = "Maximální počet míst")]
-        public int? SeatsRangeMax { get; set; }
-
         public int? RegisteredCount { get; set; }
 
         public bool IsUserRegistered { get; set; }

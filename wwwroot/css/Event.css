@@ -251,7 +251,7 @@ input[type="datetime-local"] {
     object-fit: cover;
 }
 
-/* Hlava a vyhledávání */
+/* Hlavička a vyhledávání */
 .header {
     display: flex;
     align-items: center;
@@ -367,7 +367,7 @@ input[type="datetime-local"] {
 }
 
 
-/* Sekce a zápatí */
+/* Sekce a patička */
 h2.section-title {
     border-bottom: 2px solid #000;
     margin-top: 32px;
@@ -389,7 +389,7 @@ h2.section-title {
     justify-content: stretch;
 }
 
-/* Média dotazy */
+/* Responzivní dotazy */
 @media (min-width: 768px) and (max-width: 992px) {
     .card-image {
         width: 50% !important;
@@ -769,11 +769,11 @@ h2.section-title {
 }
 
 .event-tags {
-    width: 80%; /* zabere celou dostupnou šířku */
+    width: 80%;
     display: flex !important;
     flex-wrap: nowrap !important;
-    justify-content: flex-start !important; /* zarovná položky vlevo */
-    text-align: left !important; /* vynutí textové zarovnání vlevo */
+    justify-content: flex-start !important;
+    text-align: left !important;
     overflow-x: auto !important;
     -ms-overflow-style: none;
 }
@@ -822,12 +822,12 @@ h2.section-title {
 }
 
 .event-tags-main {
-    width: 80%; /* zabere celou dostupnou šířku */
+    width: 80%;
     display: flex !important;
     margin-top: 8px !important;
     flex-wrap: nowrap !important;
-    justify-content: flex-start !important; /* zarovná položky vlevo */
-    text-align: left !important; /* vynutí textové zarovnání vlevo */
+    justify-content: flex-start !important;
+    text-align: left !important;
     overflow-x: auto !important;
     -ms-overflow-style: none;
 }
@@ -851,7 +851,7 @@ h2.section-title {
 }
 
 .modal-body {
-    padding-top: 0px !important                     ;
+    padding-top: 0px !important;
     color: #000000 !important;
     font-weight: 400!important;
     letter-spacing: 0 !important;

@@ -82,7 +82,6 @@
                     </div>
                 </div>
 
-                <!-- Registration Settings Section -->
                 <div class="form-group" style="margin-top:20px;">
                     <label class="form-label">Typ registrace</label><br />
                     <input type="radio" id="regFree" name="RegistrationType" value="Free" @(Model?.RegistrationType == "Free" ? "checked" : "") />
@@ -95,21 +94,12 @@
                     <label class="form-label">Výběr typu míst</label><br />
                     <input type="radio" id="seatsExact" name="SeatsType" value="Exact" @(Model?.SeatsType == "Exact" ? "checked" : "") />
                     <label for="seatsExact">Přesný počet</label>
-                    <input type="radio" id="seatsRange" name="SeatsType" value="Range" @(Model?.SeatsType == "Range" ? "checked" : "") style="margin-left:20px;" />
-                    <label for="seatsRange">Rozmezí</label>
                     <input type="radio" id="seatsInfinity" name="SeatsType" value="Infinity" @(Model?.SeatsType == "Infinity" ? "checked" : "") style="margin-left:20px;" />
                     <label for="seatsInfinity">Neomezeno</label>
 
                     <div id="exactSeatsDiv" style="margin-top:10px; display: @(Model?.SeatsType == "Exact" ? "block" : "none");">
                         <label class="form-label">Počet míst:</label>
                         <input type="number" name="ExactSeats" class="form-control custom-input" value="@(Model?.ExactSeats?.ToString() ?? "")" min="1" />
-                    </div>
-
-                    <div id="rangeSeatsDiv" style="margin-top:10px; display: @(Model?.SeatsType == "Range" ? "block" : "none");">
-                        <label class="form-label">Minimální počet míst:</label>
-                        <input type="number" name="SeatsRangeMin" class="form-control custom-input" value="@(Model?.SeatsRangeMin?.ToString() ?? "")" min="1" />
-                        <label class="form-label" style="margin-top:10px;">Maximální počet míst:</label>
-                        <input type="number" name="SeatsRangeMax" class="form-control custom-input" value="@(Model?.SeatsRangeMax?.ToString() ?? "")" min="1" />
                     </div>
                 </div>
 
@@ -125,7 +115,6 @@
 
 @section Scripts {
     <script>
-        // Toggle the seat options panel based on registration type selection.
         document.getElementById("regLimited").addEventListener("change", function () {
             document.getElementById("seatOptions").style.display = "block";
         });
@@ -133,31 +122,21 @@
             document.getElementById("seatOptions").style.display = "none";
         });
 
-        // Toggle between the exact seats and range input fields.
         const seatsExactRadio = document.getElementById("seatsExact");
-        const seatsRangeRadio = document.getElementById("seatsRange");
         const seatsInfinityRadio = document.getElementById("seatsInfinity");
         const exactSeatsDiv = document.getElementById("exactSeatsDiv");
-        const rangeSeatsDiv = document.getElementById("rangeSeatsDiv");
 
         function toggleSeatFields() {
             if (seatsExactRadio.checked) {
                 exactSeatsDiv.style.display = "block";
-                rangeSeatsDiv.style.display = "none";
-            } else if (seatsRangeRadio.checked) {
-                exactSeatsDiv.style.display = "none";
-                rangeSeatsDiv.style.display = "block";
             } else if (seatsInfinityRadio.checked) {
                 exactSeatsDiv.style.display = "none";
-                rangeSeatsDiv.style.display = "none";
             }
         }
 
         seatsExactRadio.addEventListener("change", toggleSeatFields);
-        seatsRangeRadio.addEventListener("change", toggleSeatFields);
         seatsInfinityRadio.addEventListener("change", toggleSeatFields);
 
-        // Initialize the seat fields on page load.
         toggleSeatFields();
     </script>
     <script src="~/js/Validation_create_and_edit.js"></script>

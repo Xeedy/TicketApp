@@ -21,8 +21,6 @@ public class Event
     public string RegistrationType { get; set; } = "Free";
     public string? SeatsType { get; set; }
     public int? ExactSeats { get; set; }
-    public int? SeatsRangeMin { get; set; }
-    public int? SeatsRangeMax { get; set; }
     public int RegisteredCount { get; set; } = 0;
 
     public string? Latitude { get; set; }

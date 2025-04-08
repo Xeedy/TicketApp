@@ -99,12 +99,6 @@ namespace Application.Infastructure.Database.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasDefaultValue("Free");
 
-                    b.Property<int?>("SeatsRangeMax")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SeatsRangeMin")
-                        .HasColumnType("int");
-
                     b.Property<string>("SeatsType")
                         .HasColumnType("nvarchar(max)");
 

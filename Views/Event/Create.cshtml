@@ -86,8 +86,6 @@
                         <label class="form-label">Výběr typu míst</label><br />
                         <input type="radio" id="seatsExact" name="SeatsType" value="Exact" checked />
                         <label for="seatsExact">Přesný počet</label>
-                        <input type="radio" id="seatsRange" name="SeatsType" value="Range" style="margin-left:20px;" />
-                        <label for="seatsRange">Rozmezí</label>
                         <input type="radio" id="seatsInfinity" name="SeatsType" value="Infinity" style="margin-left:20px;" />
                         <label for="seatsInfinity">Neomezeno</label>
 
@@ -95,28 +93,10 @@
                             <label class="form-label">Počet míst:</label>
                             <input type="number" name="ExactSeats" class="form-control custom-input" min="1" />
                         </div>
-
-                        <div id="rangeSeatsDiv" style="margin-top:10px; display: none;">
-                            <label class="form-label">Minimální počet míst:</label>
-                            <input type="number" name="SeatsRangeMin" class="form-control custom-input" min="1" />
-                            <label class="form-label" style="margin-top:10px;">Maximální počet míst:</label>
-                            <input type="number" name="SeatsRangeMax" class="form-control custom-input" min="1" />
-                        </div>
-                        <!-- No input is needed for Infinity -->
                     </div>
 
 
                     <button type="submit" class="btn bg-primary btn-mar btn-my" id="mg-top-24">Vytvořit událost</button>
-                    @*
-                    <div id="cropperModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5);">
-                        <div class="modal-content" style="position: relative; margin: 5% auto; width: 80%; max-width: 800px; background: #fff; padding: 20px;">
-                            <span class="close" style="position: absolute; top: 10px; right: 20px; cursor:pointer;">&times;</span>
-                            <h3>Ořízněte obrázek na 16:9</h3>
-                            <img id="cropperImage" src="" style="max-width: 100%;" />
-                            <button id="cropButton" style="margin-top: 10px;">Oříznout</button>
-                        </div>
-                    </div>
-                    *@
                 </form>
             </div>
         </div>
@@ -132,14 +112,6 @@
     <script src="~/js/DateTrimmer.js"></script>
     <script src="~/js/addressAutocomplete.js"></script>
     <script src="~/js/registerform.js"></script>
-    @*
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"
-            integrity="ooSWpxJsiXe6t4+PPjCgYmVfr1NS5QXJACcR/FPpsdm6kqG1FmQ2SVyg2RXeVuCRBLr0lWHnWJP6Zs1Efvxzww=="
-            crossorigin="anonymous"></script>
-
-    <script src="~/js/CropperInit.js"></script>
-    *@
-
     <script src="~/js/previewImg.js"></script>
 
 }
