@@ -61,6 +61,7 @@ namespace Application.Api.Controllers
                 StartDate = e.StartDate,
                 EndDate = e.EndDate,
                 Tags = e.Tags,
+                Price = e.Price,
                 NickName = e.User != null ? e.User.Nickname : User.Identity?.Name ?? "Neznámý uživatel"
             }).ToList();
 
@@ -105,7 +106,6 @@ namespace Application.Api.Controllers
 
             if (model.RegistrationType == "Limited")
             {
-                // Validate seats options based on selected SeatsType
                 if (model.SeatsType == "Exact" && !model.ExactSeats.HasValue)
                 {
                     ModelState.AddModelError("ExactSeats", "Zadejte prosím počet míst.");
@@ -158,7 +158,8 @@ namespace Application.Api.Controllers
                 SeatsType = model.SeatsType,
                 ExactSeats = model.ExactSeats,
                 Longitude = model.Longitude,
-                Latitude = model.Latitude
+                Latitude = model.Latitude,
+                Price = model.Price,
             };
 
             if (model.ImageFile != null && model.ImageFile.Length > 0)
@@ -234,7 +235,8 @@ namespace Application.Api.Controllers
                 SeatsType = existingEvent.SeatsType,
                 ExactSeats = existingEvent.ExactSeats,
                 Latitude = existingEvent.Latitude,
-                Longitude = existingEvent.Longitude
+                Longitude = existingEvent.Longitude,
+                Price = existingEvent.Price,
             };
 
             return View("Edit", model);
@@ -287,6 +289,7 @@ namespace Application.Api.Controllers
             existingEvent.Tags = model.Tags;
             existingEvent.Latitude = model.Latitude;
             existingEvent.Longitude = model.Longitude;
+            existingEvent.Price = model.Price;
 
             existingEvent.RegistrationType = model.RegistrationType;
             if (model.RegistrationType == "Limited")
@@ -429,7 +432,8 @@ namespace Application.Api.Controllers
                 RegistrationType = existingEvent.RegistrationType,
                 SeatsType = existingEvent.SeatsType,
                 ExactSeats = existingEvent.ExactSeats,
-                RegisteredCount = existingEvent.RegisteredCount
+                RegisteredCount = existingEvent.RegisteredCount,
+                Price = existingEvent.Price,
             };
 
             if (User?.Identity?.IsAuthenticated == true)

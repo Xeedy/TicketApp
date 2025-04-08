@@ -51,7 +51,6 @@
                     <input type="hidden" asp-for="Latitude" id="latitudeInput" />
                     <input type="hidden" asp-for="Longitude" id="longitudeInput" />
 
-
                     <input type="hidden" asp-for="UserId" />
 
                     <div class="form-group">
@@ -74,6 +73,7 @@
                             <img id="imagePreview" src="#" alt="Náhled obrázku" style="display: none; max-width: 100%; border-radius: 5px;" />
                         </div>
                     </div>
+
                     <div class="form-group">
                         <label class="form-label">Typ registrace</label><br />
                         <input type="radio" id="regFree" name="RegistrationType" value="Free" checked />
@@ -93,8 +93,13 @@
                             <label class="form-label">Počet míst:</label>
                             <input type="number" name="ExactSeats" class="form-control custom-input" min="1" />
                         </div>
-                    </div>
 
+                        <div id="priceDiv" style="margin-top:10px; display: none;">
+                            <label asp-for="Price" class="form-label">Cena události</label>
+                            <input asp-for="Price" type="number" step="0.01" class="form-control custom-input" placeholder="Zadejte cenu události" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                    </div>
 
                     <button type="submit" class="btn bg-primary btn-mar btn-my" id="mg-top-24">Vytvořit událost</button>
                 </form>
@@ -108,10 +113,36 @@
 }
 
 @section Scripts {
+    <script>
+        document.getElementById("regLimited").addEventListener("change", function () {
+            document.getElementById("seatOptions").style.display = "block";
+            document.getElementById("priceDiv").style.display = "block";
+        });
+        document.getElementById("regFree").addEventListener("change", function () {
+            document.getElementById("seatOptions").style.display = "none";
+            document.getElementById("priceDiv").style.display = "none";
+        });
+
+        const seatsExactRadio = document.getElementById("seatsExact");
+        const seatsInfinityRadio = document.getElementById("seatsInfinity");
+        const exactSeatsDiv = document.getElementById("exactSeatsDiv");
+
+        function toggleSeatFields() {
+            if (seatsExactRadio.checked) {
+                exactSeatsDiv.style.display = "block";
+            } else if (seatsInfinityRadio.checked) {
+                exactSeatsDiv.style.display = "none";
+            }
+        }
+
+        seatsExactRadio.addEventListener("change", toggleSeatFields);
+        seatsInfinityRadio.addEventListener("change", toggleSeatFields);
+
+        toggleSeatFields();
+    </script>
     <script src="~/js/Validation_create_and_edit.js"></script>
     <script src="~/js/DateTrimmer.js"></script>
     <script src="~/js/addressAutocomplete.js"></script>
     <script src="~/js/registerform.js"></script>
     <script src="~/js/previewImg.js"></script>
-
 }

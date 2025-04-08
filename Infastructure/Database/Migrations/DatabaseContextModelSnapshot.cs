@@ -90,6 +90,9 @@ namespace Application.Infastructure.Database.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<double?>("Price")
+                        .HasColumnType("float");
+
                     b.Property<int>("RegisteredCount")
                         .HasColumnType("int");
 

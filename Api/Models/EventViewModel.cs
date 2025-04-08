@@ -64,5 +64,8 @@ namespace Application.Api.Models
         public string? Latitude { get; set; }
         public string? Longitude { get; set; }
         public double Distance { get; set; }
+
+        [Range(1.0, double.MaxValue, ErrorMessage = "Cena musí být větší / rovna 1.")]
+        public double? Price { get; set; }
     }
 }

@@ -25,5 +25,7 @@ public class Event
 
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
+    
+    public double? Price { get; set; }
 
 }
