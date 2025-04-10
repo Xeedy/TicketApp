@@ -129,9 +129,15 @@
                         <p class="detail-right-registration-price-highlight m-0" id="ticketTotalPriceDisplay">
                         </p>
                     </div>
-                    <button type="submit" class="btn-my" style="margin-top: 8px !important; border: none;">
-                        Jít k zaplacení
-                    </button>
+                    <form id="checkoutForm" asp-controller="Checkout" asp-action="CreateCheckoutSession" method="post">
+                        <input type="hidden" name="ticketPrice" value="@Model.Price" />
+                        <input type="hidden" id="ticketCountInput" name="ticketCount" value="1" />
+                        <input type="hidden" name="eventId" value="@Model.Id" />
+                        <input type="hidden" name="eventName" value="@Model.Name" />
+                        <button type="submit" class="btn-my" style="margin-top: 8px !important; border: none;">
+                            Jít k zaplacení
+                        </button>
+                    </form>
 
 
                 

@@ -1,6 +1,10 @@
-﻿$(document).ready(function () {
+$(document).ready(function () {
     var ticketCount = 1;
-    var ticketPrice = parseFloat('@(Model.Price ?? 0.0)');
+    //var ticketPrice = parseFloat('@(Model.Price ?? 0.0)');
+    //var ticketPrice = parseFloat('@Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)');
+    //console.log("Ticket Price:", ticketPrice);
+    var ticketPrice = parseFloat('@(Model.Price?.ToString("F2") ?? "0.0")');
+
 
     function getTicketText(count) {
         if (count === 1) {
@@ -16,6 +20,7 @@
         $('#ticketUnitPriceDisplay').text(ticketPrice.toFixed(2) + " Kč");
         $('#ticketCountDisplay').text(ticketCount + " " + getTicketText(ticketCount));
         $('#ticketTotalPriceDisplay').text((ticketCount * ticketPrice).toFixed(2) + " Kč");
+        $('#ticketCountInput').val(ticketCount);
     }
 
     updatePriceDisplays();
