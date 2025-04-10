@@ -434,6 +434,7 @@ namespace Application.Api.Controllers
                 ExactSeats = existingEvent.ExactSeats,
                 RegisteredCount = existingEvent.RegisteredCount,
                 Price = existingEvent.Price,
+                Tags = existingEvent.Tags
             };
 
             if (User?.Identity?.IsAuthenticated == true)

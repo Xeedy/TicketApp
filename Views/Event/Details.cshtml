@@ -10,6 +10,17 @@
                     <img src="@Url.Action("GetImage", "Event", new { id = Model.Id })" alt="@Model.Name" class="detail-image" />
                 </div>
             </header>
+             <div class="event-tags-detail">
+                @if (!string.IsNullOrWhiteSpace(Model.Tags))
+                {
+                    var tags = Model.Tags.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+                    foreach (var tag in tags)
+                    {
+                        <span class="tag">@tag</span>
+                    }
+                }
+            </div>
             <section class="detail-content">
                 <div class="detail-description">
                     <h2>@Model.Name</h2>
@@ -99,133 +110,47 @@
                     </span>
                 </div>
             </div>
-            <div class="detail-right-registration">
-                @if (Model.RegistrationType == "Limited")
-                {
-                    <div class="d-flex justify-content-between">
-                        <h5 class="detail-registration-title">Vaše objednávka</h5>
-                        <p class="detail-registration-ticket-available align-self-center">
-                            @(Model.ExactSeats - Model.RegisteredCount) dostupných lístků
-                        </p>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center detail-right-registration-addrm-ticket">
-                        <button class="btn-add-rem" id="decrementTicket">
-                            <img src="~/icons/minus_circle.svg" alt="Minus" />
-                        </button>
-                        <p class="mb-0 align-self-center detail-right-registration-count-highlight" id="ticketCountDisplay">
-                            1 lístků
-                        </p>
-                        <button class="btn-add-rem" id="incrementTicket">
-                            <img src="~/icons/plus_circle.svg" alt="Plus" />
-                        </button>
-                    </div>
-                    <div class="d-flex justify-content-between detail-right-registration-price">
-                        <p class="m-0">Cena za lístek: </p>
-                        <p class="detail-right-registration-price-highlight m-0" id="ticketUnitPriceDisplay">
-                        </p>
-                    </div>
-                    <div class="d-flex justify-content-between detail-right-registration-price">
-                        <p class="m-0">Cena dohromady: </p>
-                        <p class="detail-right-registration-price-highlight m-0" id="ticketTotalPriceDisplay">
-                        </p>
-                    </div>
-                    <form id="checkoutForm" asp-controller="Checkout" asp-action="CreateCheckoutSession" method="post">
-                        <input type="hidden" name="ticketPrice" value="@Model.Price" />
-                        <input type="hidden" id="ticketCountInput" name="ticketCount" value="1" />
-                        <input type="hidden" name="eventId" value="@Model.Id" />
-                        <input type="hidden" name="eventName" value="@Model.Name" />
-                        <button type="submit" class="btn-my" style="margin-top: 8px !important; border: none;">
-                            Jít k zaplacení
-                        </button>
-                    </form>
-
-
-                
-                <!-- Dodělat pro free verzi zdarma -->
-
-                    <!-- int maxSeats = 0;
-                    int minSeats = 0;
-                    string displayText = "";
-                    bool canRegister = true;
-
-                    if (Model.SeatsType == "Exact")
-                    {
-                        maxSeats = Model.ExactSeats ?? 0;
-                        if (Model.RegisteredCount >= maxSeats)
-                        {
-                            displayText = "Událost je plná.";
-                            canRegister = false;
-                        }
-                        else
-                        {
-                            displayText = $"Zaregistrováno: {Model.RegisteredCount} / {maxSeats}";
-                        }
-                    }
-                    else if (Model.SeatsType == "Range")
-                    {
-                        maxSeats = Model.SeatsRangeMax ?? 0;
-                        minSeats = Model.SeatsRangeMin ?? 0;
-                        if (Model.RegisteredCount >= maxSeats)
-                        {
-                            displayText = "Událost je plná.";
-                            canRegister = false;
-                        }
-                        else if (Model.RegisteredCount >= minSeats)
-                        {
-                            displayText = "Posledních pár míst!";
-                        }
-                        else
-                        {
-                            displayText = $"Zaregistrováno: {Model.RegisteredCount} / {maxSeats}";
-                        }
-                    }
-                    else if (Model.SeatsType == "Infinity")
-                    {
-                        displayText = $"Zaregistrováno: {Model.RegisteredCount} osob";
-                    }
-
-                    <div class="callout-registration" style="margin-top:20px;">
-                        <label class="callout-label">Rezervace:</label>
-                        <span class="registration-info" id="registrationInfo">
-                            displayText
-                        </span>
-                        if (User?.Identity?.IsAuthenticated == true)
-                        {
-                            if (!Model.IsUserRegistered)
-                            {
-                                if (canRegister)
-                                {
-                                    <button class="btn btn-register" id="registerButton" type="button"
-                                            data-event-id="@Model.Id"
-                                            data-seats-type="@Model.SeatsType"
-                                            data-exact-seats="@Model.ExactSeats">
-                                        Registrovat
-                                    </button>
-                                }
-                                else
-                                {
-                                    <button class="btn btn-register" id="registerButton" type="button" disabled>
-                                        Událost je plná
-                                    </button>
-                                }
-                            }
-                            else
-                            {
-                                <button class="btn btn-unregister" id="unregisterButton" type="button"
-                                        data-event-id="@Model.Id"
-                                        data-seats-type="@Model.SeatsType"
-                                        data-exact-seats="@Model.ExactSeats">
-                                    Zrušit registraci
-                                </button>
-                            }
-
-                        }
-
-                    </div> -->
-                }
-
-
-            </div>
+            @if (Model.RegistrationType == "Limited")
+            {
+            <div class="detail-right-registration">             
+                <div class="d-flex justify-content-between">
+                    <h5 class="detail-registration-title">Vaše objednávka</h5>
+                    <p class="detail-registration-ticket-available align-self-center">
+                        @(Model.ExactSeats - Model.RegisteredCount) dostupných lístků
+                    </p>
+                </div>
+                <div class="d-flex justify-content-between align-items-center detail-right-registration-addrm-ticket">
+                    <button class="btn-add-rem" id="decrementTicket">
+                        <img src="~/icons/minus_circle.svg" alt="Minus" />
+                    </button>
+                    <p class="mb-0 align-self-center detail-right-registration-count-highlight" id="ticketCountDisplay">
+                        1 lístků
+                    </p>
+                    <button class="btn-add-rem" id="incrementTicket">
+                        <img src="~/icons/plus_circle.svg" alt="Plus" />
+                    </button>
+                </div>
+                <div class="d-flex justify-content-between detail-right-registration-price">
+                    <p class="m-0">Cena za lístek: </p>
+                    <p class="detail-right-registration-price-highlight m-0" id="ticketUnitPriceDisplay">
+                    </p>
+                </div>
+                <div class="d-flex justify-content-between detail-right-registration-price">
+                    <p class="m-0">Cena dohromady: </p>
+                    <p class="detail-right-registration-price-highlight m-0" id="ticketTotalPriceDisplay">
+                    </p>
+                </div>
+                <form id="checkoutForm" asp-controller="Checkout" asp-action="CreateCheckoutSession" method="post">
+                    <input type="hidden" name="ticketPrice" value="@Model.Price" />
+                    <input type="hidden" id="ticketCountInput" name="ticketCount" value="1" />
+                    <input type="hidden" name="eventId" value="@Model.Id" />
+                    <input type="hidden" name="eventName" value="@Model.Name" />
+                    <button type="submit" class="btn-my" style="margin-top: 8px !important; border: none;">
+                        Jít k zaplacení
+                    </button>
+                </form>
+            </div>      
+            }
         </section>
     </div>
 </div>
@@ -242,49 +167,50 @@
     <script src="~/js/addressMap.js"></script>
     <script src="~/js/comment.js"></script>
     <script src="~/js/RegisterDetail.js"></script>
-    @* Testing script for first registartion implemented
-    <script>
-                $(document).ready(function () {
-            $("#registerButton").click(function () {
-                var btn = $(this);
-                var eventId = btn.data("event-id");
-                $.ajax({
-                    url: '/event/register/' + eventId,
-                    type: 'POST',
-                    success: function (result) {
-                        if (result.success) {
-                            $("#registrationInfo").text("Zaregistrováno: " + result.registeredCount + " / " + (result.registeredCount + result.availableSeats));
-                            btn.replaceWith("<button class='btn btn-unregister' id='unregisterButton' type='button' data-event-id='" + eventId + "'>Zrušit registraci</button>");
-                        } else {
-                            alert(result.message || "Chyba při registraci.");
+    <script src="~/js/slider.js"></script>
+@* Testing script for first registartion implemented
+        <script>
+                    $(document).ready(function () {
+                $("#registerButton").click(function () {
+                    var btn = $(this);
+                    var eventId = btn.data("event-id");
+                    $.ajax({
+                        url: '/event/register/' + eventId,
+                        type: 'POST',
+                        success: function (result) {
+                            if (result.success) {
+                                $("#registrationInfo").text("Zaregistrováno: " + result.registeredCount + " / " + (result.registeredCount + result.availableSeats));
+                                btn.replaceWith("<button class='btn btn-unregister' id='unregisterButton' type='button' data-event-id='" + eventId + "'>Zrušit registraci</button>");
+                            } else {
+                                alert(result.message || "Chyba při registraci.");
+                            }
+                        },
+                        error: function (xhr) {
+                            alert(xhr.responseText || "Chyba při registraci.");
                         }
-                    },
-                    error: function (xhr) {
-                        alert(xhr.responseText || "Chyba při registraci.");
-                    }
+                    });
                 });
-            });
 
-            $(document).on("click", "#unregisterButton", function () {
-                var btn = $(this);
-                var eventId = btn.data("event-id");
-                $.ajax({
-                    url: '/event/unregister/' + eventId,
-                    type: 'POST',
-                    success: function (result) {
-                        if (result.success) {
-                            $("#registrationInfo").text("Zaregistrováno: " + result.registeredCount + " / " + (result.registeredCount + result.availableSeats));
-                            btn.replaceWith("<button class='btn btn-register' id='registerButton' type='button' data-event-id='" + eventId + "'>Registrovat</button>");
-                        } else {
-                            alert(result.message || "Chyba při rušení registrace.");
+                $(document).on("click", "#unregisterButton", function () {
+                    var btn = $(this);
+                    var eventId = btn.data("event-id");
+                    $.ajax({
+                        url: '/event/unregister/' + eventId,
+                        type: 'POST',
+                        success: function (result) {
+                            if (result.success) {
+                                $("#registrationInfo").text("Zaregistrováno: " + result.registeredCount + " / " + (result.registeredCount + result.availableSeats));
+                                btn.replaceWith("<button class='btn btn-register' id='registerButton' type='button' data-event-id='" + eventId + "'>Registrovat</button>");
+                            } else {
+                                alert(result.message || "Chyba při rušení registrace.");
+                            }
+                        },
+                        error: function (xhr) {
+                            alert(xhr.responseText || "Chyba při rušení registrace.");
                         }
-                    },
-                    error: function (xhr) {
-                        alert(xhr.responseText || "Chyba při rušení registrace.");
-                    }
+                    });
                 });
             });
-        });
-    </script>
-    *@
+        </script>
+        *@
 }

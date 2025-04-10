@@ -526,10 +526,17 @@ h2.section-title {
         margin-bottom: 24px;
     }
 
-    .detail-right {
+    .detail-right,
+    .detail-right-registration {
+        position: static !important;
+        top: auto;
+        margin: 0px !important;
         max-width: 992px;
         justify-content: start;
-        margin: 0px !important;
+    }
+
+    .detail-right-registration {
+        margin-top: 16px !important;
     }
 
     .detail-container {
@@ -732,7 +739,7 @@ h2.section-title {
 /* Popis akce */
 .detail-description h2 {
     font-size: 24px;
-    margin-top: 24px;
+    margin-top: 16px;
     margin-bottom: 4px;
     color: #000;
     max-width: 660px;
@@ -883,3 +890,21 @@ h2.section-title {
 .homepage-select:focus {
     border-color: #fcdfc5 !important;
 }
+
+.grayscale {
+    filter: grayscale(100%);
+}
+
+.event-tags-detail {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    overflow-x: visible !important;
+    margin-bottom: 0px !important;
+    margin-top: 8px !important;
+}
+
+    .event-tags-detail::-webkit-scrollbar {
+        display: none;
+    }

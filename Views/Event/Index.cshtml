@@ -119,7 +119,7 @@
                 <a class="card-link" asp-controller="Event" asp-action="Details" asp-route-id="@eventItem.Id">
                     <div class="card old-card">
                         <div class="card-image">
-                            <img src="@Url.Action("GetImage", "Event", new { id = eventItem.Id })" alt="@eventItem.Name" class="event-image" />
+                            <img src="@Url.Action("GetImage", "Event", new { id = eventItem.Id })" alt="@eventItem.Name" class="event-image grayscale" />
                         </div>
 
                         <div class="card-body">
