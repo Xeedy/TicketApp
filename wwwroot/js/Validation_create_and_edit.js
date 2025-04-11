@@ -221,8 +221,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                 if (isNaN(price) || price < 0) {
                     showValidationMessage(priceInput, "Cena nesmí být záporná.");
                     isValid = false;
-                } else if (price > 1000000) {
-                    showValidationMessage(priceInput, "Cena nesmí být vyšší než 1 000 000.");
+                } else if (price > 100000) {
+                    showValidationMessage(priceInput, "Cena nesmí být vyšší než 100 000.");
                     isValid = false;
                 }
             }
