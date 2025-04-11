@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace Application.Api.Models
@@ -65,7 +66,8 @@ namespace Application.Api.Models
         public string? Longitude { get; set; }
         public double Distance { get; set; }
 
-        [Range(1.0, double.MaxValue, ErrorMessage = "Cena musí být větší / rovna 1.")]
-        public double? Price { get; set; }
+        [ModelBinder(BinderType = typeof(FlexibleDecimalModelBinder))]
+        [Range(1.0, (double)decimal.MaxValue, ErrorMessage = "Cena musí být větší / rovna 1.")]
+        public decimal? Price { get; set; }
     }
 }

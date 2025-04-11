@@ -97,7 +97,9 @@ async function loadMoreEvents(skip, take) {
                 return response.json();
             })
             .then(events => {
-                displayEvents(events);
+                // Filter out expired events (assuming each event has an `endDate` property)
+                const activeEvents = events.filter(event => new Date(event.endDate) >= new Date());
+                displayEvents(activeEvents);
             })
             .catch(error => {
                 console.error("Chyba při načítání událostí", error);

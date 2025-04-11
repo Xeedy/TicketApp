@@ -364,7 +364,6 @@ namespace Application.Api.Controllers
 
         #endregion
 
-
         #region Delete
 
         [HttpGet("delete/{id}")]
