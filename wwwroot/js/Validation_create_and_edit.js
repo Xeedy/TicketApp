@@ -9,7 +9,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     const descriptionInput = document.querySelector("#Description");
     const fullAddressInput = document.getElementById("fullAddressInput");
     const tagsInput = document.querySelector("#Tags");
-    const imageInput = document.querySelector("#ImageUpload");
+    const imageInput = document.querySelector("#ImageFile"); // Updated to match asp-for="ImageFile"
+    const regLimitedRadio = document.getElementById("regLimited");
+    const regFreeRadio = document.getElementById("regFree");
+    const seatsExactRadio = document.getElementById("seatsExact");
+    const seatsInfinityRadio = document.getElementById("seatsInfinity");
+    const exactSeatsInput = document.querySelector("input[name='ExactSeats']");
+    const priceInput = document.querySelector("#Price");
 
     let validAddresses = [];
     const originalAddress = fullAddressInput.value.trim();
@@ -89,7 +95,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const file = imageInput.files[0];
         const allowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
-        const fileExtension = file.name.split(".").pop().toLowerCase();
+        const fileExtension = `.${file.name.split(".").pop().toLowerCase()}`;
 
         if (!allowedExtensions.includes(fileExtension)) {
             showValidationMessage(imageInput, "Povolené formáty jsou: .jpg, .jpeg, .png, .webp.");
@@ -121,7 +127,9 @@ document.addEventListener("DOMContentLoaded", async function () {
             descriptionInput,
             fullAddressInput,
             tagsInput,
-            imageInput
+            imageInput,
+            exactSeatsInput,
+            priceInput
         ].forEach(clearValidationMessage);
 
         if (startDate && startDate < now) {
@@ -148,7 +156,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             isValid = false;
         }
 
-        if (nameInput && nameInput.value.trim().length < 1 || nameInput.value.trim().length > 110) {
+        if (nameInput && (nameInput.value.trim().length < 1 || nameInput.value.trim().length > 110)) {
             showValidationMessage(nameInput, "Název musí obsahovat 1-110 znaků.");
             isValid = false;
         }
@@ -168,7 +176,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             showValidationMessage(addressInput, "Adresa musí být ve správném formátu.");
             isValid = false;
         }
-
 
         if (!fullAddressInput || fullAddressInput.value.trim() === "") {
             showValidationMessage(fullAddressInput, "Vyplňte prosím adresu.");
@@ -197,6 +204,28 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         if (!validateImageFile()) {
             isValid = false;
+        }
+
+        if (regLimitedRadio.checked) {
+            if (seatsExactRadio.checked && exactSeatsInput) {
+                const seatCount = parseInt(exactSeatsInput.value, 10);
+                if (isNaN(seatCount) || seatCount < 1) {
+                    showValidationMessage(exactSeatsInput, "Počet míst musí být alespoň 1.");
+                    isValid = false;
+                }
+            }
+
+            if (priceInput) {
+                const priceValue = priceInput.value.replace(",", ".");
+                const price = parseFloat(priceValue);
+                if (isNaN(price) || price < 0) {
+                    showValidationMessage(priceInput, "Cena nesmí být záporná.");
+                    isValid = false;
+                } else if (price > 1000000) {
+                    showValidationMessage(priceInput, "Cena nesmí být vyšší než 1 000 000.");
+                    isValid = false;
+                }
+            }
         }
 
         if (!isValid) {

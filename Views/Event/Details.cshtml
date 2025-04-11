@@ -166,7 +166,6 @@
     <script src="~/js/DateTrimmer.js"></script>
     <script src="~/js/addressMap.js"></script>
     <script src="~/js/comment.js"></script>
-    <script src="~/js/RegisterDetail.js"></script>
     <script src="~/js/slider.js"></script>
 @* Testing script for first registartion implemented
         <script>
@@ -213,4 +212,52 @@
             });
         </script>
         *@
+
+    <script>
+        $(document).ready(function () {
+            var ticketPrice = parseFloat('@(Model.Price.HasValue ? Model.Price.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "0.0")');
+            var ticketCount = 1;
+            var availableTickets = Math.max(0, @(Model.ExactSeats - Model.RegisteredCount));
+
+            console.log("ticketPrice:", ticketPrice);
+            console.log("availableTickets:", availableTickets);
+
+            function getTicketText(count) {
+                if (count === 1) {
+                    return "vstupenka";
+                } else if (count >= 2 && count <= 4) {
+                    return "vstupenky";
+                } else {
+                    return "vstupenek";
+                }
+            }
+
+            function updatePriceDisplays() {
+                $('#ticketUnitPriceDisplay').text(ticketPrice.toFixed(2).replace('.', ',') + " Kč");
+                $('#ticketCountDisplay').text(ticketCount + " " + getTicketText(ticketCount));
+                $('#ticketTotalPriceDisplay').text((ticketCount * ticketPrice).toFixed(2).replace('.', ',') + " Kč");
+                $('#ticketCountInput').val(ticketCount);
+            }
+
+            updatePriceDisplays();
+
+            $('#incrementTicket').click(function (e) {
+                e.preventDefault();
+                if (ticketCount < availableTickets) {
+                    ticketCount++;
+                    updatePriceDisplays();
+                } else {
+                    console.log("Cannot increment: ticketCount", ticketCount, "availableTickets", availableTickets);
+                }
+            });
+
+            $('#decrementTicket').click(function (e) {
+                e.preventDefault();
+                if (ticketCount > 1) {
+                    ticketCount--;
+                    updatePriceDisplays();
+                }
+            });
+        });
+    </script>
 }

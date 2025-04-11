@@ -2,6 +2,28 @@
     ViewBag.Title = "Platba úspěšná";
 }
 
-<h2>Děkujeme za platbu!</h2>
-<p>Potvrzení bylo zasláno na e-mail: <strong>@ViewBag.CustomerEmail</strong>.</p>
-<a href="/">Zpět na hlavní stránku</a>
+<style>
+    a.button:hover {
+        background-color: #0056b3;
+    }
+
+    .footer a:hover {
+        color: #666;
+    }
+</style>
+
+<div style="font-family: Arial, sans-serif; text-align: center; background-color: white; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); margin: 50px auto; max-width: 600px;">
+    <div style="font-size: 50px; color: #28a745; margin-bottom: 20px;">✔</div>
+    <h2 style="font-size: 24px; color: #333; margin-bottom: 10px;">Děkujeme za vaši objednávku</h2>
+    <p style="font-size: 16px; color: #666; margin-bottom: 20px;">
+        Potvrzení bylo zasláno na e-mail: <strong>@ViewBag.CustomerEmail</strong>.
+    </p>
+    <a href="/" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;">
+        Zpět na hlavní stránku
+    </a>
+    <div style="margin-top: 20px; font-size: 12px; color: #999;">
+        Využívá technologii <a href="https://stripe.com" target="_blank" style="color: #999; background-color: transparent; padding: 0;">Stripe</a> |
+        <a href="/podminky" style="color: #999; background-color: transparent; padding: 0;">Podmínky</a> |
+        <a href="/soukromi" style="color: #999; background-color: transparent; padding: 0;">Soukromí</a>
+    </div>
+</div>
