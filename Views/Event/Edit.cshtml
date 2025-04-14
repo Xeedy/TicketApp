@@ -10,7 +10,7 @@
             <h2 class="section-title">Základní informace</h2>
             <form asp-controller="Event"
                   asp-action="EditSubmit"
-                  asp-route-id="@Model!.Id"
+                  asp-route-id="@Model?.Id"
                   method="post"
                   enctype="multipart/form-data"
                   novalidate="">
@@ -47,16 +47,16 @@
                     <input id="fullAddressInput"
                            class="form-control custom-input"
                            placeholder="Zadejte adresu"
-                           value="@($"{Model!.Address}, {Model!.City}, {Model!.ZipCode}")"
+                           value="@($"{Model?.Address ?? ""}, {Model?.City ?? ""}, {Model?.ZipCode ?? ""}")"
                            oninput="searchAddress()" />
                     <div id="suggestions" class="autocomplete-suggestions"></div>
                 </div>
 
-                <input type="hidden" asp-for="City" id="cityInput" value="@Model.City" />
-                <input type="hidden" asp-for="ZipCode" id="zipInput" value="@Model.ZipCode" />
-                <input type="hidden" asp-for="Address" id="addressInput" value="@Model.Address" />
-                <input type="hidden" asp-for="Latitude" id="latitudeInput" value="@Model.Latitude" />
-                <input type="hidden" asp-for="Longitude" id="longitudeInput" value="@Model.Longitude" />
+                <input type="hidden" asp-for="City" id="cityInput" value="@Model?.City" />
+                <input type="hidden" asp-for="ZipCode" id="zipInput" value="@Model?.ZipCode" />
+                <input type="hidden" asp-for="Address" id="addressInput" value="@Model?.Address" />
+                <input type="hidden" asp-for="Latitude" id="latitudeInput" value="@Model?.Latitude" />
+                <input type="hidden" asp-for="Longitude" id="longitudeInput" value="@Model?.Longitude" />
 
                 <input type="hidden" asp-for="UserId" />
 
@@ -98,15 +98,22 @@
 
                     <div id="exactSeatsDiv" style="margin-top:10px; display: @(Model?.SeatsType == "Exact" ? "block" : "none");">
                         <label class="form-label">Počet míst:</label>
-                        <input type="number" name="ExactSeats" class="form-control custom-input" value="@(Model?.ExactSeats?.ToString() ?? "")" placeholder="Zadejte počet míst" min="1" />
-                    </div>
-
-                    <div id="priceDiv" style="margin-top:10px; display: @(Model?.RegistrationType == "Limited" ? "block" : "none");">
-                        <label asp-for="Price" class="form-label">Cena události</label>
-                        <input asp-for="Price" type="number" step="0.01" min="0" class="form-control custom-input" placeholder="Zadejte cenu události" />
-                        <span asp-validation-for="Price" class="text-danger"></span>
+                        <!-- Give the input an ID to reference it easily -->
+                        <input type="number" id="ExactSeatsInput" name="ExactSeats" class="form-control custom-input" value="@(Model?.ExactSeats?.ToString() ?? "")" placeholder="Zadejte počet míst" min="1" />
+                        <span asp-validation-for="ExactSeats" class="text-danger"></span>
+                        <!-- Danger text will be shown here if the new seats count is lower than the registered users -->
+                        <div id="registeredError" class="alert alert-danger" style="margin-top:10px; display:none;"></div>
                     </div>
                 </div>
+
+                <div id="priceDiv" style="margin-top:10px; display: @(Model?.RegistrationType == "Limited" ? "block" : "none");">
+                    <label asp-for="Price" class="form-label">Cena události</label>
+                    <input asp-for="Price" type="number" step="0.01" min="0" class="form-control custom-input" placeholder="Zadejte cenu události" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+
+                <!-- Hidden field that stores the current registered count -->
+                <input type="hidden" id="RegisteredCount" value="@Model?.RegisteredCount" />
 
                 <button type="submit" class="btn bg-primary btn-mar btn-my" id="mg-top-24">Uložit změny</button>
             </form>
@@ -145,6 +152,22 @@
         seatsInfinityRadio.addEventListener("change", toggleSeatFields);
 
         toggleSeatFields();
+
+        // Client-side validation: If new seats value is less than the already registered count, show error and prevent form submission.
+        document.querySelector("form").addEventListener("submit", function(event) {
+            const registeredCount = parseInt(document.getElementById("RegisteredCount").value, 10);
+            const newSeats = parseInt(document.getElementById("ExactSeatsInput").value, 10);
+            const errorDiv = document.getElementById("registeredError");
+
+            // If new seats number is lower than the number of registered users, show error and cancel submission
+            if (!isNaN(registeredCount) && !isNaN(newSeats) && newSeats < registeredCount) {
+                errorDiv.style.display = "block";
+                errorDiv.innerHTML = "Nelze nastavit počet míst na " + newSeats + ", protože již je registrováno " + registeredCount + " účastníků.";
+                event.preventDefault();
+            } else {
+                errorDiv.style.display = "none";
+            }
+        });
     </script>
     <script src="~/js/Validation_create_and_edit.js"></script>
     <script src="~/js/DateTrimmer.js"></script>

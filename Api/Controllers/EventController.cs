@@ -279,6 +279,7 @@ namespace Application.Api.Controllers
                 return View("Edit", model);
             }
 
+            // Update the basic properties of the event.
             existingEvent.Name = model.Name;
             existingEvent.Description = model.Description;
             existingEvent.City = model.City;
@@ -290,26 +291,51 @@ namespace Application.Api.Controllers
             existingEvent.Latitude = model.Latitude;
             existingEvent.Longitude = model.Longitude;
             existingEvent.Price = model.Price;
-
             existingEvent.RegistrationType = model.RegistrationType;
+
+            // Validate and update seat configuration.
             if (model.RegistrationType == "Limited")
             {
-                existingEvent.SeatsType = model.SeatsType;
                 if (model.SeatsType == "Exact")
                 {
+                    // Validate that a number of seats is provided.
+                    if (!model.ExactSeats.HasValue)
+                    {
+                        ModelState.AddModelError("ExactSeats", "Zadejte prosím počet míst.");
+                        return View("Edit", model);
+                    }
+
+                    // Validate that the new exact seats count is not less than the already registered count.
+                    if (model.ExactSeats.Value < existingEvent.RegisteredCount)
+                    {
+                        ModelState.AddModelError("ExactSeats",
+                            $"Nelze nastavit počet míst na {model.ExactSeats.Value}, protože již je registrováno {existingEvent.RegisteredCount} účastníků.");
+                        return View("Edit", model);
+                    }
+
+                    existingEvent.SeatsType = model.SeatsType;
                     existingEvent.ExactSeats = model.ExactSeats;
                 }
                 else if (model.SeatsType == "Infinity")
                 {
+                    // No limit on seats; switch to infinity.
+                    existingEvent.SeatsType = model.SeatsType;
                     existingEvent.ExactSeats = null;
+                }
+                else
+                {
+                    ModelState.AddModelError("SeatsType", "Neplatný typ míst.");
+                    return View("Edit", model);
                 }
             }
             else
             {
+                // For non-limited events, clear any seat configuration.
                 existingEvent.SeatsType = null;
                 existingEvent.ExactSeats = null;
             }
 
+            // Check if an updated image file was provided.
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
                 if (model.ImageFile.Length > 5 * 1024 * 1024)
@@ -329,11 +355,11 @@ namespace Application.Api.Controllers
                 using (var image = await Image.LoadAsync(model.ImageFile.OpenReadStream()))
                 {
                     image.Mutate(x => x.AutoOrient()
-                                        .Resize(new ResizeOptions
-                                        {
-                                            Size = new Size(1036, 584),
-                                            Mode = ResizeMode.Crop
-                                        }));
+                                         .Resize(new ResizeOptions
+                                         {
+                                             Size = new Size(1036, 584),
+                                             Mode = ResizeMode.Crop
+                                         }));
 
                     using (var ms = new MemoryStream())
                     {
@@ -345,7 +371,6 @@ namespace Application.Api.Controllers
             }
 
             context.Entry(existingEvent).State = EntityState.Modified;
-
             try
             {
                 await context.SaveChangesAsync();
