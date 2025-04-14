@@ -87,8 +87,13 @@ namespace Application.Controllers
             }
 
             var service = new SessionService();
-            var session = await service.GetAsync(session_id);
-       
+            var getOptions = new SessionGetOptions
+            {
+                Expand = new List<string> { "customer_details" }
+            };
+
+            Session session = await service.GetAsync(session_id, getOptions);
+
             if (session.PaymentStatus != "paid")
             {
                 return BadRequest("Platba nebyla úspěšná.");
@@ -139,6 +144,7 @@ namespace Application.Controllers
             ViewBag.Email = session.CustomerDetails?.Email ?? "Neznámý email";
             return View();
         }
+
 
         [HttpGet]
         public IActionResult Cancel()
