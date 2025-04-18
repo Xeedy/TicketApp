@@ -162,6 +162,9 @@
                             <input type="hidden" id="ticketCountInput" name="ticketCount" value="1" />
                             <input type="hidden" name="eventId" value="@Model.Id" />
                             <input type="hidden" name="eventName" value="@Model.Name" />
+							<input type="hidden" name="eventStartDate" value="@Model.StartDate.ToString("yyyy-MM-ddTHH:mm:ss")" />
+							<input type="hidden" name="eventEndDate" value="@Model.EndDate.ToString("yyyy-MM-ddTHH:mm:ss")" />
+					        <input type="hidden" name="eventLocation" value="@Model.Address, @Model.City, @Model.ZipCode" />
                             <button type="submit" class="btn-my" style="margin-top: 8px !important; border: none;">
                                 Jít k zaplacení
                             </button>
