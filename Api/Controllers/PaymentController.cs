@@ -6,6 +6,10 @@ using Application.Infastructure.Database;
 using MimeKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
+using System.IO;
+using iText.Kernel.Pdf;
+using iText.Layout;
+using iText.Layout.Element;
 
 namespace Application.Controllers
 {
@@ -41,7 +45,8 @@ namespace Application.Controllers
                 }
             }
 
-            var domain = "https://localhost:7128";
+            //var domain = "https://localhost:7128";
+            var domain = "https://ap8vt-team-lorax.azurewebsites.net";
 
             var options = new SessionCreateOptions
             {
@@ -154,7 +159,6 @@ namespace Application.Controllers
             ViewBag.EventLocation = session.Metadata["eventLocation"];
             ViewBag.Email = session.CustomerDetails?.Email ?? "Neznámý email";
 
-            // Odeslání e-mailu
             var recipientEmail = session.CustomerDetails?.Email;
             if (!string.IsNullOrEmpty(recipientEmail))
             {
@@ -166,7 +170,17 @@ namespace Application.Controllers
                     Místo konání: {ViewBag.EventLocation}.
                     Datum a čas: {ViewBag.EventStartDate} - {ViewBag.EventEndDate}.
                 ";
-                await SendEmailAsync(recipientEmail, subject, messageBody);
+
+                var pdfAttachment = GeneratePdf(
+                    ViewBag.EventName.ToString(),
+                    (int)ViewBag.TicketCount,
+                    decimal.Parse(ViewBag.TicketPrice),
+                    ViewBag.EventLocation.ToString(),
+                    ViewBag.EventStartDate.ToString(),
+                    ViewBag.EventEndDate.ToString()
+                );
+
+                await SendEmailAsync(recipientEmail, subject, messageBody, pdfAttachment, "PotvrzeniObjednavky.pdf");
             }
 
             return View();
@@ -178,7 +192,7 @@ namespace Application.Controllers
             return View();
         }
 
-        private async Task SendEmailAsync(string recipientEmail, string subject, string messageBody)
+        private async Task SendEmailAsync(string recipientEmail, string subject, string messageBody, byte[] pdfAttachment, string pdfFileName)
         {
             var emailSettings = new
             {
@@ -186,7 +200,7 @@ namespace Application.Controllers
                 SmtpServer = "smtp.gmail.com",
                 Port = 587,
                 Username = "loraxquack@gmail.com",
-                Password = "pxdu toxa ikya lbis" // Použijte svůj App Password
+                Password = "pxdu toxa ikya lbis"
             };
 
             var email = new MimeMessage();
@@ -194,11 +208,9 @@ namespace Application.Controllers
             email.To.Add(new MailboxAddress("", recipientEmail));
             email.Subject = subject;
 
-            // Formátování datumu a času
             var formattedStartDate = DateTime.Parse(ViewBag.EventStartDate).ToString("dd.MM.yyyy HH:mm");
             var formattedEndDate = DateTime.Parse(ViewBag.EventEndDate).ToString("dd.MM.yyyy HH:mm");
 
-            // HTML šablona pro e-mail
             var bodyBuilder = new BodyBuilder
             {
                 HtmlBody = $@"
@@ -208,15 +220,16 @@ namespace Application.Controllers
                 <p>Děkujeme za vaši objednávku na akci: <strong>{ViewBag.EventName}</strong>.</p>
                 <ul style='list-style-type: none; padding: 0;'>
                     <li><strong>Počet lístků:</strong> {ViewBag.TicketCount}</li>
-                    <li><strong>Cena za lístek:</strong> {ViewBag.TicketPrice} Kč</li>
                     <li><strong>Cena celkem:</strong> {decimal.Parse(ViewBag.TicketPrice) * (int)ViewBag.TicketCount} Kč</li>
                     <li><strong>Místo konání:</strong> {ViewBag.EventLocation}</li>
                     <li><strong>Datum a čas:</strong> {formattedStartDate} - {formattedEndDate}</li>
                 </ul>
                 <p>Pokud máte jakékoliv dotazy, neváhejte nás kontaktovat.</p>
-                <p>S pozdravem,<br/>Tým Lorax</p>
+                <p>S pozdravem,<br/>Tým Lorax Quack</p>
             </div>"
             };
+
+            bodyBuilder.Attachments.Add(pdfFileName, pdfAttachment, ContentType.Parse("application/pdf"));
             email.Body = bodyBuilder.ToMessageBody();
 
             using var smtp = new MailKit.Net.Smtp.SmtpClient();
@@ -230,6 +243,35 @@ namespace Application.Controllers
             {
                 await smtp.DisconnectAsync(true);
             }
+        }
+
+
+        private byte[] GeneratePdf(string eventName, int ticketCount, decimal ticketPrice, string eventLocation, string eventStartDate, string eventEndDate)
+        {
+            var formattedStartDate = DateTime.Parse(ViewBag.EventStartDate).ToString("dd.MM.yyyy HH:mm");
+            var formattedEndDate = DateTime.Parse(ViewBag.EventEndDate).ToString("dd.MM.yyyy HH:mm");
+
+            using var memoryStream = new MemoryStream();
+            var writer = new PdfWriter(memoryStream);
+            var pdf = new PdfDocument(writer);
+            var document = new Document(pdf);
+
+            var fontPath = Path.Combine("wwwroot", "font", "Arial.ttf");
+            var font = iText.IO.Font.FontProgramFactory.CreateFont(fontPath);
+            var pdfFont = iText.Kernel.Font.PdfFontFactory.CreateFont(font, iText.IO.Font.PdfEncodings.IDENTITY_H);
+
+            document.SetFont(pdfFont);
+
+            document.Add(new Paragraph("Potvrzení objednávky").SetFontSize(18));
+            document.Add(new Paragraph($"Akce: {eventName}"));
+            document.Add(new Paragraph($"Počet lístků: {ticketCount}"));
+            document.Add(new Paragraph($"Cena za lístek: {ticketPrice} Kč"));
+            document.Add(new Paragraph($"Celková cena: {ticketCount * ticketPrice} Kč"));
+            document.Add(new Paragraph($"Místo konání: {eventLocation}"));
+            document.Add(new Paragraph($"Datum a čas: {formattedStartDate} - {formattedEndDate}"));
+
+            document.Close();
+            return memoryStream.ToArray();
         }
     }
 }
