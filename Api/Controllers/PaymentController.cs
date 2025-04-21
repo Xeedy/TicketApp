@@ -248,9 +248,8 @@ namespace Application.Controllers
 
         private byte[] GeneratePdf(string eventName, int ticketCount, decimal ticketPrice, string eventLocation, string eventStartDate, string eventEndDate)
         {
-            var formattedStartDate = DateTime.Parse(eventStartDate).ToString("dd.MM.yyyy HH:mm");
-            var formattedEndDate = DateTime.Parse(eventEndDate).ToString("dd.MM.yyyy HH:mm");
-            var issueDate = DateTime.Now.ToString("dd.MM.yyyy HH:mm");
+            var formattedStartDate = DateTime.Parse(ViewBag.EventStartDate).ToString("dd.MM.yyyy HH:mm");
+            var formattedEndDate = DateTime.Parse(ViewBag.EventEndDate).ToString("dd.MM.yyyy HH:mm");
 
             using var memoryStream = new MemoryStream();
             var writer = new PdfWriter(memoryStream);
@@ -261,71 +260,18 @@ namespace Application.Controllers
             var font = iText.IO.Font.FontProgramFactory.CreateFont(fontPath);
             var pdfFont = iText.Kernel.Font.PdfFontFactory.CreateFont(font, iText.IO.Font.PdfEncodings.IDENTITY_H);
 
-            var boldFont = iText.Kernel.Font.PdfFontFactory.CreateFont(iText.IO.Font.Constants.StandardFonts.HELVETICA_BOLD);
-
             document.SetFont(pdfFont);
 
-            var title = new Paragraph("Daňový doklad - toto není vstupenka")
-                .SetFont(boldFont)
-                .SetFontSize(16)
-                .SetTextAlignment(iText.Layout.Properties.TextAlignment.CENTER)
-                .SetMarginBottom(20);
-            document.Add(title);
-
-            var orderInfo = new Paragraph($"Objednávka #33333333\nVystaveno: {issueDate}\nZaplaceno: {issueDate}")
-                .SetFontSize(12)
-                .SetTextAlignment(iText.Layout.Properties.TextAlignment.LEFT)
-                .SetMarginBottom(20);
-            document.Add(orderInfo);
-
-            var separator = new LineSeparator(new iText.Kernel.Pdf.Canvas.Draw.SolidLine())
-                .SetMarginBottom(20);
-            document.Add(separator);
-
-            var supplierInfo = new Paragraph("Dodavatel\nLorax Production spol. s r.o.\nZlín 1163/5, 110 00 Zlín \nIČO: 12345678, DIČ: CZ12345678")
-                .SetFontSize(10)
-                .SetTextAlignment(iText.Layout.Properties.TextAlignment.LEFT)
-                .SetMarginBottom(10);
-            document.Add(supplierInfo);
-
-            separator = new LineSeparator(new iText.Kernel.Pdf.Canvas.Draw.SolidLine())
-                .SetMarginBottom(20);
-            document.Add(separator);
-
-            var gooutInfo = new Paragraph("Dodavatel\nLorax, s.r.o.\nTřída Tomáše Bati 28, 120 00 Zlín\nIČO: 87654321, DIČ: CZ87654321")
-                .SetFontSize(10)
-                .SetTextAlignment(iText.Layout.Properties.TextAlignment.LEFT)
-                .SetMarginBottom(20);
-            document.Add(gooutInfo);
-
-            separator = new LineSeparator(new iText.Kernel.Pdf.Canvas.Draw.SolidLine())
-                .SetMarginBottom(20);
-            document.Add(separator);
-
-            var eventDetails = new Paragraph($"Akce: {eventName}\nDatum: {formattedStartDate} - {formattedEndDate}\nMísto: {eventLocation}\nPočet lístků: {ticketCount}\nCena za lístek: {ticketPrice} Kč\nCelková cena: {ticketCount * ticketPrice} Kč")
-                .SetFontSize(12)
-                .SetTextAlignment(iText.Layout.Properties.TextAlignment.LEFT)
-                .SetMarginBottom(20);
-            document.Add(eventDetails);
-
-            document.Add(new LineSeparator(new iText.Kernel.Pdf.Canvas.Draw.SolidLine()).SetMarginTop(20).SetMarginBottom(20));
-
-            var totalPrice = new Paragraph($"Servisní poplatek: 0 Kč\nCelkem: {ticketCount * ticketPrice} Kč")
-                .SetFontSize(14)
-                .SetTextAlignment(iText.Layout.Properties.TextAlignment.RIGHT)
-                .SetMarginBottom(20);
-            document.Add(totalPrice);
-
-            var footer = new Paragraph("Děkujeme za Váš nákup na Lorax")
-                .SetFontSize(12)
-                .SetTextAlignment(iText.Layout.Properties.TextAlignment.CENTER)
-                .SetMarginTop(20);
-            document.Add(footer);
+            document.Add(new Paragraph("Potvrzení objednávky").SetFontSize(18));
+            document.Add(new Paragraph($"Akce: {eventName}"));
+            document.Add(new Paragraph($"Počet lístků: {ticketCount}"));
+            document.Add(new Paragraph($"Cena za lístek: {ticketPrice} Kč"));
+            document.Add(new Paragraph($"Celková cena: {ticketCount * ticketPrice} Kč"));
+            document.Add(new Paragraph($"Místo konání: {eventLocation}"));
+            document.Add(new Paragraph($"Datum a čas: {formattedStartDate} - {formattedEndDate}"));
 
             document.Close();
             return memoryStream.ToArray();
         }
-
-
     }
 }
