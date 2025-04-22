@@ -141,6 +141,11 @@ namespace Application.Api.Controllers
                 return NotFound("Uživatel nenalezen");
             }
 
+            if (model.Price.HasValue)
+            {
+                model.Price = Math.Round(model.Price.Value * 1.015m, 2);
+            }
+
             var entity = new Event
             {
                 Id = Guid.NewGuid(),
@@ -236,7 +241,7 @@ namespace Application.Api.Controllers
                 ExactSeats = existingEvent.ExactSeats,
                 Latitude = existingEvent.Latitude,
                 Longitude = existingEvent.Longitude,
-                Price = existingEvent.Price,
+                Price = existingEvent.Price.HasValue ? Math.Round(existingEvent.Price.Value / 1.015m, 2) : null,
             };
 
             return View("Edit", model);
@@ -277,6 +282,11 @@ namespace Application.Api.Controllers
             {
                 ModelState.AddModelError("EndDate", "Datum ukončení nesmí být před datem zahájení.");
                 return View("Edit", model);
+            }
+
+            if (model.Price.HasValue)
+            {
+                model.Price = Math.Round(model.Price.Value * 1.015m, 2);
             }
 
             // Update the basic properties of the event.

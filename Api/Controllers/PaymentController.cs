@@ -24,7 +24,7 @@ namespace Application.Controllers
         }
 
         [HttpPost]
-        public IActionResult CreateCheckoutSession(decimal ticketPrice, int ticketCount, Guid eventId, string eventName, string eventStartDate, string eventEndDate, string eventLocation)
+        public IActionResult CreateCheckoutSession(decimal ticketPrice, int ticketCount, Guid eventId, string eventName, string eventStartDate, string eventEndDate, string eventLocation, decimal serviceFee)
         {
             if (ticketCount < 1)
             {
@@ -48,25 +48,41 @@ namespace Application.Controllers
             //var domain = "https://localhost:7128";
             var domain = "https://ap8vt-team-lorax.azurewebsites.net";
 
+            serviceFee = 26.5m;
+            var finalTicketPrice = ticketPrice + serviceFee;
+
             var options = new SessionCreateOptions
             {
                 PaymentMethodTypes = new List<string> { "card" },
                 LineItems = new List<SessionLineItemOptions>
+    {
+        new SessionLineItemOptions
+        {
+            PriceData = new SessionLineItemPriceDataOptions
+            {
+                UnitAmountDecimal = ticketPrice * 100,
+                Currency = "czk",
+                ProductData = new SessionLineItemPriceDataProductDataOptions
                 {
-                    new SessionLineItemOptions
-                    {
-                        PriceData = new SessionLineItemPriceDataOptions
-                        {
-                            UnitAmountDecimal = ticketPrice * 100,
-                            Currency = "czk",
-                            ProductData = new SessionLineItemPriceDataProductDataOptions
-                            {
-                                Name = eventName
-                            }
-                        },
-                        Quantity = ticketCount,
-                    }
-                },
+                    Name = eventName
+                }
+            },
+            Quantity = ticketCount,
+        },
+        new SessionLineItemOptions
+        {
+            PriceData = new SessionLineItemPriceDataOptions
+            {
+                UnitAmountDecimal = serviceFee * 100,
+                Currency = "czk",
+                ProductData = new SessionLineItemPriceDataProductDataOptions
+                {
+                    Name = "Poplatek za zpracování transakce"
+                }
+            },
+            Quantity = 1,
+        },
+    },
                 Mode = "payment",
                 SuccessUrl = domain + Url.Action("Success", "Checkout") + "?session_id={CHECKOUT_SESSION_ID}",
                 CancelUrl = domain + Url.Action("Cancel", "Checkout"),
@@ -78,7 +94,8 @@ namespace Application.Controllers
                     { "eventName", eventName },
                     { "eventStartDate", eventStartDate },
                     { "eventEndDate", eventEndDate },
-                    { "eventLocation", eventLocation }
+                    { "eventLocation", eventLocation },
+                    { "serviceFee", serviceFee.ToString() }
                 }
             };
 
@@ -158,6 +175,7 @@ namespace Application.Controllers
             ViewBag.EventEndDate = session.Metadata["eventEndDate"];
             ViewBag.EventLocation = session.Metadata["eventLocation"];
             ViewBag.Email = session.CustomerDetails?.Email ?? "Neznámý email";
+            ViewBag.ServiceFee = session.Metadata["serviceFee"];
 
             var recipientEmail = session.CustomerDetails?.Email;
             if (!string.IsNullOrEmpty(recipientEmail))
@@ -177,7 +195,8 @@ namespace Application.Controllers
                     decimal.Parse(ViewBag.TicketPrice),
                     ViewBag.EventLocation.ToString(),
                     ViewBag.EventStartDate.ToString(),
-                    ViewBag.EventEndDate.ToString()
+                    ViewBag.EventEndDate.ToString(),
+                    ViewBag.ServiceFee
                 );
 
                 await SendEmailAsync(recipientEmail, subject, messageBody, pdfAttachment, "PotvrzeniObjednavky.pdf");
@@ -220,7 +239,7 @@ namespace Application.Controllers
                 <p>Děkujeme za vaši objednávku na akci: <strong>{ViewBag.EventName}</strong>.</p>
                 <ul style='list-style-type: none; padding: 0;'>
                     <li><strong>Počet lístků:</strong> {ViewBag.TicketCount}</li>
-                    <li><strong>Cena celkem:</strong> {decimal.Parse(ViewBag.TicketPrice) * (int)ViewBag.TicketCount} Kč</li>
+                    <li><strong>Cena celkem:</strong> {(decimal.Parse(ViewBag.TicketPrice) * (int)ViewBag.TicketCount) + decimal.Parse(ViewBag.ServiceFee)} Kč</li>
                     <li><strong>Místo konání:</strong> {ViewBag.EventLocation}</li>
                     <li><strong>Datum a čas:</strong> {formattedStartDate} - {formattedEndDate}</li>
                 </ul>
@@ -246,7 +265,7 @@ namespace Application.Controllers
         }
 
 
-        private byte[] GeneratePdf(string eventName, int ticketCount, decimal ticketPrice, string eventLocation, string eventStartDate, string eventEndDate)
+        private byte[] GeneratePdf(string eventName, int ticketCount, decimal ticketPrice, string eventLocation, string eventStartDate, string eventEndDate, string serviceFee)
         {
             var formattedStartDate = DateTime.Parse(eventStartDate).ToString("dd.MM.yyyy HH:mm");
             var formattedEndDate = DateTime.Parse(eventEndDate).ToString("dd.MM.yyyy HH:mm");
@@ -266,7 +285,6 @@ namespace Application.Controllers
             document.SetFont(pdfFont);
 
             var title = new Paragraph("Daňový doklad - toto není vstupenka")
-                .SetFont(boldFont)
                 .SetFontSize(16)
                 .SetTextAlignment(iText.Layout.Properties.TextAlignment.CENTER)
                 .SetMarginBottom(20);
@@ -302,7 +320,7 @@ namespace Application.Controllers
                 .SetMarginBottom(20);
             document.Add(separator);
 
-            var eventDetails = new Paragraph($"Akce: {eventName}\nDatum: {formattedStartDate} - {formattedEndDate}\nMísto: {eventLocation}\nPočet lístků: {ticketCount}\nCena za lístek: {ticketPrice} Kč\nCelková cena: {ticketCount * ticketPrice} Kč")
+            var eventDetails = new Paragraph($"Akce: {eventName}\nDatum: {formattedStartDate} - {formattedEndDate}\nMísto: {eventLocation}\nPočet lístků: {ticketCount}\nCena za lístek: {ticketPrice} Kč\nCelková cena za lístky: {ticketCount * ticketPrice} Kč")
                 .SetFontSize(12)
                 .SetTextAlignment(iText.Layout.Properties.TextAlignment.LEFT)
                 .SetMarginBottom(20);
@@ -310,7 +328,7 @@ namespace Application.Controllers
 
             document.Add(new LineSeparator(new iText.Kernel.Pdf.Canvas.Draw.SolidLine()).SetMarginTop(20).SetMarginBottom(20));
 
-            var totalPrice = new Paragraph($"Servisní poplatek: 0 Kč\nCelkem: {ticketCount * ticketPrice} Kč")
+            var totalPrice = new Paragraph($"Servisní poplatek: {serviceFee} Kč\nCelkem: {(ticketCount * ticketPrice) + decimal.Parse(serviceFee)} Kč")
                 .SetFontSize(14)
                 .SetTextAlignment(iText.Layout.Properties.TextAlignment.RIGHT)
                 .SetMarginBottom(20);

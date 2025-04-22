@@ -103,14 +103,19 @@
                         <span asp-validation-for="ExactSeats" class="text-danger"></span>
                         <!-- Danger text will be shown here if the new seats count is lower than the registered users -->
                         <div id="registeredError" class="alert alert-danger" style="margin-top:10px; display:none;"></div>
-                    </div>
-                </div>
-
-                <div id="priceDiv" style="margin-top:10px; display: @(Model?.RegistrationType == "Limited" ? "block" : "none");">
+                    </div>   
+                    <div id="priceDiv" style="margin-top:10px; display: @(Model?.RegistrationType == "Limited" ? "block" : "none");">
                     <label asp-for="Price" class="form-label">Cena události</label>
                     <input asp-for="Price" type="number" step="0.01" min="0" class="form-control custom-input" placeholder="Zadejte cenu události" />
                     <span asp-validation-for="Price" class="text-danger"></span>
                 </div>
+
+                    <div>
+                        <label style="font-size: 12px; color: grey; margin-top: 4px;">* Do ceny, kterou vyplňujete, bude zahrnut poplatek platební brány Stripe ve výši 6,5 Kč a 1,5 % z transakce.</label>
+                    </div>     
+                </div>
+
+                
 
                 <!-- Hidden field that stores the current registered count -->
                 <input type="hidden" id="RegisteredCount" value="@Model?.RegisteredCount" />
