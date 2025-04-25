@@ -28,11 +28,15 @@
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                         <li class="nav-item m-0" style="margin-right: 16px !important;">
+                            <a class="navbar-btn" asp-controller="Ticket" asp-action="Index">
+                                Moje lístky
+                            </a>
+                        </li>
+                        <li class="nav-item m-0" style="margin-right: 16px !important;">
                             <a class="navbar-btn" asp-controller="Event" asp-action="Index">
                                 Moje události
                             </a>
-
-                        </li>
+                        </li>                      
                     }
                     <!--
                     <li class="nav-item m-0">

@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Vaše lístky";
+
+    var sampledata = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+}
+
+<div class="header">
+    <h1 class="m-0">@ViewData["Title"]</h1>
+</div>
+<div>
+    <div class="row">
+        @foreach (var item in sampledata)
+        {
+            <div class="col-12 col-sm-6 col-md-4 mb-4">
+                <div class="card p-3">
+                    <div class="card-qr pt-3 pb-3 flex-grow-1 d-flex justify-content-center align-items-center">
+                        <div id="qrcode-@item" class="qr-wrapper"></div>
+                    </div>
+
+                    <div class="pt-2">
+                        <div class="title-description-container">
+                            <div class="header-card">
+                                <span class="event-title">Bro please</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="event-footer">
+                                <p class="event-details mb-0">
+                                    dasdasdasdsa · 12.12.2025 od 22:30
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+
+
+@section Styles {
+    <style>
+        .qr-wrapper img {
+            width: 75%;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .card-qr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+    </style>
+    <link href="~/css/Event.css" rel="stylesheet" />
+    }
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        @foreach (var item in sampledata)
+        {
+            <text>
+                            new QRCode(document.getElementById("qrcode-@item"), {
+                                text: "https://mojelistky.cz/ticket/@item",
+                                width: 256,
+                        height: 256
+                            });
+            </text>
+        }
+        });
+    </script>
+    }
