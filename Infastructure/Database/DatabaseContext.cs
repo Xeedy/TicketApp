@@ -11,6 +11,7 @@ namespace Application.Infastructure.Database
         public DbSet<Event> Events => Set<Event>();
         public DbSet<Comment> Comments => Set<Comment>();
         public DbSet<Registration> Registrations => Set<Registration>();
+        public DbSet<Ticket> Tickets { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -145,6 +145,31 @@ namespace Application.Infastructure.Database.Migrations
                     b.ToTable("Registrations");
                 });
 
+            modelBuilder.Entity("Application.Infastructure.Database.Models.Ticket", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsRedeemed")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("IssuedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("RedeemedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("RegistrationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RegistrationId");
+
+                    b.ToTable("Tickets");
+                });
+
             modelBuilder.Entity("UserDo", b =>
                 {
                     b.Property<Guid>("Id")
@@ -218,6 +243,22 @@ namespace Application.Infastructure.Database.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Application.Infastructure.Database.Models.Ticket", b =>
+                {
+                    b.HasOne("Application.Infastructure.Database.Models.Registration", "Registration")
+                        .WithMany("Tickets")
+                        .HasForeignKey("RegistrationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Registration");
+                });
+
+            modelBuilder.Entity("Application.Infastructure.Database.Models.Registration", b =>
+                {
+                    b.Navigation("Tickets");
                 });
 #pragma warning restore 612, 618
         }
