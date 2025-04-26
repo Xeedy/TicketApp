@@ -384,10 +384,6 @@ h2.section-title {
     flex-wrap: wrap;
 }
 
-.col-md-4 {
-    display: flex;
-    justify-content: stretch;
-}
 
 /* Responzivní dotazy */
 @media (min-width: 768px) and (max-width: 992px) {
