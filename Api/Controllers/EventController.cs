@@ -289,7 +289,6 @@ namespace Application.Api.Controllers
                 model.Price = Math.Round(model.Price.Value * 1.015m, 2);
             }
 
-            // Update the basic properties of the event.
             existingEvent.Name = model.Name;
             existingEvent.Description = model.Description;
             existingEvent.City = model.City;
@@ -303,19 +302,16 @@ namespace Application.Api.Controllers
             existingEvent.Price = model.Price;
             existingEvent.RegistrationType = model.RegistrationType;
 
-            // Validate and update seat configuration.
             if (model.RegistrationType == "Limited")
             {
                 if (model.SeatsType == "Exact")
                 {
-                    // Validate that a number of seats is provided.
                     if (!model.ExactSeats.HasValue)
                     {
                         ModelState.AddModelError("ExactSeats", "Zadejte prosím počet míst.");
                         return View("Edit", model);
                     }
 
-                    // Validate that the new exact seats count is not less than the already registered count.
                     if (model.ExactSeats.Value < existingEvent.RegisteredCount)
                     {
                         ModelState.AddModelError("ExactSeats",
@@ -328,7 +324,6 @@ namespace Application.Api.Controllers
                 }
                 else if (model.SeatsType == "Infinity")
                 {
-                    // No limit on seats; switch to infinity.
                     existingEvent.SeatsType = model.SeatsType;
                     existingEvent.ExactSeats = null;
                 }
@@ -340,12 +335,10 @@ namespace Application.Api.Controllers
             }
             else
             {
-                // For non-limited events, clear any seat configuration.
                 existingEvent.SeatsType = null;
                 existingEvent.ExactSeats = null;
             }
 
-            // Check if an updated image file was provided.
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
                 if (model.ImageFile.Length > 5 * 1024 * 1024)
@@ -498,7 +491,6 @@ namespace Application.Api.Controllers
 
             return View("Details", model);
         }
-
 
         #endregion
 

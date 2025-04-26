@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Chyba uplatnění vstupenky";
+}
+<h2>Chyba uplatnění vstupenky</h2>
+<p>Nastala chyba při uplatnění vstupenky:</p>
+@if (ViewBag.Errors != null)
+{
+    <ul>
+        @foreach (var err in (List<string>)ViewBag.Errors)
+        {
+            <li>@err</li>
+        }
+    </ul>
+}
+else
+{
+    <p>Došlo k neočekávané chybě.</p>
+}

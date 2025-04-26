@@ -9,6 +9,15 @@ using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.ConfigureKestrel(opts =>
+{
+    opts.ListenAnyIP(5000);
+    opts.ListenAnyIP(7128, l => l.UseHttps());
+});
+
+builder.WebHost
+    .UseUrls("https://0.0.0.0:7128", "http://0.0.0.0:5000");
+
 builder.Services.AddControllersWithViews();
 
 // Logging.
@@ -58,6 +67,7 @@ using (var scope = app.Services.CreateScope())
 
 if (!app.Environment.IsDevelopment())
 {
+    app.UseDeveloperExceptionPage();
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
@@ -69,7 +79,7 @@ var supportedCultures = new[]
 
 var localizationOptions = new RequestLocalizationOptions
 {
-    DefaultRequestCulture = new RequestCulture("en-US"), // or "cs-CZ" if that is your primary audience
+    DefaultRequestCulture = new RequestCulture("en-US"),
     SupportedCultures = supportedCultures,
     SupportedUICultures = supportedCultures
 };
