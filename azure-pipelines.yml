@@ -1,17 +1,30 @@
-trigger:
-  - main
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+ trigger:
+ - main
     
-pool:
-  vmImage: ubuntu-latest
+ pool:
+   vmImage: ubuntu-latest
     
-steps:
+ steps:
   - task: UseDotNet@2
     displayName: Use Dotnet 9
     inputs:
       version: "9.0.x"
-    
+
   - script: dotnet clean
     displayName: "dotnet clean"
-    
-  - script: dotnet publish -p:PublishProfile=PublishProfile -p:Password=$(PASSWORD)
+
+  - script: dotnet publish -o $(Build.ArtifactStagingDirectory)
     displayName: "dotnet publish"
+
+  - task: PublishBuildArtifacts@1
+    displayName: "Publish Artifact: drop"
+    inputs:
+      PathtoPublish: "$(Build.ArtifactStagingDirectory)"
+      ArtifactName: "application"
+
+
