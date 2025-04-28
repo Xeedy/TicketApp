@@ -11,5 +11,10 @@
         public DateTime? RedeemedAt { get; set; }
 
         public DateTime IssuedAt { get; set; } = DateTime.UtcNow;
+
+        // ← NEW: store the Base64‐encoded signed token
+        public string Token { get; set; } = null!;
+
+        public string QrCodeBase64 { get; set; } = null!;
     }
 }

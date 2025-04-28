@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Application.Logging;
 using System.Drawing.Imaging;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Api.Controllers;
 
@@ -313,6 +314,41 @@ public class AccountController(DatabaseContext databaseContext, ILogger<AccountC
         Log.UserLoggedOutSuccessfully(logger, userId);
         return RedirectToAction("Index", "Home");
     }
+
+    #endregion
+
+    #region MyTickets
+
+    [Authorize]
+    public async Task<IActionResult> MyTickets()
+    {
+        var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!Guid.TryParse(userIdStr, out var userId))
+            return Challenge();
+
+        var tickets = await databaseContext.Tickets
+            .Include(t => t.Registration)
+              .ThenInclude(r => r.Event)
+            .Where(t => t.Registration.UserId == userId)
+            .Select(t => new TicketViewModel
+            {
+                Id = t.Id,
+                EventName = t.Registration.Event.Name,
+                EventDate = t.Registration.Event.StartDate,
+                IsRedeemed = t.IsRedeemed,
+                RedeemUrl = Url.Action(
+                    "Redeem",
+                    "Ticket",
+                    new { token = t.Token },
+                    Request.Scheme,
+                    Request.Host.ToString()
+                )!
+            })
+            .ToListAsync();
+
+        return View(tickets);
+    }
+
 
     #endregion
 }

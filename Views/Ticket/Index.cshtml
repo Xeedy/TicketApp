@@ -1,50 +1,140 @@
-﻿@{
+﻿@model List<TicketViewModel>
+@{
     ViewData["Title"] = "Vaše lístky";
 
-    var sampledata = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+    var sortedTickets = Model.OrderByDescending(t => t.EventDate).ToList();
+
+    var pendingTickets = sortedTickets.Where(t => t.Status == "Pending").ToList();
+    var redeemedTickets = sortedTickets.Where(t => t.Status == "Redeemed").ToList();
+    var expiredTickets = sortedTickets.Where(t => t.Status != "Pending" && t.Status != "Redeemed").ToList();
 }
 
 <div class="header">
     <h1 class="m-0">@ViewData["Title"]</h1>
 </div>
-<div>
+
+@if (!Model.Any())
+{
+    <p>Nemáte žádné dostupné lístky.</p>
+}
+else
+{
+    <h2>Nepřečtené</h2>
     <div class="row">
-        @foreach (var item in sampledata)
+        @foreach (var ticket in pendingTickets)
         {
             <div class="col-12 col-sm-6 col-md-4 mb-4">
                 <div class="card p-3">
-                    <div class="card-qr pt-3 pb-3 flex-grow-1 d-flex justify-content-center align-items-center">
-                        <div id="qrcode-@item" class="qr-wrapper"></div>
+                    <div class="card-qr pt-3 pb-3 d-flex justify-content-center">
+                        <img src="data:image/png;base64,@ticket.QrCodeBase64"
+                             alt="QR for @ticket.EventName"
+                             class="qr-wrapper" />
                     </div>
-
                     <div class="pt-2">
-                        <div class="title-description-container">
-                            <div class="header-card">
-                                <span class="event-title">Bro please</span>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="event-footer">
-                                <p class="event-details mb-0">
-                                    dasdasdasdsa · 12.12.2025 od 22:30
-                                </p>
-                            </div>
-                        </div>
+                        <h5 class="event-title">@ticket.EventName</h5>
+                        <p class="event-details mb-1">
+                            Date: @ticket.EventDate.ToString("dd.MM.yyyy HH:mm")
+                        </p>
+                        <p>
+                            Status:
+                            @if (ticket.Status == "Pending")
+                            {
+                                <span class="badge bg-warning" style="color: black;">QR kód zatím nebyl uplatněn</span>
+                            }
+                            else if (ticket.Status == "Redeemed")
+                            {
+                                <span class="badge bg-success" style="color: black;">QR kód již byl uplatněn</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger" style="color: white;">Akce již byla ukončena</span>
+                            }
+                        </p>
                     </div>
                 </div>
             </div>
         }
     </div>
-</div>
 
+    <h2 class="mt-5">Přečtené</h2>
+    <div class="row">
+        @foreach (var ticket in redeemedTickets)
+        {
+            <div class="col-12 col-sm-6 col-md-4 mb-4">
+                <div class="card p-3">
+                    <div class="card-qr pt-3 pb-3 d-flex justify-content-center">
+                        <img src="data:image/png;base64,@ticket.QrCodeBase64"
+                             alt="QR for @ticket.EventName"
+                             class="qr-wrapper" />
+                    </div>
+                    <div class="pt-2">
+                        <h5 class="event-title">@ticket.EventName</h5>
+                        <p class="event-details mb-1">
+                            Date: @ticket.EventDate.ToString("dd.MM.yyyy HH:mm")
+                        </p>
+                        <p>
+                            Status:
+                            @if (ticket.Status == "Pending")
+                            {
+                                <span class="badge bg-warning" style="color: black;">QR kód zatím nebyl uplatněn</span>
+                            }
+                            else if (ticket.Status == "Redeemed")
+                            {
+                                <span class="badge bg-success" style="color: black;">QR kód již byl uplatněn</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger" style="color: white;">Akce již byla ukončena</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
 
-
+    <h2 class="mt-5">Ukončené akce</h2>
+    <div class="row">
+        @foreach (var ticket in expiredTickets)
+        {
+            <div class="col-12 col-sm-6 col-md-4 mb-4">
+                <div class="card p-3">
+                    <div class="card-qr pt-3 pb-3 d-flex justify-content-center">
+                        <img src="data:image/png;base64,@ticket.QrCodeBase64"
+                             alt="QR for @ticket.EventName"
+                             class="qr-wrapper" />
+                    </div>
+                    <div class="pt-2">
+                        <h5 class="event-title">@ticket.EventName</h5>
+                        <p class="event-details mb-1">
+                            Date: @ticket.EventDate.ToString("dd.MM.yyyy HH:mm")
+                        </p>
+                        <p>
+                            Status:
+                            @if (ticket.Status == "Pending")
+                            {
+                                <span class="badge bg-warning" style="color: black;">QR kód zatím nebyl uplatněn</span>
+                            }
+                            else if (ticket.Status == "Redeemed")
+                            {
+                                <span class="badge bg-success" style="color: black;">QR kód již byl uplatněn</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger" style="color: white;">Akce již byla ukončena</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
 
 @section Styles {
     <style>
-        .qr-wrapper img {
+        .qr-wrapper {
             width: 75%;
-            height: auto;
             margin: 0 auto;
             display: block;
         }
@@ -54,22 +144,6 @@
         }
     </style>
     <link href="~/css/Event.css" rel="stylesheet" />
-    }
+}
 
-@section Scripts {
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-        @foreach (var item in sampledata)
-        {
-            <text>
-                            new QRCode(document.getElementById("qrcode-@item"), {
-                                text: "https://mojelistky.cz/ticket/@item",
-                                width: 256,
-                        height: 256
-                            });
-            </text>
-        }
-        });
-    </script>
-    }
+@section Scripts { }
