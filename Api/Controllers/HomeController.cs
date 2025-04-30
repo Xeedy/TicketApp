@@ -7,6 +7,8 @@ namespace Application.Api.Controllers;
 
 public class HomeController(DatabaseContext context, ILogger<HomeController> logger) : Controller
 {
+    #region Index
+
     [HttpGet("")]
     [HttpGet("index")]
     public IActionResult Index(string? searchQuery)
@@ -50,4 +52,6 @@ public class HomeController(DatabaseContext context, ILogger<HomeController> log
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error() =>
         View("Error");
+
+    #endregion
 }

@@ -31,6 +31,8 @@ namespace Application.Controllers
             _hmacKey = Encoding.UTF8.GetBytes(key);
         }
 
+        #region Index
+
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -50,7 +52,7 @@ namespace Application.Controllers
                 {
                     Id = t.Id,
                     EventName = t.Registration.Event.Name,
-                    EventDate = t.Registration.Event.EndDate, // or StartDate if you prefer
+                    EventDate = t.Registration.Event.EndDate,
                     IsRedeemed = t.IsRedeemed,
                     RedeemUrl = Url.Action(
                                       "Redeem", "Ticket",
@@ -58,7 +60,7 @@ namespace Application.Controllers
                                       Request.Scheme,
                                       Request.Host.ToString())!,
                     QrCodeBase64 = t.QrCodeBase64,
-                    // Compute status:
+
                     Status = t.IsRedeemed
                         ? "Redeemed"
                         : t.Registration.Event.EndDate < now
@@ -70,15 +72,16 @@ namespace Application.Controllers
             return View("Index", tickets);
         }
 
+        #endregion
+
+        #region Redeem
 
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Redeem(string token)
         {
-            // Build a redirect back here after login
             var returnUrl = Url.Action("Redeem", "Ticket", new { token })!;
 
-            // If not logged in, force challenge to login
             if (!User.Identity?.IsAuthenticated ?? true)
             {
                 _logger.LogWarning("Unauthenticated; issuing Challenge to login");
@@ -89,7 +92,6 @@ namespace Application.Controllers
 
             var errors = new List<string>();
 
-            // 1) Basic token presence check
             if (string.IsNullOrWhiteSpace(token))
             {
                 _logger.LogWarning("Token is empty");
@@ -98,7 +100,6 @@ namespace Application.Controllers
                 return View("Error");
             }
 
-            // 2) Decode Base64 + UTF8
             string signedJson;
             try
             {
@@ -113,7 +114,6 @@ namespace Application.Controllers
                 return View("Error");
             }
 
-            // 3) Deserialize and verify HMAC
             var template = new { t = Guid.Empty, e = Guid.Empty, i = 0L, s = "" };
             var signed = JsonConvert.DeserializeAnonymousType(signedJson, template);
             if (signed == null)
@@ -137,7 +137,6 @@ namespace Application.Controllers
                 return View("Error");
             }
 
-            // 4) Load ticket + registration + event
             var ticket = await _db.Tickets
                 .Include(t => t.Registration)
                    .ThenInclude(r => r.Event)
@@ -153,16 +152,14 @@ namespace Application.Controllers
 
             var evt = ticket.Registration.Event;
 
-            // 5) Expired check
             if (evt.EndDate < DateTime.UtcNow)
             {
                 _logger.LogWarning("Ticket {ticket} expired (event ended on {end})", ticket.Id, evt.EndDate);
                 errors.Add("Platnost lístku vypršela – akce již proběhla.");
                 ViewBag.Errors = errors;
-                return View("Expired");   // you’ll need a Views/Ticket/Expired.cshtml
+                return View("Expired");
             }
 
-            // 6) Owner check
             var userIdStr = User.FindFirst("Id")?.Value;
             if (!Guid.TryParse(userIdStr, out var currentUserId))
             {
@@ -180,13 +177,11 @@ namespace Application.Controllers
                 return View("Error");
             }
 
-            // 7) Already redeemed?
             if (ticket.IsRedeemed)
             {
                 return View("AlreadyRedeemed");
             }
 
-            // 8) Redeem it
             ticket.IsRedeemed = true;
             ticket.RedeemedAt = DateTime.UtcNow;
             await _db.SaveChangesAsync();
@@ -194,6 +189,8 @@ namespace Application.Controllers
             _logger.LogInformation("Ticket {ticket} redeemed by user {user}", ticket.Id, currentUserId);
             return View("RedeemSuccess");
         }
+
+        #endregion
 
     }
 }

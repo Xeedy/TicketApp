@@ -7,7 +7,6 @@ using Application.Logging;
 using Application.Api.Models;
 using System.Security.Claims;
 using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Webp;
 using SixLabors.ImageSharp.Processing;
 
 namespace Application.Api.Controllers

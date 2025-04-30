@@ -13,6 +13,8 @@ public class MapyController : ControllerBase
         _httpClient = new HttpClient();
     }
 
+    #region Suggest
+
     [HttpGet("suggest")]
     public async Task<IActionResult> Suggest([FromQuery] string query)
     {
@@ -23,6 +25,10 @@ public class MapyController : ControllerBase
         return Content(content, "application/json");
     }
 
+    #endregion
+
+    #region Geocode
+
     [HttpGet("geocode")]
     public async Task<IActionResult> Geocode([FromQuery] string address)
     {
@@ -32,4 +38,6 @@ public class MapyController : ControllerBase
         var content = await response.Content.ReadAsStringAsync();
         return Content(content, "application/json");
     }
+
+    #endregion
 }
