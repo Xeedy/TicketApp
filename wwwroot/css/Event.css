@@ -820,8 +820,42 @@ h2.section-title {
     text-decoration: underline;
 }
 
+.event-footer-dashboard{
+    border-radius: 4px;
+    background-color: var(--primary-color);
+    padding: 4px 8px;
+}
+
+.event-footer-dashboard:hover {
+    background-color: var(--hover-color);
+}
+
 .event-ed{
     display: flex;
+    justify-content: center;
+    align-items: center
+}
+
+.find-ico{
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0px;
+    transition: background 0.2s ease-in-out;
+    margin: 8px 12px;
+    padding-top: 1px;
+    border-radius: 4px;
+    background-color: var(--primary-color);
+    padding: 8px 8px;
+    color: black;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.find-ico:hover {
+    background-color: var(--hover-color);
 }
 
 .event-tags-main {

@@ -103,6 +103,35 @@
                         <div>
                             <label style="font-size: 12px; color: grey; margin-top: 4px;">* Do ceny, kterou vyplňujete, bude zahrnut poplatek platební brány Stripe ve výši 6,5 Kč a 1,5 % z transakce.</label>
                         </div>
+
+                        <!-- tady if neni ulozeno v db uz-->
+                        <div id="ico" style="margin-top:10px; display: flex; align-items: flex-end;">
+                            <div style="flex:1;">
+                                <label for="icoInput" class="form-label">IČO</label>
+                                <input type="text" id="icoInput" class="form-control custom-input" placeholder="Zadejte IČO" maxlength="8" />
+                                <span id="icoError" class="text-danger" style="display:none;">Neplatné IČO nebo subjekt nebyl nalezen.</span>
+                            </div>
+                            <div style="display: flex; align-items: center; justify-content: center; padding-left: 10px;">
+                                <button type="button" id="icoLookupBtn" class="find-ico">
+                                    Vyhledat
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="name" style="margin-top:10px;">
+                            <label for="nameInput" class="form-label">Název organizace</label>
+                            <input type="text" id="nameInput" class="form-control custom-input" placeholder="Název organizace" />
+                        </div>
+
+                        <div id="pf" style="margin-top:10px;">
+                            <label for="pfInput" class="form-label">Právní forma</label>
+                            <input type="text" id="pfInput" class="form-control custom-input" placeholder="Právní forma" />
+                        </div>
+
+                        <div id="address" style="margin-top:10px;">
+                            <label for="fullAddressICOInput" class="form-label">Sídlo</label>
+                            <input type="text" id="fullAddressICOInput" class="form-control custom-input" placeholder="Sídlo" />
+                        </div>
                     </div>
 
                     <button type="submit" class="btn bg-primary btn-mar btn-my" id="mg-top-24">Vytvořit událost</button>
@@ -144,6 +173,7 @@
 
         toggleSeatFields();
     </script>
+    <script src="~/js/aresICO.js"></script>
     <script src="~/js/Validation_create_and_edit.js"></script>
     <script src="~/js/DateTrimmer.js"></script>
     <script src="~/js/addressAutocomplete.js"></script>
