@@ -3,6 +3,10 @@
 @{
     ViewData["Title"] = "Dashboard";
     var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+
+    decimal soldTickets = ViewBag.SoldTickets != null ? (decimal)ViewBag.SoldTickets : 0;
+    decimal ticketPrice = ViewBag.TicketPrice != null ? Math.Round((decimal)ViewBag.TicketPrice / 1.015m, 2) : 0; 
+    decimal revenue = soldTickets * ticketPrice;
 }
 <!DOCTYPE html>
 <html lang="cs">
@@ -12,7 +16,6 @@
     <title>@ViewData["Title"]</title>
     <link href="~/css/Event.css" rel="stylesheet" />
     <style>
-        /* Příklad dodatečného stylu pro rozbalovací sekci */
         .ticket-details {
             background-color: #f9f9f9;
             padding: 10px;
@@ -22,14 +25,37 @@
 
         .toggle-btn {
             cursor: pointer;
-            color: #d9534f; /* příklad oranžové/červené barvy dle vašich stylů */
+            color: #d9534f;
             text-decoration: underline;
         }
+        .chart-canvas {
+            max-width: 300px;
+            max-height: 300px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
 </head>
 <body>
     <div class="container mt-5">
-        <h1>@ViewData["Title"]</h1>
+        <h1 class="text-center">@ViewData["Title"]</h1>
+        <p class="text-center mb-4">
+            <strong>Celkem prodaných lístků: @soldTickets, Celkový výdělek: @revenue.ToString("C2")</strong>
+        </p>
+        <div class="row mb-4">
+            <div class="col-md-6 text-center">
+                <h3>Prodáno vs. Neprodáno</h3>
+                <canvas id="soldTicketsChart" class="chart-canvas" style="display:block;margin:0 auto;"></canvas>
+            </div>
+            <div class="col-md-6 text-center">
+                <h3>Naskenováno vs. Nenaskenováno</h3>
+                <canvas id="scannedTicketsChart" class="chart-canvas" style="display:block;margin:0 auto;"></canvas>
+            </div>
+        </div>
         @if (Model != null && Model.Any())
         {
             <table class="table table-striped">
@@ -110,18 +136,62 @@
         }
         <a class="btn btn-orange" href="@Url.Action("Index", "Event")">Zpět na události</a>
     </div>
-
     <script>
+        const soldTicketsData = {
+            labels: ['Prodáno', 'Neprodáno'],
+            datasets: [{
+                data: [@ViewBag.SoldTickets, @ViewBag.UnsoldTickets],
+                backgroundColor: ['#FFA500', '#000000']
+            }]
+        };
+        const scannedTicketsData = {
+            labels: ['Naskenováno', 'Nenaskenováno'],
+            datasets: [{
+                data: [@ViewBag.ScannedTickets, @ViewBag.UnscannedTickets],
+                backgroundColor: ['#FFA500', '#000000']
+            }]
+        };
+        const commonOptions = {
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: { size: 14 },
+                        padding: 10,
+                        boxWidth: 20
+                    }
+                },
+                datalabels: {
+                    color: function(context) {
+                        return context.dataIndex === 0 ? '#000000' : '#FFFFFF';
+                    },
+                    font: { weight: 'bold' },
+                    formatter: function(value) {
+                        return value === 0 ? "" : value;
+                    }
+                }
+            },
+            maintainAspectRatio: false
+        };
+        const soldCtx = document.getElementById('soldTicketsChart').getContext('2d');
+        new Chart(soldCtx, {
+            type: 'doughnut',
+            data: soldTicketsData,
+            options: commonOptions,
+            plugins: [ChartDataLabels]
+        });
+        const scannedCtx = document.getElementById('scannedTicketsChart').getContext('2d');
+        new Chart(scannedCtx, {
+            type: 'doughnut',
+            data: scannedTicketsData,
+            options: commonOptions,
+            plugins: [ChartDataLabels]
+        });
         function toggleTickets(orderNumber) {
             var details = document.getElementById("ticketDetails_" + orderNumber);
-            if (details.style.display === "none" || details.style.display === "") {
-                details.style.display = "table-row";
-            } else {
-                details.style.display = "none";
-            }
+            details.style.display = (details.style.display === "none" || details.style.display === "") ? "table-row" : "none";
         }
     </script>
-
     @section Scripts {
         <script src="~/js/slider.js"></script>
     }
