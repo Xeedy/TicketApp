@@ -67,7 +67,9 @@ namespace Application.Controllers
                     return BadRequest($"Není k dispozici dostatek lístků. Dostupno: {available}.");
             }
 
-            serviceFee = 26.5m;
+            serviceFee = 20m + 6.5m;
+            serviceFee += Math.Round(serviceFee * 0.015m, 2);
+
 
             var successUrl = $"{_host}{Url.Action("Success", "Checkout")}?session_id={{CHECKOUT_SESSION_ID}}";
             var cancelUrl = $"{_host}{Url.Action("Cancel", "Checkout")}";

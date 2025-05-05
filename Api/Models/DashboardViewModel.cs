@@ -17,8 +17,6 @@ namespace Application.Api.Models
         public string Status { get; set; } = string.Empty;
         public List<TicketDashboardViewModel> Tickets { get; set; } = new();
     }
-
-    // Nový viewmodel pro celou dashboard stránku, který zahrnuje souhrnné statistiky a seznam objednávek
     public class DashboardPageViewModel
     {
         public int SoldTickets { get; set; }
