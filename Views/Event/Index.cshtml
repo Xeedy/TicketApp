@@ -1,4 +1,4 @@
-﻿@model List<EventViewModel>
+@model List<EventViewModel>
 
 @{
     ViewData["Title"] = "Vaše události";
@@ -100,9 +100,10 @@
                                             Upravit
                                         </span>
                                         <span class="event-footer-span-change event-footer-dashboard"
-                                        onclick="">
+                                              onclick="event.stopPropagation(); event.preventDefault(); window.location.href='@Url.Action("Index", "Dashboard", new { eventId = eventItem.Id })';">
                                             Dashboard
                                         </span>
+
                                     </div>
                                 </div>
                             </div>

@@ -156,12 +156,17 @@ namespace Application.Controllers
                     userId = parsed;
             }
 
+            var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+
+            var orderNumber = Guid.NewGuid().ToString();
+
             var reg = new Registration
             {
                 EventId = eventId,
                 UserId = userId,
                 Email = session.CustomerDetails?.Email!,
-                RegistrationDate = DateTime.UtcNow
+                RegistrationDate = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, pragueTimeZone),
+                OrderNumber = orderNumber
             };
             _context.Registrations.Add(reg);
 
@@ -220,7 +225,6 @@ namespace Application.Controllers
             _context.Tickets.AddRange(tickets);
             await _context.SaveChangesAsync();
 
-            // 9) Send email with QR codes
             await SendEmailAsync(
                 ViewBag.Email!,
                 "Vaše vstupenky",
@@ -231,21 +235,22 @@ namespace Application.Controllers
                     ViewBag.EventLocation,
                     ViewBag.EventStartDate,
                     ViewBag.EventEndDate,
-                    ViewBag.ServiceFee),
+                    ViewBag.ServiceFee,
+                    orderNumber),
                 "PotvrzeniObjednavky.pdf",
                 GenerateTicketsPdf(
                     ViewBag.EventName,
                     ViewBag.TicketCount,
-
                     ViewBag.EventLocation,
                     ViewBag.EventStartDate,
                     ViewBag.EventEndDate,
-                     qrImages),
+                    qrImages),
                 "Vstupenky.pdf"
             );
 
             return View();
         }
+
 
         private byte[] GenerateTicketsPdf(
         string eventName,
@@ -387,7 +392,8 @@ namespace Application.Controllers
             string eventLocation,
             string eventStartDate,
             string eventEndDate,
-            string serviceFee)
+            string serviceFee,
+            string orderNumber)
         {
             var fmtStart = DateTime.Parse(eventStartDate).ToString("dd.MM.yyyy HH:mm");
             var fmtEnd = DateTime.Parse(eventEndDate).ToString("dd.MM.yyyy HH:mm");
@@ -404,7 +410,7 @@ namespace Application.Controllers
             document.SetFont(pdfFont);
 
             document.Add(new Paragraph("Daňový doklad - toto není vstupenka").SetFontSize(16).SetTextAlignment(iText.Layout.Properties.TextAlignment.CENTER).SetMarginBottom(20));
-            document.Add(new Paragraph($"Objednávka #{Guid.NewGuid()}\nVystaveno: {issue}\nZaplaceno: {issue}").SetFontSize(12).SetMarginBottom(20));
+            document.Add(new Paragraph($"Objednávka: {orderNumber}\nVystaveno: {issue}\nZaplaceno: {issue}").SetFontSize(12).SetMarginBottom(20));
             document.Add(new LineSeparator(new iText.Kernel.Pdf.Canvas.Draw.SolidLine()).SetMarginBottom(20));
             document.Add(new Paragraph($"Akce: {eventName}\nDatum: {fmtStart} - {fmtEnd}\nMísto: {eventLocation}\nPočet lístků: {ticketCount}\nCena: {ticketPrice} Kč").SetFontSize(12).SetMarginBottom(20));
             document.Add(new Paragraph($"Servisní poplatek: {serviceFee} Kč\nCelkem: {(ticketCount * ticketPrice) + decimal.Parse(serviceFee)} Kč").SetFontSize(14).SetTextAlignment(iText.Layout.Properties.TextAlignment.RIGHT).SetMarginBottom(20));

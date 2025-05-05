@@ -1,0 +1,119 @@
+@model List<Application.Api.Models.DashboardViewModel>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="~/css/Event.css" rel="stylesheet" />
+    <style>
+        /* Příklad dodatečného stylu pro rozbalovací sekci */
+        .ticket-details {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .toggle-btn {
+            cursor: pointer;
+            color: #d9534f; /* příklad oranžové/červené barvy dle vašich stylů */
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>@ViewData["Title"]</h1>
+        @if (Model != null && Model.Any())
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Číslo objednávky</th>
+                        <th>Email</th>
+                        <th>Počet vstupenek</th>
+                        <th>Datum vytvoření</th>
+                        <th>Datum uplatnění</th>
+                        <th>Stav</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>@order.OrderNumber</td>
+                            <td>@order.Email</td>
+                            <td>@order.TicketCount</td>
+                            <td>@order.RegistrationDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@order.RedemptionDate?.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@order.Status</td>
+                            <td>
+                                @if (order.TicketCount > 1)
+                                {
+                                    <span class="toggle-btn" onclick="toggleTickets('@order.OrderNumber')">Zobrazit vstupenky</span>
+                                }
+                            </td>
+                        </tr>
+                        @if (order.TicketCount > 1)
+                        {
+                            <tr id="ticketDetails_@order.OrderNumber" style="display:none;">
+                                <td colspan="7">
+                                    <div class="ticket-details">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Číslo</th>
+                                                    <th>Stav</th>
+                                                    <th>Vystaveno</th>
+                                                    <th>Uplatněno</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @for (int i = 0; i < order.Tickets.Count; i++)
+                                                {
+                                                    var ticket = order.Tickets[i];
+                                                    <tr>
+                                                        <td>@(i + 1)</td>
+                                                        <td>@(ticket.IsRedeemed ? "Uplatněno" : "Čeká")</td>
+                                                        <td>@ticket.IssuedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                                                        <td>@(ticket.RedeemedAt?.ToString("dd.MM.yyyy HH:mm") ?? "-")</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="alert alert-warning">Žádné objednávky nebyly nalezeny.</p>
+        }
+        <a class="btn btn-orange" href="@Url.Action("Index", "Event")">Zpět na události</a>
+    </div>
+
+    <script>
+        function toggleTickets(orderNumber) {
+            var details = document.getElementById("ticketDetails_" + orderNumber);
+            if (details.style.display === "none" || details.style.display === "") {
+                details.style.display = "table-row";
+            } else {
+                details.style.display = "none";
+            }
+        }
+    </script>
+
+    @section Scripts {
+        <script src="~/js/slider.js"></script>
+    }
+</body>
+</html>
