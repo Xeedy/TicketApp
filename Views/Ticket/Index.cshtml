@@ -1,4 +1,4 @@
-﻿@model List<TicketViewModel>
+@model List<TicketViewModel>
 @{
     ViewData["Title"] = "Vaše lístky";
 
@@ -7,6 +7,8 @@
     var pendingTickets = sortedTickets.Where(t => t.Status == "Pending").ToList();
     var redeemedTickets = sortedTickets.Where(t => t.Status == "Redeemed").ToList();
     var expiredTickets = sortedTickets.Where(t => t.Status != "Pending" && t.Status != "Redeemed").ToList();
+    var pragueTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+
 }
 
 <div class="header">
@@ -33,7 +35,7 @@ else
                     <div class="pt-2">
                         <h5 class="event-title">@ticket.EventName</h5>
                         <p class="event-details mb-1">
-                            Date: @ticket.EventDate.ToString("dd.MM.yyyy HH:mm")
+                            Datum: @TimeZoneInfo.ConvertTimeFromUtc(ticket.EventDate, pragueTimeZone).ToString("dd.MM.yyyy HH:mm")
                         </p>
                         <p>
                             Status:
@@ -70,7 +72,7 @@ else
                     <div class="pt-2">
                         <h5 class="event-title">@ticket.EventName</h5>
                         <p class="event-details mb-1">
-                            Date: @ticket.EventDate.ToString("dd.MM.yyyy HH:mm")
+                            Datum: @TimeZoneInfo.ConvertTimeFromUtc(ticket.EventDate, pragueTimeZone).ToString("dd.MM.yyyy HH:mm")
                         </p>
                         <p>
                             Status:
@@ -107,7 +109,7 @@ else
                     <div class="pt-2">
                         <h5 class="event-title">@ticket.EventName</h5>
                         <p class="event-details mb-1">
-                            Date: @ticket.EventDate.ToString("dd.MM.yyyy HH:mm")
+                            Datum: @TimeZoneInfo.ConvertTimeFromUtc(ticket.EventDate, pragueTimeZone).ToString("dd.MM.yyyy HH:mm")
                         </p>
                         <p>
                             Status:
