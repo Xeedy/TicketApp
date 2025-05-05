@@ -42,23 +42,23 @@
 </head>
 <body>
     <div class="container mt-5">
-        <h1 class="text-center">@ViewData["Title"]</h1>
-        <p class="text-center mb-4">
-            <strong>Celkem prodaných lístků: @soldTickets, Celkový výdělek: @revenue.ToString("C2")</strong>
-        </p>
+        <div class="header-container" style="margin-bottom: 30px;">
+            <h1>@ViewData["Title"]</h1>
+            <h2 style="margin: 0;">Celkem prodaných lístků: @soldTickets, Celkový výdělek: @revenue.ToString("C2")</h2>
+        </div>
         <div class="row mb-4">
             <div class="col-md-6 text-center">
-                <h3>Prodáno vs. Neprodáno</h3>
+                <h2>Prodáno vs. Neprodáno</h2>
                 <canvas id="soldTicketsChart" class="chart-canvas" style="display:block;margin:0 auto;"></canvas>
             </div>
             <div class="col-md-6 text-center">
-                <h3>Naskenováno vs. Nenaskenováno</h3>
+                <h2>Naskenováno vs. Nenaskenováno</h2>
                 <canvas id="scannedTicketsChart" class="chart-canvas" style="display:block;margin:0 auto;"></canvas>
             </div>
         </div>
         @if (Model != null && Model.Any())
         {
-            <table class="table table-striped">
+            <table class="table">
                 <thead>
                     <tr>
                         <th>Číslo objednávky</th>
